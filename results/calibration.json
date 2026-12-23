@@ -1,0 +1,5130 @@
+{
+  "parameters": {
+    "soap_efficiency": 0.9797500941249391,
+    "soap_partition": 51.28562816171242
+  },
+  "training": {
+    "original": {
+      "s14_ffa_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.014245913598649188,
+        "bias": 0.012792807651946006,
+        "rmse": 0.018547791948269332
+      },
+      "s14_soap_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 162.82164466115248,
+        "bias": 158.606788462857,
+        "rmse": 200.9827011352608
+      },
+      "s25_ffa_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.013277651472754882,
+        "bias": 0.005428426130760068,
+        "rmse": 0.01676948876167369
+      },
+      "s25_soap_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 57.09293781494754,
+        "bias": 56.968896796679324,
+        "rmse": 66.75073137947984
+      },
+      "s25_phosphorus_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 0.7612106255838381,
+        "bias": 0.06146196625474632,
+        "rmse": 1.0610572302129653
+      },
+      "s25_moisture_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.008084364746980046,
+        "bias": -0.006383012049004157,
+        "rmse": 0.010406791033977859
+      },
+      "s25_impurities_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.00300881984876335,
+        "bias": -0.00031085794481052923,
+        "rmse": 0.003881849671109834
+      },
+      "s15_moisture_pct": {
+        "n": 52,
+        "unit": "pp",
+        "mae": 5.085945662890765,
+        "bias": 4.472748473827853,
+        "rmse": 6.273112479994441
+      }
+    },
+    "calibrated": {
+      "s14_ffa_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.01425357673488289,
+        "bias": 0.012802036998731605,
+        "rmse": 0.018557260475509593
+      },
+      "s14_soap_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 77.19657403261174,
+        "bias": 18.05778331351174,
+        "rmse": 95.61148999082239
+      },
+      "s25_ffa_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.01344238405877293,
+        "bias": 0.00474027744883379,
+        "rmse": 0.016726066064439545
+      },
+      "s25_soap_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 18.149987693910195,
+        "bias": 9.668399919493746,
+        "rmse": 22.695184190684074
+      },
+      "s25_phosphorus_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 0.7613419519744625,
+        "bias": 0.061997143074995174,
+        "rmse": 1.0611941830931277
+      },
+      "s25_moisture_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.008079783520463808,
+        "bias": -0.006376352122750583,
+        "rmse": 0.010403336480730422
+      },
+      "s25_impurities_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.003009765923081793,
+        "bias": -0.00030516107444273006,
+        "rmse": 0.003881534894226462
+      },
+      "s15_moisture_pct": {
+        "n": 52,
+        "unit": "pp",
+        "mae": 4.9581824327603226,
+        "bias": 4.276951003406081,
+        "rmse": 6.131575782489787
+      }
+    },
+    "feed_only_original": {
+      "s14_ffa_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.01297996611605274,
+        "bias": 0.011526794617888933,
+        "rmse": 0.016679098278056713
+      },
+      "s14_soap_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 173.314659924752,
+        "bias": 168.7287501563489,
+        "rmse": 218.26659162860815
+      },
+      "s25_ffa_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.01150540408546346,
+        "bias": 0.005034328558644596,
+        "rmse": 0.014533648303556964
+      },
+      "s25_soap_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 52.21632044434742,
+        "bias": 51.816743118771775,
+        "rmse": 64.52487937724194
+      },
+      "s25_phosphorus_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 0.7270259490540343,
+        "bias": -0.10334428358736959,
+        "rmse": 0.9682375616841109
+      },
+      "s25_moisture_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.002122826590870826,
+        "bias": -0.0016532150967095832,
+        "rmse": 0.0042418924049436105
+      },
+      "s25_impurities_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.002965421275465087,
+        "bias": -0.00022710756044026138,
+        "rmse": 0.003815752747460951
+      },
+      "s15_moisture_pct": {
+        "n": 52,
+        "unit": "pp",
+        "mae": 3.28011316014192,
+        "bias": 2.1569786810664167,
+        "rmse": 4.423147673103261
+      }
+    },
+    "feed_only_calibrated": {
+      "s14_ffa_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.012987582132913601,
+        "bias": 0.011535991328055004,
+        "rmse": 0.016688765550504536
+      },
+      "s14_soap_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 83.42259492112498,
+        "bias": 25.72551859535652,
+        "rmse": 107.40884365327494
+      },
+      "s25_ffa_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.011792200266707995,
+        "bias": 0.004532035358573474,
+        "rmse": 0.014753468182247641
+      },
+      "s25_soap_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 17.88430346499464,
+        "bias": 6.184388232796942,
+        "rmse": 24.223683375141768
+      },
+      "s25_phosphorus_ppm": {
+        "n": 54,
+        "unit": "ppm",
+        "mae": 0.7270686069786009,
+        "bias": -0.10284367957117668,
+        "rmse": 0.9682278837164734
+      },
+      "s25_moisture_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.0021244606171078213,
+        "bias": -0.0016459273987068591,
+        "rmse": 0.004239242975557855
+      },
+      "s25_impurities_pct": {
+        "n": 54,
+        "unit": "pp",
+        "mae": 0.0029662831266761163,
+        "bias": -0.00022147404601733042,
+        "rmse": 0.003815514804796129
+      },
+      "s15_moisture_pct": {
+        "n": 52,
+        "unit": "pp",
+        "mae": 3.1787634331651806,
+        "bias": 1.9616361348658005,
+        "rmse": 4.325846358820806
+      }
+    },
+    "initial": 64,
+    "selected": 54,
+    "excluded": [
+      {
+        "date": "2026-05-06 08:00",
+        "lab_row": 101,
+        "reason": "incomplete"
+      },
+      {
+        "date": "2026-05-16 08:00",
+        "lab_row": 344,
+        "reason": "incomplete"
+      },
+      {
+        "date": "2026-05-20 13:00",
+        "lab_row": 448,
+        "reason": "FT2500"
+      },
+      {
+        "date": "2026-05-31 08:00",
+        "lab_row": 710,
+        "reason": "incomplete"
+      },
+      {
+        "date": "2026-06-16 08:00",
+        "lab_row": 175,
+        "reason": "incomplete"
+      },
+      {
+        "date": "2026-06-18 08:00",
+        "lab_row": 223,
+        "reason": "FT2500"
+      },
+      {
+        "date": "2026-06-23 08:00",
+        "lab_row": 344,
+        "reason": "FT2500"
+      },
+      {
+        "date": "2026-07-09 13:00",
+        "lab_row": 34,
+        "reason": "incomplete"
+      },
+      {
+        "date": "2026-07-11 08:00",
+        "lab_row": 79,
+        "reason": "TT2512"
+      },
+      {
+        "date": "2026-07-14 08:00",
+        "lab_row": 152,
+        "reason": "FT2513"
+      }
+    ],
+    "complete": 59,
+    "feed_ffa_range_pct": [
+      0.77,
+      2.08
+    ],
+    "above_90_c": 9,
+    "predictions": [
+      {
+        "date": "2026-05-03 08:00",
+        "lab_row": 27,
+        "feed_ffa_pct": 0.86,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 260.08,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 30.08,
+          "s25_phosphorus_ppm": 5.53,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.03,
+          "s15_moisture_pct": 38.67
+        },
+        "original": {
+          "s14_ffa_pct": 0.026220065031207627,
+          "s14_soap_ppm": 305.9756139609371,
+          "s25_ffa_pct": 0.044649294583175334,
+          "s25_soap_ppm": 33.52790649952273,
+          "s25_phosphorus_ppm": 3.1973083119208097,
+          "s25_moisture_pct": 0.049750395099467846,
+          "s25_impurities_pct": 0.03586617726674416,
+          "s15_moisture_pct": 41.08506504714425
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.026224294566521873,
+          "s14_soap_ppm": 208.65879274113584,
+          "s25_ffa_pct": 0.04173822398782511,
+          "s25_soap_ppm": 11.991083808751416,
+          "s25_phosphorus_ppm": 3.1976287835684465,
+          "s25_moisture_pct": 0.04975610648349146,
+          "s25_impurities_pct": 0.03587029473176972,
+          "s15_moisture_pct": 40.90633360378229
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.026219987003523727,
+          "s14_soap_ppm": 306.516416683562,
+          "s25_ffa_pct": 0.04505721230367809,
+          "s25_soap_ppm": 32.39722711019295,
+          "s25_phosphorus_ppm": 3.202348932567051,
+          "s25_moisture_pct": 0.04956634987867447,
+          "s25_impurities_pct": 0.0358770312512008,
+          "s15_moisture_pct": 40.559492441125926
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.026224221276677926,
+          "s14_soap_ppm": 209.09038053418504,
+          "s25_ffa_pct": 0.04176949043060269,
+          "s25_soap_ppm": 12.043291967105203,
+          "s25_phosphorus_ppm": 3.202678331904639,
+          "s25_moisture_pct": 0.04957217251051842,
+          "s25_impurities_pct": 0.035881245778700624,
+          "s15_moisture_pct": 40.3809344045615
+        },
+        "actual_excess_pct": 0.005980243170473748,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-04 08:00",
+        "lab_row": 51,
+        "feed_ffa_pct": 0.86,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 280.13,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 26.76,
+          "s25_phosphorus_ppm": 4.92,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 38.46
+        },
+        "original": {
+          "s14_ffa_pct": 0.026224578704768468,
+          "s14_soap_ppm": 281.060519425905,
+          "s25_ffa_pct": 0.04446505113281026,
+          "s25_soap_ppm": 26.449041498364465,
+          "s25_phosphorus_ppm": 3.049894815686054,
+          "s25_moisture_pct": 0.04956112628351529,
+          "s25_impurities_pct": 0.035490436956753905,
+          "s15_moisture_pct": 40.78243340648218
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.026228545690857204,
+          "s14_soap_ppm": 189.79659991997408,
+          "s25_ffa_pct": 0.040338607317315124,
+          "s25_soap_ppm": 10.932255863590184,
+          "s25_phosphorus_ppm": 3.050211162089435,
+          "s25_moisture_pct": 0.0495669246931076,
+          "s25_impurities_pct": 0.03549458916445209,
+          "s15_moisture_pct": 40.61708336540945
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.02622333337807654,
+          "s14_soap_ppm": 279.61464427756783,
+          "s25_ffa_pct": 0.04532620796427295,
+          "s25_soap_ppm": 23.105824567472258,
+          "s25_phosphorus_ppm": 3.045486450432389,
+          "s25_moisture_pct": 0.04952132068408842,
+          "s25_impurities_pct": 0.03547910996011022,
+          "s15_moisture_pct": 40.48316105102408
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.026227281654717022,
+          "s14_soap_ppm": 188.77662037412136,
+          "s25_ffa_pct": 0.04026095838141127,
+          "s25_soap_ppm": 10.878716882002955,
+          "s25_phosphorus_ppm": 3.0458204011340504,
+          "s25_moisture_pct": 0.04952740449575888,
+          "s25_impurities_pct": 0.03548346865289651,
+          "s15_moisture_pct": 40.31830972816277
+        },
+        "actual_excess_pct": 0.007743557884456672,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-05 08:00",
+        "lab_row": 75,
+        "feed_ffa_pct": 0.88,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 332.22,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 38.12,
+          "s25_phosphorus_ppm": 7.86,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.77
+        },
+        "original": {
+          "s14_ffa_pct": 0.02691175490113786,
+          "s14_soap_ppm": 303.6358941569581,
+          "s25_ffa_pct": 0.038526599598280545,
+          "s25_soap_ppm": 55.55009563751034,
+          "s25_phosphorus_ppm": 4.245997804595008,
+          "s25_moisture_pct": 0.04996902343449439,
+          "s25_impurities_pct": 0.035736078775954125,
+          "s15_moisture_pct": 42.84077839220881
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.026916121504446947,
+          "s14_soap_ppm": 205.74722396265116,
+          "s25_ffa_pct": 0.03853032656587346,
+          "s25_soap_ppm": 23.191976118939802,
+          "s25_phosphorus_ppm": 4.246346729117704,
+          "s25_moisture_pct": 0.04997385731376046,
+          "s25_impurities_pct": 0.03573953579549088,
+          "s15_moisture_pct": 42.68426140390955
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.02690435622666406,
+          "s14_soap_ppm": 300.39877276047804,
+          "s25_ffa_pct": 0.04557776757673077,
+          "s25_soap_ppm": 30.985587641985447,
+          "s25_phosphorus_ppm": 4.336520582160209,
+          "s25_moisture_pct": 0.04972160109401583,
+          "s25_impurities_pct": 0.035773876788554884,
+          "s15_moisture_pct": 39.00336071527419
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.026908662092031577,
+          "s14_soap_ppm": 203.84463716713506,
+          "s25_ffa_pct": 0.04206598751193782,
+          "s25_soap_ppm": 11.718544871542246,
+          "s25_phosphorus_ppm": 4.336970727019581,
+          "s25_moisture_pct": 0.04972747137307629,
+          "s25_impurities_pct": 0.03577810035809413,
+          "s15_moisture_pct": 38.84958084349163
+        },
+        "actual_excess_pct": 0.02920691908469897,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-07 08:00",
+        "lab_row": 126,
+        "feed_ffa_pct": 0.87,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 419.07,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 29.09,
+          "s25_phosphorus_ppm": 4.29,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.21
+        },
+        "original": {
+          "s14_ffa_pct": 0.02660774125349889,
+          "s14_soap_ppm": 333.85298848906416,
+          "s25_ffa_pct": 0.0348903179603387,
+          "s25_soap_ppm": 75.89554905607947,
+          "s25_phosphorus_ppm": 4.680613457158882,
+          "s25_moisture_pct": 0.05020921066878833,
+          "s25_impurities_pct": 0.03617950904451814,
+          "s15_moisture_pct": 43.335269920596765
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.026612376372924348,
+          "s14_soap_ppm": 228.76287166576492,
+          "s25_ffa_pct": 0.03489398311404829,
+          "s25_soap_ppm": 39.98150838422578,
+          "s25_phosphorus_ppm": 4.681029495432955,
+          "s25_moisture_pct": 0.05021448503960224,
+          "s25_impurities_pct": 0.036183309625009735,
+          "s15_moisture_pct": 43.167598303090635
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.026598295070736366,
+          "s14_soap_ppm": 327.5870192150707,
+          "s25_ffa_pct": 0.0449206533364392,
+          "s25_soap_ppm": 40.62261893359457,
+          "s25_phosphorus_ppm": 4.774399587952463,
+          "s25_moisture_pct": 0.04977822799850994,
+          "s25_impurities_pct": 0.03620517057250172,
+          "s15_moisture_pct": 38.81626445970606
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.02660282911507612,
+          "s14_soap_ppm": 224.75095915444857,
+          "s25_ffa_pct": 0.04331633100495598,
+          "s25_soap_ppm": 12.912193424239188,
+          "s25_phosphorus_ppm": 4.774856959857929,
+          "s25_moisture_pct": 0.04978377796800343,
+          "s25_impurities_pct": 0.03620920722869185,
+          "s15_moisture_pct": 38.65222825276386
+        },
+        "actual_excess_pct": 0.03562738309375103,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-08 08:00",
+        "lab_row": 151,
+        "feed_ffa_pct": 0.88,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 319.02,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 28.67,
+          "s25_phosphorus_ppm": 4.26,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 39.4
+        },
+        "original": {
+          "s14_ffa_pct": 0.026863696029865575,
+          "s14_soap_ppm": 338.51371058489417,
+          "s25_ffa_pct": 0.04037997449325177,
+          "s25_soap_ppm": 60.092733084669845,
+          "s25_phosphorus_ppm": 3.8428088764798227,
+          "s25_moisture_pct": 0.049913557227431606,
+          "s25_impurities_pct": 0.036214196644488265,
+          "s15_moisture_pct": 45.24800858373382
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.026868413906146933,
+          "s14_soap_ppm": 232.56726693621766,
+          "s25_ffa_pct": 0.04038420381962299,
+          "s25_soap_ppm": 25.04768866216746,
+          "s25_phosphorus_ppm": 3.843148594536874,
+          "s25_moisture_pct": 0.04991878508422231,
+          "s25_impurities_pct": 0.036217989654731664,
+          "s15_moisture_pct": 45.062020101242446
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.026863634984402165,
+          "s14_soap_ppm": 337.1026371829165,
+          "s25_ffa_pct": 0.04532549435914558,
+          "s25_soap_ppm": 43.15660007829422,
+          "s25_phosphorus_ppm": 3.8891638184845387,
+          "s25_moisture_pct": 0.04970400250163445,
+          "s25_impurities_pct": 0.03623725421477138,
+          "s15_moisture_pct": 40.06275178867314
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.026868324534357432,
+          "s14_soap_ppm": 231.79181476505946,
+          "s25_ffa_pct": 0.044104609333398395,
+          "s25_soap_ppm": 13.329003859049982,
+          "s25_phosphorus_ppm": 3.88953412668057,
+          "s25_moisture_pct": 0.049709539028949715,
+          "s25_impurities_pct": 0.03624129068140771,
+          "s15_moisture_pct": 39.88083964529589
+        },
+        "actual_excess_pct": 0.019422620071381475,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-09 08:00",
+        "lab_row": 175,
+        "feed_ffa_pct": 0.88,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 337.61,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 30.78,
+          "s25_phosphorus_ppm": 5.13,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 38.28
+        },
+        "original": {
+          "s14_ffa_pct": 0.02690407799914288,
+          "s14_soap_ppm": 349.5552844899287,
+          "s25_ffa_pct": 0.03945953579707898,
+          "s25_soap_ppm": 66.81832707654809,
+          "s25_phosphorus_ppm": 5.206780226585825,
+          "s25_moisture_pct": 0.04983823651041407,
+          "s25_impurities_pct": 0.04093721625953986,
+          "s15_moisture_pct": 43.92237515216922
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.026908925325547596,
+          "s14_soap_ppm": 240.86723320570064,
+          "s25_ffa_pct": 0.03946379294478822,
+          "s25_soap_ppm": 30.437453982190203,
+          "s25_phosphorus_ppm": 5.207262030414925,
+          "s25_moisture_pct": 0.04984361337889736,
+          "s25_impurities_pct": 0.04094163282889126,
+          "s15_moisture_pct": 43.744605177760825
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.02690391739043287,
+          "s14_soap_ppm": 341.41963742950975,
+          "s25_ffa_pct": 0.04513063793099633,
+          "s25_soap_ppm": 45.24684895323286,
+          "s25_phosphorus_ppm": 4.768944946124669,
+          "s25_moisture_pct": 0.04980473873667284,
+          "s25_impurities_pct": 0.04088316093337209,
+          "s15_moisture_pct": 38.937015585716296
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.026908661751126193,
+          "s14_soap_ppm": 235.03824117980133,
+          "s25_ffa_pct": 0.04438898868318884,
+          "s25_soap_ppm": 13.499040446885706,
+          "s25_phosphorus_ppm": 4.769387528098428,
+          "s25_moisture_pct": 0.04981017778697134,
+          "s25_impurities_pct": 0.0408876256805893,
+          "s15_moisture_pct": 38.7670139789284
+        },
+        "actual_excess_pct": 0.02330503924154805,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-10 08:00",
+        "lab_row": 200,
+        "feed_ffa_pct": 1.06,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 403.38,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 30.75,
+          "s25_phosphorus_ppm": 7.36,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 38.11
+        },
+        "original": {
+          "s14_ffa_pct": 0.032520185694702046,
+          "s14_soap_ppm": 413.0115433605248,
+          "s25_ffa_pct": 0.04865945244551416,
+          "s25_soap_ppm": 74.09622760364941,
+          "s25_phosphorus_ppm": 6.25616581938461,
+          "s25_moisture_pct": 0.050401953337489695,
+          "s25_impurities_pct": 0.04103423032842793,
+          "s15_moisture_pct": 42.940943999817534
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.032527126376497836,
+          "s14_soap_ppm": 284.27522587626225,
+          "s25_ffa_pct": 0.04866564061369263,
+          "s25_soap_ppm": 31.63845784663293,
+          "s25_phosphorus_ppm": 6.25685861190134,
+          "s25_moisture_pct": 0.050408363104720945,
+          "s25_impurities_pct": 0.04103944877429168,
+          "s15_moisture_pct": 42.759064811705755
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03252625293707721,
+          "s14_soap_ppm": 407.64270137485204,
+          "s25_ffa_pct": 0.050417671898984565,
+          "s25_soap_ppm": 66.77777735370917,
+          "s25_phosphorus_ppm": 5.24418327727128,
+          "s25_moisture_pct": 0.05012978142860089,
+          "s25_impurities_pct": 0.040990852997857895,
+          "s15_moisture_pct": 39.04545048168006
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03253311902330048,
+          "s14_soap_ppm": 280.3126107418751,
+          "s25_ffa_pct": 0.050423992885144285,
+          "s25_soap_ppm": 25.17560632900622,
+          "s25_phosphorus_ppm": 5.244737996618571,
+          "s25_moisture_pct": 0.05013606632123208,
+          "s25_impurities_pct": 0.0409959921208026,
+          "s15_moisture_pct": 38.871094594844266
+        },
+        "actual_excess_pct": 0.0132108509726444,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-11 08:00",
+        "lab_row": 224,
+        "feed_ffa_pct": 1.07,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 269.47,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 20.58,
+          "s25_phosphorus_ppm": 3.53,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 37.86
+        },
+        "original": {
+          "s14_ffa_pct": 0.03278331490146318,
+          "s14_soap_ppm": 448.2484273040908,
+          "s25_ffa_pct": 0.04770017541003467,
+          "s25_soap_ppm": 88.70992375662607,
+          "s25_phosphorus_ppm": 4.618470056785927,
+          "s25_moisture_pct": 0.05075671995797562,
+          "s25_impurities_pct": 0.04135554927444272,
+          "s15_moisture_pct": 44.34147306429944
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.032790769043816066,
+          "s14_soap_ppm": 311.10613311787023,
+          "s25_ffa_pct": 0.04770666713423736,
+          "s25_soap_ppm": 42.881143635135636,
+          "s25_phosphorus_ppm": 4.618997395706153,
+          "s25_moisture_pct": 0.05076362766061126,
+          "s25_impurities_pct": 0.04136117753089739,
+          "s15_moisture_pct": 44.136714987434694
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03278927747700001,
+          "s14_soap_ppm": 410.39136336345825,
+          "s25_ffa_pct": 0.0508738403043609,
+          "s25_soap_ppm": 67.04467366677966,
+          "s25_phosphorus_ppm": 4.375626190062593,
+          "s25_moisture_pct": 0.050051599024027026,
+          "s25_impurities_pct": 0.040932020195208516,
+          "s15_moisture_pct": 40.011783108062616
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.032796246838436724,
+          "s14_soap_ppm": 282.18340268448816,
+          "s25_ffa_pct": 0.050880263317663744,
+          "s25_soap_ppm": 25.13658308547378,
+          "s25_phosphorus_ppm": 4.376092341584078,
+          "s25_moisture_pct": 0.05005791822628179,
+          "s25_impurities_pct": 0.04093718801640411,
+          "s15_moisture_pct": 39.82534956097597
+        },
+        "actual_excess_pct": 0.013834258012753144,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-12 08:00",
+        "lab_row": 248,
+        "feed_ffa_pct": 1.07,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 288.06,
+          "s25_ffa_pct": 0.07,
+          "s25_soap_ppm": 32.45,
+          "s25_phosphorus_ppm": 5.96,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.03,
+          "s15_moisture_pct": 36.57
+        },
+        "original": {
+          "s14_ffa_pct": 0.03279009344482146,
+          "s14_soap_ppm": 422.2576168277301,
+          "s25_ffa_pct": 0.046850990402978535,
+          "s25_soap_ppm": 83.88306901788432,
+          "s25_phosphorus_ppm": 4.492881384484278,
+          "s25_moisture_pct": 0.05040526768113343,
+          "s25_impurities_pct": 0.036485682700375124,
+          "s15_moisture_pct": 44.58829004326177
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03279722840327307,
+          "s14_soap_ppm": 291.00919150423647,
+          "s25_ffa_pct": 0.04685709546548289,
+          "s25_soap_ppm": 39.94965131692168,
+          "s25_phosphorus_ppm": 4.49337450448498,
+          "s25_moisture_pct": 0.050411835894678014,
+          "s25_impurities_pct": 0.03649043707955652,
+          "s15_moisture_pct": 44.394124148082604
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03279284238017836,
+          "s14_soap_ppm": 410.2351436511291,
+          "s25_ffa_pct": 0.05085474382827075,
+          "s25_soap_ppm": 67.06424818662623,
+          "s25_phosphorus_ppm": 4.4696241519259035,
+          "s25_moisture_pct": 0.05005750210579379,
+          "s25_impurities_pct": 0.03638480129990799,
+          "s15_moisture_pct": 39.95471059362538
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.032799810802348076,
+          "s14_soap_ppm": 282.0583640586456,
+          "s25_ffa_pct": 0.050861162806817434,
+          "s25_soap_ppm": 25.165950920214016,
+          "s25_phosphorus_ppm": 4.470100216652482,
+          "s25_moisture_pct": 0.05006382045503575,
+          "s25_impurities_pct": 0.03638939385590941,
+          "s15_moisture_pct": 39.76924046012492
+        },
+        "actual_excess_pct": 0.01739669683152675,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-13 08:00",
+        "lab_row": 272,
+        "feed_ffa_pct": 1.08,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 332.69,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 30.24,
+          "s25_phosphorus_ppm": 5.68,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 37.08
+        },
+        "original": {
+          "s14_ffa_pct": 0.03308883036014517,
+          "s14_soap_ppm": 563.8395928160445,
+          "s25_ffa_pct": 0.05355698271724555,
+          "s25_soap_ppm": 118.34447776131935,
+          "s25_phosphorus_ppm": 9.19911628953115,
+          "s25_moisture_pct": 0.042239194571667894,
+          "s25_impurities_pct": 0.042543089809625116,
+          "s15_moisture_pct": 42.218838114994256
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03309773178250811,
+          "s14_soap_ppm": 401.61326128718724,
+          "s25_ffa_pct": 0.053565945134479195,
+          "s25_soap_ppm": 57.83319797230845,
+          "s25_phosphorus_ppm": 9.200501390984433,
+          "s25_moisture_pct": 0.04224626302971309,
+          "s25_impurities_pct": 0.042550209122587446,
+          "s15_moisture_pct": 41.97607605696963
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03310427800948861,
+          "s14_soap_ppm": 559.3154888972786,
+          "s25_ffa_pct": 0.049763956845203995,
+          "s25_soap_ppm": 117.71614408235041,
+          "s25_phosphorus_ppm": 5.849826783772206,
+          "s25_moisture_pct": 0.05035857094080658,
+          "s25_impurities_pct": 0.04248455387441046,
+          "s15_moisture_pct": 39.69223458144187
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03311314578080979,
+          "s14_soap_ppm": 397.776642284195,
+          "s25_ffa_pct": 0.04977199808618012,
+          "s25_soap_ppm": 62.487743814587404,
+          "s25_phosphorus_ppm": 5.850612457813034,
+          "s25_moisture_pct": 0.05036670826407868,
+          "s25_impurities_pct": 0.042491418853747416,
+          "s15_moisture_pct": 39.45984246230646
+        },
+        "actual_excess_pct": 0.0001100910873259907,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-14 08:00",
+        "lab_row": 296,
+        "feed_ffa_pct": 1.07,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 323.08,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 28.93,
+          "s25_phosphorus_ppm": 3.8,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 43.25
+        },
+        "original": {
+          "s14_ffa_pct": 0.03278430126188386,
+          "s14_soap_ppm": 438.61233570005305,
+          "s25_ffa_pct": 0.04534390001631733,
+          "s25_soap_ppm": 99.25072134903029,
+          "s25_phosphorus_ppm": 4.56242980408337,
+          "s25_moisture_pct": 0.04605034481915724,
+          "s25_impurities_pct": 0.04122271657384968,
+          "s15_moisture_pct": 44.954319118691046
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.032791645672493375,
+          "s14_soap_ppm": 303.49080727627785,
+          "s25_ffa_pct": 0.04535012511175146,
+          "s25_soap_ppm": 50.90542102741775,
+          "s25_phosphorus_ppm": 4.562959864086119,
+          "s25_moisture_pct": 0.046056666899771635,
+          "s25_impurities_pct": 0.04122837588733251,
+          "s15_moisture_pct": 44.75296159177008
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.032786564775878144,
+          "s14_soap_ppm": 410.27940084508714,
+          "s25_ffa_pct": 0.05088309486734451,
+          "s25_soap_ppm": 66.9737789006928,
+          "s25_phosphorus_ppm": 4.327007891427489,
+          "s25_moisture_pct": 0.050046308757351526,
+          "s25_impurities_pct": 0.040927762628689975,
+          "s15_moisture_pct": 40.065920607136974
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03279353192962253,
+          "s14_soap_ppm": 282.1014246168276,
+          "s25_ffa_pct": 0.05088951743400507,
+          "s25_soap_ppm": 25.077473293845348,
+          "s25_phosphorus_ppm": 4.327468752120831,
+          "s25_moisture_pct": 0.050052625703184854,
+          "s25_impurities_pct": 0.040932928613275535,
+          "s15_moisture_pct": 39.878830275900896
+        },
+        "actual_excess_pct": 0.021005546704142418,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-15 08:00",
+        "lab_row": 320,
+        "feed_ffa_pct": 1.09,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 265.39,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 30.64,
+          "s25_phosphorus_ppm": 3.94,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.03,
+          "s15_moisture_pct": 40.19
+        },
+        "original": {
+          "s14_ffa_pct": 0.033392703469136996,
+          "s14_soap_ppm": 444.27575046385095,
+          "s25_ffa_pct": 0.04812795587437893,
+          "s25_soap_ppm": 76.67993422854876,
+          "s25_phosphorus_ppm": 4.008823002626458,
+          "s25_moisture_pct": 0.06345287618999827,
+          "s25_impurities_pct": 0.04120554706379202,
+          "s15_moisture_pct": 44.711395171808974
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.033400282247361586,
+          "s14_soap_ppm": 307.38406473376847,
+          "s25_ffa_pct": 0.04813421000254999,
+          "s25_soap_ppm": 36.81670713991336,
+          "s25_phosphorus_ppm": 4.009254844571588,
+          "s25_moisture_pct": 0.0634611217598195,
+          "s25_impurities_pct": 0.0412109016392776,
+          "s15_moisture_pct": 44.50602282346853
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03339734745327213,
+          "s14_soap_ppm": 417.77994358100426,
+          "s25_ffa_pct": 0.0515167412997599,
+          "s25_soap_ppm": 69.22398895959138,
+          "s25_phosphorus_ppm": 4.111588904702603,
+          "s25_moisture_pct": 0.05005397078829643,
+          "s25_impurities_pct": 0.04092593592346985,
+          "s15_moisture_pct": 40.36589576378428
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.033404574124220765,
+          "s14_soap_ppm": 287.2606131905825,
+          "s25_ffa_pct": 0.05152336668537333,
+          "s25_soap_ppm": 26.4858686973507,
+          "s25_phosphorus_ppm": 4.1120351397790165,
+          "s25_moisture_pct": 0.050060408052175875,
+          "s25_impurities_pct": 0.04093119926311911,
+          "s15_moisture_pct": 40.174559659046906
+        },
+        "actual_excess_pct": 0.015253918206363036,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-17 08:00",
+        "lab_row": 369,
+        "feed_ffa_pct": 1.13,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 389.86,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 34.03,
+          "s25_phosphorus_ppm": 4.25,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.64
+        },
+        "original": {
+          "s14_ffa_pct": 0.03471221765893797,
+          "s14_soap_ppm": 450.3729723893271,
+          "s25_ffa_pct": 0.04301483058934292,
+          "s25_soap_ppm": 117.7169625199745,
+          "s25_phosphorus_ppm": 5.4167682767689085,
+          "s25_moisture_pct": 0.04629905040836659,
+          "s25_impurities_pct": 0.0365680219943212,
+          "s15_moisture_pct": 45.02215445958799
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03472028091883405,
+          "s14_soap_ppm": 310.2680604321054,
+          "s25_ffa_pct": 0.04302099762323162,
+          "s25_soap_ppm": 66.58516891635203,
+          "s25_phosphorus_ppm": 5.417429653208125,
+          "s25_moisture_pct": 0.04630568830066957,
+          "s25_impurities_pct": 0.036573264749617265,
+          "s15_moisture_pct": 44.83404190801216
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03470875239745083,
+          "s14_soap_ppm": 432.9083664066135,
+          "s25_ffa_pct": 0.05252169283733086,
+          "s25_soap_ppm": 74.80433269978614,
+          "s25_phosphorus_ppm": 5.206830616162668,
+          "s25_moisture_pct": 0.05022841572692696,
+          "s25_impurities_pct": 0.036456662614766135,
+          "s15_moisture_pct": 39.34539615561406
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03471654110037666,
+          "s14_soap_ppm": 297.5566476937796,
+          "s25_ffa_pct": 0.05252870615543254,
+          "s25_soap_ppm": 30.328898502387865,
+          "s25_phosphorus_ppm": 5.207417543431666,
+          "s25_moisture_pct": 0.05023512281952445,
+          "s25_impurities_pct": 0.03646153073987846,
+          "s15_moisture_pct": 39.166664092664625
+        },
+        "actual_excess_pct": 0.03369296201343734,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-18 08:00",
+        "lab_row": 393,
+        "feed_ffa_pct": 1.19,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 278.86,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 33.63,
+          "s25_phosphorus_ppm": 6.43,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.03,
+          "s15_moisture_pct": 36.05
+        },
+        "original": {
+          "s14_ffa_pct": 0.03656826064171161,
+          "s14_soap_ppm": 467.6252938705043,
+          "s25_ffa_pct": 0.05198689993782036,
+          "s25_soap_ppm": 74.44251513129214,
+          "s25_phosphorus_ppm": 6.114448253648495,
+          "s25_moisture_pct": 0.07250530472970025,
+          "s25_impurities_pct": 0.04114068674350185,
+          "s15_moisture_pct": 43.55632907565097
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.036577080073605446,
+          "s14_soap_ppm": 322.1634969914135,
+          "s25_ffa_pct": 0.0519938999180508,
+          "s25_soap_ppm": 35.51936781575193,
+          "s25_phosphorus_ppm": 6.115166862566562,
+          "s25_moisture_pct": 0.07251506749109432,
+          "s25_impurities_pct": 0.04114622629277707,
+          "s15_moisture_pct": 43.363010502457605
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03657576713509505,
+          "s14_soap_ppm": 457.97815313154325,
+          "s25_ffa_pct": 0.054332517883156385,
+          "s25_soap_ppm": 82.70198602499995,
+          "s25_phosphorus_ppm": 5.03592186006805,
+          "s25_moisture_pct": 0.05030868638228435,
+          "s25_impurities_pct": 0.041067511919444,
+          "s15_moisture_pct": 39.66719752734431
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03658444030943533,
+          "s14_soap_ppm": 314.95570091320985,
+          "s25_ffa_pct": 0.05434019825153766,
+          "s25_soap_ppm": 35.45974731936034,
+          "s25_phosphorus_ppm": 5.036522781610323,
+          "s25_moisture_pct": 0.050315797947498846,
+          "s25_impurities_pct": 0.0410733171652219,
+          "s15_moisture_pct": 39.48249386219245
+        },
+        "actual_excess_pct": 0.014479361078329367,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-19 08:00",
+        "lab_row": 417,
+        "feed_ffa_pct": 1.2,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 294.01,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 25.01,
+          "s25_phosphorus_ppm": 5.88,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.39
+        },
+        "original": {
+          "s14_ffa_pct": 0.03690772754681752,
+          "s14_soap_ppm": 477.0722991803126,
+          "s25_ffa_pct": 0.053002186728924136,
+          "s25_soap_ppm": 93.95309128393737,
+          "s25_phosphorus_ppm": 6.5648609961079405,
+          "s25_moisture_pct": 0.050546728648842236,
+          "s25_impurities_pct": 0.04124617158598411,
+          "s15_moisture_pct": 43.040638209271435
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03691678162022162,
+          "s14_soap_ppm": 329.1163121264884,
+          "s25_ffa_pct": 0.05300996793255367,
+          "s25_soap_ppm": 44.53986339695356,
+          "s25_phosphorus_ppm": 6.565698486005765,
+          "s25_moisture_pct": 0.050554149368867145,
+          "s25_impurities_pct": 0.04125222689954486,
+          "s15_moisture_pct": 42.85035296450943
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.036916006435061065,
+          "s14_soap_ppm": 469.441506896944,
+          "s25_ffa_pct": 0.05448849081411698,
+          "s25_soap_ppm": 86.7971876167334,
+          "s25_phosphorus_ppm": 5.537372239764036,
+          "s25_moisture_pct": 0.0503845884929992,
+          "s25_impurities_pct": 0.04118279468864317,
+          "s15_moisture_pct": 39.269973890671764
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.0369249455235941,
+          "s14_soap_ppm": 323.3954423305779,
+          "s25_ffa_pct": 0.05449636442231679,
+          "s25_soap_ppm": 38.410449485947254,
+          "s25_phosphorus_ppm": 5.538047156367046,
+          "s25_moisture_pct": 0.050391869085711076,
+          "s25_impurities_pct": 0.04118874561855712,
+          "s15_moisture_pct": 39.087830102596236
+        },
+        "actual_excess_pct": 0.012511061712825837,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-21 08:00",
+        "lab_row": 467,
+        "feed_ffa_pct": 1.24,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 262.38,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 33.28,
+          "s25_phosphorus_ppm": 4.57,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 37.54
+        },
+        "original": {
+          "s14_ffa_pct": 0.038073737392595355,
+          "s14_soap_ppm": 492.21256251578706,
+          "s25_ffa_pct": 0.05495867767685745,
+          "s25_soap_ppm": 101.2815261099191,
+          "s25_phosphorus_ppm": 4.3635310396638145,
+          "s25_moisture_pct": 0.0462875123679473,
+          "s25_impurities_pct": 0.03662454735228429,
+          "s15_moisture_pct": 44.82069792002513
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.038083362255079314,
+          "s14_soap_ppm": 339.7497386738519,
+          "s25_ffa_pct": 0.054967139549234455,
+          "s25_soap_ppm": 47.68302412498764,
+          "s25_phosphorus_ppm": 4.3641007365423,
+          "s25_moisture_pct": 0.046294639159181424,
+          "s25_impurities_pct": 0.03663018635705407,
+          "s15_moisture_pct": 44.61164989595667
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.038083200743663725,
+          "s14_soap_ppm": 475.7420570727455,
+          "s25_ffa_pct": 0.055978458600383176,
+          "s25_soap_ppm": 87.76672090769178,
+          "s25_phosphorus_ppm": 4.165341941043512,
+          "s25_moisture_pct": 0.050287481945718485,
+          "s25_impurities_pct": 0.036470120007844054,
+          "s15_moisture_pct": 40.72074848904171
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03809258490579819,
+          "s14_soap_ppm": 327.1249315883435,
+          "s25_ffa_pct": 0.05598668991406145,
+          "s25_soap_ppm": 38.52276275816176,
+          "s25_phosphorus_ppm": 4.165859123129019,
+          "s25_moisture_pct": 0.050294876433675736,
+          "s25_impurities_pct": 0.03647548273138405,
+          "s15_moisture_pct": 40.52198090230577
+        },
+        "actual_excess_pct": 0.00708834179806605,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-22 08:00",
+        "lab_row": 492,
+        "feed_ffa_pct": 1.24,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 213.99,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 28.22,
+          "s25_phosphorus_ppm": 4.58,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.48
+        },
+        "original": {
+          "s14_ffa_pct": 0.038116753403736416,
+          "s14_soap_ppm": 495.0403997338165,
+          "s25_ffa_pct": 0.05310491564836106,
+          "s25_soap_ppm": 108.65573529383705,
+          "s25_phosphorus_ppm": 4.932740975442365,
+          "s25_moisture_pct": 0.046436832815893295,
+          "s25_impurities_pct": 0.04125276594381774,
+          "s15_moisture_pct": 44.29690663266136
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03812644429014204,
+          "s14_soap_ppm": 341.7056812112963,
+          "s25_ffa_pct": 0.053113162405737026,
+          "s25_soap_ppm": 54.31700991409751,
+          "s25_phosphorus_ppm": 4.933389937381984,
+          "s25_moisture_pct": 0.04644404407475446,
+          "s25_impurities_pct": 0.041259172159658075,
+          "s15_moisture_pct": 44.09558662806989
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.038123366200245146,
+          "s14_soap_ppm": 476.3897642153672,
+          "s25_ffa_pct": 0.055884236064253,
+          "s25_soap_ppm": 88.35343169853671,
+          "s25_phosphorus_ppm": 4.743433882355792,
+          "s25_moisture_pct": 0.05035397376825714,
+          "s25_impurities_pct": 0.04107389799319238,
+          "s15_moisture_pct": 40.08647393150917
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.038132773131127944,
+          "s14_soap_ppm": 327.56916727560827,
+          "s25_ffa_pct": 0.05589246521400957,
+          "s25_soap_ppm": 39.039229619191744,
+          "s25_phosphorus_ppm": 4.744023653140778,
+          "s25_moisture_pct": 0.050361388567494995,
+          "s25_impurities_pct": 0.04107994626872546,
+          "s15_moisture_pct": 39.895765951673845
+        },
+        "actual_excess_pct": 0.01338114772875891,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-23 08:00",
+        "lab_row": 517,
+        "feed_ffa_pct": 1.25,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 207.39,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 29.74,
+          "s25_phosphorus_ppm": 4.08,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.03
+        },
+        "original": {
+          "s14_ffa_pct": 0.03836179561801021,
+          "s14_soap_ppm": 494.170752081077,
+          "s25_ffa_pct": 0.05414525099447329,
+          "s25_soap_ppm": 106.01562780058462,
+          "s25_phosphorus_ppm": 3.926301139626182,
+          "s25_moisture_pct": 0.046125070638392746,
+          "s25_impurities_pct": 0.041161700305566505,
+          "s15_moisture_pct": 45.61323832727092
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03837154284770908,
+          "s14_soap_ppm": 340.9294619979592,
+          "s25_ffa_pct": 0.05415365316095753,
+          "s25_soap_ppm": 51.72498833151287,
+          "s25_phosphorus_ppm": 3.926818849754558,
+          "s25_moisture_pct": 0.046132228247148514,
+          "s25_impurities_pct": 0.041168087707090927,
+          "s15_moisture_pct": 45.399252727551655
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03836936637471413,
+          "s14_soap_ppm": 486.82269251615224,
+          "s25_ffa_pct": 0.0562908910360783,
+          "s25_soap_ppm": 91.13317062934352,
+          "s25_phosphorus_ppm": 3.7799264051207992,
+          "s25_moisture_pct": 0.05027419941854017,
+          "s25_impurities_pct": 0.04108737789413869,
+          "s15_moisture_pct": 41.1492916812763
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03837900335603366,
+          "s14_soap_ppm": 335.34272366507207,
+          "s25_ffa_pct": 0.05629933580774422,
+          "s25_soap_ppm": 40.803234482741715,
+          "s25_phosphorus_ppm": 3.780404853848159,
+          "s25_moisture_pct": 0.05028174156482639,
+          "s25_impurities_pct": 0.041093541831469946,
+          "s15_moisture_pct": 40.941905653689865
+        },
+        "actual_excess_pct": 0.009014951449697812,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-24 08:00",
+        "lab_row": 541,
+        "feed_ffa_pct": 1.26,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 279.48,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 30.6,
+          "s25_phosphorus_ppm": 3.8,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 35.88
+        },
+        "original": {
+          "s14_ffa_pct": 0.03868076024837557,
+          "s14_soap_ppm": 500.2383400246577,
+          "s25_ffa_pct": 0.054159344688020555,
+          "s25_soap_ppm": 109.10284317043059,
+          "s25_phosphorus_ppm": 4.056222651582796,
+          "s25_moisture_pct": 0.04610272861391213,
+          "s25_impurities_pct": 0.03661444994714927,
+          "s15_moisture_pct": 45.5488622168582
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03869070103753984,
+          "s14_soap_ppm": 345.2442929278683,
+          "s25_ffa_pct": 0.05416785382380169,
+          "s25_soap_ppm": 54.03342937867487,
+          "s25_phosphorus_ppm": 4.0567639721202555,
+          "s25_moisture_pct": 0.046109971950771475,
+          "s25_impurities_pct": 0.03662020255231734,
+          "s15_moisture_pct": 45.33504457583848
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03868809292659569,
+          "s14_soap_ppm": 491.81458864788493,
+          "s25_ffa_pct": 0.056556228507443726,
+          "s25_soap_ppm": 92.82913111816251,
+          "s25_phosphorus_ppm": 3.907802226272749,
+          "s25_moisture_pct": 0.05030055388965037,
+          "s25_impurities_pct": 0.036541715312126556,
+          "s15_moisture_pct": 41.086198692113705
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.038697904899136944,
+          "s14_soap_ppm": 338.8558742990618,
+          "s25_ffa_pct": 0.056564798757941036,
+          "s25_soap_ppm": 41.9582779306185,
+          "s25_phosphorus_ppm": 3.908301824680834,
+          "s25_moisture_pct": 0.05030817618622785,
+          "s25_impurities_pct": 0.03654725266251379,
+          "s15_moisture_pct": 40.879308652355164
+        },
+        "actual_excess_pct": 0.010005127428677457,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-25 08:00",
+        "lab_row": 566,
+        "feed_ffa_pct": 1.25,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 263.89,
+          "s25_ffa_pct": 0.03,
+          "s25_soap_ppm": 29.99,
+          "s25_phosphorus_ppm": 4.11,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.29
+        },
+        "original": {
+          "s14_ffa_pct": 0.038378417010936104,
+          "s14_soap_ppm": 492.889573609609,
+          "s25_ffa_pct": 0.05384693265650815,
+          "s25_soap_ppm": 106.64609472708223,
+          "s25_phosphorus_ppm": 4.14853153440969,
+          "s25_moisture_pct": 0.046167293419079734,
+          "s25_impurities_pct": 0.0411591280075457,
+          "s15_moisture_pct": 45.34373859520569
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.0383881531752083,
+          "s14_soap_ppm": 339.8882161235072,
+          "s25_ffa_pct": 0.053855277421053435,
+          "s25_soap_ppm": 52.4043811611727,
+          "s25_phosphorus_ppm": 4.149077563671676,
+          "s25_moisture_pct": 0.046174448054901486,
+          "s25_impurities_pct": 0.041165506518171434,
+          "s15_moisture_pct": 45.133620047438704
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03838543481973217,
+          "s14_soap_ppm": 484.6697863996931,
+          "s25_ffa_pct": 0.05626979418753196,
+          "s25_soap_ppm": 90.56732308419046,
+          "s25_phosphorus_ppm": 4.007639851643249,
+          "s25_moisture_pct": 0.05029582576114686,
+          "s25_impurities_pct": 0.04107974022023664,
+          "s15_moisture_pct": 40.89411445480643
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03839504508660967,
+          "s14_soap_ppm": 333.6724274147821,
+          "s25_ffa_pct": 0.05627820706697559,
+          "s25_soap_ppm": 40.43025500882585,
+          "s25_phosphorus_ppm": 4.008145521695952,
+          "s25_moisture_pct": 0.05030334547442742,
+          "s25_impurities_pct": 0.041085882039431795,
+          "s15_moisture_pct": 40.690960383544144
+        },
+        "actual_excess_pct": 0.01047419120996438,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-26 08:00",
+        "lab_row": 590,
+        "feed_ffa_pct": 1.27,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 213.86,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 30.75,
+          "s25_phosphorus_ppm": 3.48,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 38.87
+        },
+        "original": {
+          "s14_ffa_pct": 0.03901599645609922,
+          "s14_soap_ppm": 528.1537351928258,
+          "s25_ffa_pct": 0.05734191824407217,
+          "s25_soap_ppm": 108.61477435259279,
+          "s25_phosphorus_ppm": 4.625815420206499,
+          "s25_moisture_pct": 0.04582758882573473,
+          "s25_impurities_pct": 0.041475081984215824,
+          "s15_moisture_pct": 44.234125359856066
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03902645018142528,
+          "s14_soap_ppm": 366.5700770686012,
+          "s25_ffa_pct": 0.05735129850847453,
+          "s25_soap_ppm": 51.42210538157289,
+          "s25_phosphorus_ppm": 4.626455683444191,
+          "s25_moisture_pct": 0.045835085521228565,
+          "s25_impurities_pct": 0.04148186667588703,
+          "s15_moisture_pct": 44.017019077935345
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.039028329644585386,
+          "s14_soap_ppm": 510.6464551117973,
+          "s25_ffa_pct": 0.056668537509143316,
+          "s25_soap_ppm": 99.33530231865741,
+          "s25_phosphorus_ppm": 4.397422268474093,
+          "s25_moisture_pct": 0.050388307991265514,
+          "s25_impurities_pct": 0.041292101848846886,
+          "s15_moisture_pct": 40.64961745519485
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03903853364994644,
+          "s14_soap_ppm": 352.9679930097643,
+          "s25_ffa_pct": 0.056677404026276045,
+          "s25_soap_ppm": 46.65709573373529,
+          "s25_phosphorus_ppm": 4.398001873046813,
+          "s25_moisture_pct": 0.05039619188620496,
+          "s25_impurities_pct": 0.041298562526051234,
+          "s15_moisture_pct": 40.44350137316212
+        },
+        "actual_excess_pct": 0.002903559286473062,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-27 08:00",
+        "lab_row": 614,
+        "feed_ffa_pct": 1.26,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 265.01,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 31.55,
+          "s25_phosphorus_ppm": 3.45,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 37.59
+        },
+        "original": {
+          "s14_ffa_pct": 0.03868606489698732,
+          "s14_soap_ppm": 532.4408037505818,
+          "s25_ffa_pct": 0.05634809965261439,
+          "s25_soap_ppm": 111.80596055894395,
+          "s25_phosphorus_ppm": 4.475125493474544,
+          "s25_moisture_pct": 0.04620901689617934,
+          "s25_impurities_pct": 0.041532064512753264,
+          "s15_moisture_pct": 44.563423645879126
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03869647196123575,
+          "s14_soap_ppm": 370.2076365518656,
+          "s25_ffa_pct": 0.056357353090455774,
+          "s25_soap_ppm": 54.41007438830695,
+          "s25_phosphorus_ppm": 4.4757468583106945,
+          "s25_moisture_pct": 0.046216605302322515,
+          "s25_impurities_pct": 0.041538884873684026,
+          "s15_moisture_pct": 44.34145811040353
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03869778298576614,
+          "s14_soap_ppm": 515.623344380874,
+          "s25_ffa_pct": 0.05631970885339281,
+          "s25_soap_ppm": 100.97148487995013,
+          "s25_phosphorus_ppm": 4.258241848490127,
+          "s25_moisture_pct": 0.05035790783519344,
+          "s25_impurities_pct": 0.04135904412704867,
+          "s15_moisture_pct": 40.7076170370294
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03870795237192412,
+          "s14_soap_ppm": 357.1388670062781,
+          "s25_ffa_pct": 0.05632857176907791,
+          "s25_soap_ppm": 47.91997105841642,
+          "s25_phosphorus_ppm": 4.25880582064969,
+          "s25_moisture_pct": 0.05036583255462662,
+          "s25_impurities_pct": 0.04136555271397813,
+          "s15_moisture_pct": 40.49645336167152
+        },
+        "actual_excess_pct": 0.003987290014107012,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-28 08:00",
+        "lab_row": 638,
+        "feed_ffa_pct": 1.15,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 227.32,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 28.31,
+          "s25_phosphorus_ppm": 3.97,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.89
+        },
+        "original": {
+          "s14_ffa_pct": 0.03526266783140487,
+          "s14_soap_ppm": 477.24098764678996,
+          "s25_ffa_pct": 0.055186009484214475,
+          "s25_soap_ppm": 85.84917819666276,
+          "s25_phosphorus_ppm": 4.521851302577063,
+          "s25_moisture_pct": 0.04614297294601134,
+          "s25_impurities_pct": 0.04138779904430387,
+          "s15_moisture_pct": 41.77397013929005
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.035271203149161635,
+          "s14_soap_ppm": 331.25531182911476,
+          "s25_ffa_pct": 0.05519410106203931,
+          "s25_soap_ppm": 35.30640945841409,
+          "s25_phosphorus_ppm": 4.522411095443171,
+          "s25_moisture_pct": 0.04614973860020796,
+          "s25_impurities_pct": 0.041393867477229083,
+          "s15_moisture_pct": 41.56426336835619
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.035270062835890216,
+          "s14_soap_ppm": 468.24434445358776,
+          "s25_ffa_pct": 0.05304860067862739,
+          "s25_soap_ppm": 85.913788413817,
+          "s25_phosphorus_ppm": 4.3644830976409565,
+          "s25_moisture_pct": 0.05020245917278899,
+          "s25_impurities_pct": 0.041272541031598164,
+          "s15_moisture_pct": 40.445263299266045
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03527848953922891,
+          "s14_soap_ppm": 324.14444866646136,
+          "s25_ffa_pct": 0.05305616961181136,
+          "s25_soap_ppm": 38.062142636717226,
+          "s25_phosphorus_ppm": 4.365007124814341,
+          "s25_moisture_pct": 0.05020962202071125,
+          "s25_impurities_pct": 0.04127842976572884,
+          "s15_moisture_pct": 40.24202272753408
+        },
+        "actual_excess_pct": -6.840165608983471e-05,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-29 08:00",
+        "lab_row": 662,
+        "feed_ffa_pct": 1.16,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 245.87,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 29.78,
+          "s25_phosphorus_ppm": 4.21,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 40.1
+        },
+        "original": {
+          "s14_ffa_pct": 0.03554244025961306,
+          "s14_soap_ppm": 448.85924782309235,
+          "s25_ffa_pct": 0.05705364174813092,
+          "s25_soap_ppm": 71.22763069772299,
+          "s25_phosphorus_ppm": 3.897964677810415,
+          "s25_moisture_pct": 0.04591231523723429,
+          "s25_impurities_pct": 0.04103147121531757,
+          "s15_moisture_pct": 43.807738678842796
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03555066411273404,
+          "s14_soap_ppm": 309.3014021866313,
+          "s25_ffa_pct": 0.05706159808270863,
+          "s25_soap_ppm": 23.61458002202063,
+          "s25_phosphorus_ppm": 3.8984254781877983,
+          "s25_moisture_pct": 0.04591871787394725,
+          "s25_impurities_pct": 0.041037193200859634,
+          "s15_moisture_pct": 43.600236964525735
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03555359193701579,
+          "s14_soap_ppm": 476.4391029531796,
+          "s25_ffa_pct": 0.053377725944200566,
+          "s25_soap_ppm": 88.33536495864668,
+          "s25_phosphorus_ppm": 3.9667014284300173,
+          "s25_moisture_pct": 0.05017179023320895,
+          "s25_impurities_pct": 0.04129441949016008,
+          "s15_moisture_pct": 40.79849256108477
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.035562213917494215,
+          "s14_soap_ppm": 330.17766255206635,
+          "s25_ffa_pct": 0.05338546167558623,
+          "s25_soap_ppm": 39.66260062730454,
+          "s25_phosphorus_ppm": 3.9671849831184316,
+          "s25_moisture_pct": 0.05017906134649669,
+          "s25_impurities_pct": 0.04130040405640475,
+          "s15_moisture_pct": 40.5871315334345
+        },
+        "actual_excess_pct": -0.005004042112926415,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-05-30 08:00",
+        "lab_row": 686,
+        "feed_ffa_pct": 1.13,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 275.21,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 27.92,
+          "s25_phosphorus_ppm": 4.48,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 44.55
+        },
+        "original": {
+          "s14_ffa_pct": 0.034645130043790384,
+          "s14_soap_ppm": 441.9022327306412,
+          "s25_ffa_pct": 0.05428980220577456,
+          "s25_soap_ppm": 75.47643732862586,
+          "s25_phosphorus_ppm": 4.487806612211484,
+          "s25_moisture_pct": 0.04596342670744065,
+          "s25_impurities_pct": 0.0365172521871654,
+          "s15_moisture_pct": 43.61652302640921
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03465301268295963,
+          "s14_soap_ppm": 304.6685828439539,
+          "s25_ffa_pct": 0.0542972682319534,
+          "s25_soap_ppm": 28.26753775900897,
+          "s25_phosphorus_ppm": 4.488329381050496,
+          "s25_moisture_pct": 0.04596974767626213,
+          "s25_impurities_pct": 0.03652227410195844,
+          "s15_moisture_pct": 43.4171111347688
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03465375880490431,
+          "s14_soap_ppm": 464.4408065300901,
+          "s25_ffa_pct": 0.052379236414582565,
+          "s25_soap_ppm": 84.91557182197631,
+          "s25_phosphorus_ppm": 4.573190438612448,
+          "s25_moisture_pct": 0.050192923369331156,
+          "s25_impurities_pct": 0.03672358150474691,
+          "s15_moisture_pct": 40.25540843794491
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.034661951987048634,
+          "s14_soap_ppm": 321.8415715665909,
+          "s25_ffa_pct": 0.05238663168686319,
+          "s25_soap_ppm": 37.56558531404796,
+          "s25_phosphorus_ppm": 4.573733492030336,
+          "s25_moisture_pct": 0.05020000996242195,
+          "s25_impurities_pct": 0.036728766400574674,
+          "s15_moisture_pct": 40.0538286738592
+        },
+        "actual_excess_pct": 0.0009067272214824972,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-10 00:00",
+        "lab_row": 29,
+        "feed_ffa_pct": 0.94,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 238.88,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 28.45,
+          "s25_phosphorus_ppm": 2.85,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 40.38
+        },
+        "original": {
+          "s14_ffa_pct": 0.028707192170427123,
+          "s14_soap_ppm": 284.5625893682397,
+          "s25_ffa_pct": 0.04798184932729668,
+          "s25_soap_ppm": 25.41185100839359,
+          "s25_phosphorus_ppm": 3.075851806898053,
+          "s25_moisture_pct": 0.04531588183545719,
+          "s25_impurities_pct": 0.03522552011594169,
+          "s15_moisture_pct": 40.40465356244253
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.02871166460513009,
+          "s14_soap_ppm": 190.5691091598195,
+          "s25_ffa_pct": 0.04288172365723882,
+          "s25_soap_ppm": 11.599501549537598,
+          "s25_phosphorus_ppm": 3.076201553055363,
+          "s25_moisture_pct": 0.045321631104652184,
+          "s25_impurities_pct": 0.03522998921131129,
+          "s15_moisture_pct": 40.24685052121554
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.02870711130697691,
+          "s14_soap_ppm": 303.8202062051411,
+          "s25_ffa_pct": 0.0477019307820336,
+          "s25_soap_ppm": 30.996814041592465,
+          "s25_phosphorus_ppm": 3.1801804519270145,
+          "s25_moisture_pct": 0.049650378061853344,
+          "s25_impurities_pct": 0.0355091710678512,
+          "s15_moisture_pct": 40.502976683803354
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.028711814772532204,
+          "s14_soap_ppm": 204.9742174548496,
+          "s25_ffa_pct": 0.043952467812608136,
+          "s25_soap_ppm": 11.79353896562552,
+          "s25_phosphorus_ppm": 3.180522502017668,
+          "s25_moisture_pct": 0.049656430144353926,
+          "s25_impurities_pct": 0.03551349942226095,
+          "s15_moisture_pct": 40.33668062560341
+        },
+        "actual_excess_pct": 0.005230476033458365,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-11 08:00",
+        "lab_row": 53,
+        "feed_ffa_pct": 0.93,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 273.38,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 32.12,
+          "s25_phosphorus_ppm": 2.6,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.03,
+          "s15_moisture_pct": 40.51
+        },
+        "original": {
+          "s14_ffa_pct": 0.028395937181648134,
+          "s14_soap_ppm": 341.087261890055,
+          "s25_ffa_pct": 0.04988323762313894,
+          "s25_soap_ppm": 41.13838129097928,
+          "s25_phosphorus_ppm": 3.7640660285537626,
+          "s25_moisture_pct": 0.03647478803918051,
+          "s25_impurities_pct": 0.04059203710384099,
+          "s15_moisture_pct": 39.314017602313434
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.02840099930245736,
+          "s14_soap_ppm": 233.5447822744407,
+          "s25_ffa_pct": 0.04577248374940599,
+          "s25_soap_ppm": 16.199070211206852,
+          "s25_phosphorus_ppm": 3.7645242366495384,
+          "s25_moisture_pct": 0.03647978528175085,
+          "s25_impurities_pct": 0.04059759843172628,
+          "s15_moisture_pct": 39.13144247384968
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.028397705618919546,
+          "s14_soap_ppm": 366.7053687332966,
+          "s25_ffa_pct": 0.04674565493429498,
+          "s25_soap_ppm": 52.74483437725865,
+          "s25_phosphorus_ppm": 3.71308982278763,
+          "s25_moisture_pct": 0.04976665845718351,
+          "s25_impurities_pct": 0.040929070601506023,
+          "s15_moisture_pct": 40.355231148300874
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.02840305887781735,
+          "s14_soap_ppm": 252.9897029231278,
+          "s25_ffa_pct": 0.046750869533511055,
+          "s25_soap_ppm": 15.985349491751613,
+          "s25_phosphorus_ppm": 3.713438527045191,
+          "s25_moisture_pct": 0.04977221005718873,
+          "s25_impurities_pct": 0.0409336363456329,
+          "s15_moisture_pct": 40.16183562685179
+        },
+        "actual_excess_pct": -0.0024315027462023884,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-12 08:00",
+        "lab_row": 77,
+        "feed_ffa_pct": 0.88,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 240.36,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 33.59,
+          "s25_phosphorus_ppm": 4.04,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 38.91
+        },
+        "original": {
+          "s14_ffa_pct": 0.02685785142697923,
+          "s14_soap_ppm": 325.7159193200966,
+          "s25_ffa_pct": 0.04544805214300481,
+          "s25_soap_ppm": 46.83241425302528,
+          "s25_phosphorus_ppm": 3.8573241289611273,
+          "s25_moisture_pct": 0.03678835545870741,
+          "s25_impurities_pct": 0.040588740203432325,
+          "s15_moisture_pct": 40.17902813338235
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.026862420631195108,
+          "s14_soap_ppm": 223.08360676716964,
+          "s25_ffa_pct": 0.043456263470709224,
+          "s25_soap_ppm": 15.39620534153704,
+          "s25_phosphorus_ppm": 3.8577266136370256,
+          "s25_moisture_pct": 0.03679273276034566,
+          "s25_impurities_pct": 0.040593569697895224,
+          "s15_moisture_pct": 39.9997403666393
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.026857195459107547,
+          "s14_soap_ppm": 346.6281833451896,
+          "s25_ffa_pct": 0.04526138921055955,
+          "s25_soap_ppm": 46.3238535070883,
+          "s25_phosphorus_ppm": 3.8055948109008044,
+          "s25_moisture_pct": 0.049708669449717635,
+          "s25_impurities_pct": 0.04089933657488101,
+          "s15_moisture_pct": 40.219410476658396
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.026861982706559987,
+          "s14_soap_ppm": 239.09933984398637,
+          "s25_ffa_pct": 0.04464295654416369,
+          "s25_soap_ppm": 13.748590058732994,
+          "s25_phosphorus_ppm": 3.8059482858950626,
+          "s25_moisture_pct": 0.04971411511809684,
+          "s25_impurities_pct": 0.04090381716602099,
+          "s15_moisture_pct": 40.031139778610886
+        },
+        "actual_excess_pct": 0.0059114733576306,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-13 08:00",
+        "lab_row": 101,
+        "feed_ffa_pct": 0.88,
+        "observed": {
+          "s14_ffa_pct": 0.04,
+          "s14_soap_ppm": 328.32,
+          "s25_ffa_pct": 0.07,
+          "s25_soap_ppm": 35.31,
+          "s25_phosphorus_ppm": 4.04,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 40.04
+        },
+        "original": {
+          "s14_ffa_pct": 0.026832591129866815,
+          "s14_soap_ppm": 347.3393036051736,
+          "s25_ffa_pct": 0.04719293571132053,
+          "s25_soap_ppm": 47.776421965541765,
+          "s25_phosphorus_ppm": 3.613463353429181,
+          "s25_moisture_pct": 0.03680229260062061,
+          "s25_impurities_pct": 0.03636202479313012,
+          "s15_moisture_pct": 40.378123621558416
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.026837373277726454,
+          "s14_soap_ppm": 239.82663715390458,
+          "s25_ffa_pct": 0.044674961402714194,
+          "s25_soap_ppm": 16.54830170351283,
+          "s25_phosphorus_ppm": 3.61386701077509,
+          "s25_moisture_pct": 0.03680697675238825,
+          "s25_impurities_pct": 0.03636665290813801,
+          "s15_moisture_pct": 40.18045284771674
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.026834686184768593,
+          "s14_soap_ppm": 345.5858391270644,
+          "s25_ffa_pct": 0.045353256825137314,
+          "s25_soap_ppm": 45.6383002344019,
+          "s25_phosphorus_ppm": 3.3352819039988244,
+          "s25_moisture_pct": 0.04965478012988813,
+          "s25_impurities_pct": 0.03631498929833068,
+          "s15_moisture_pct": 40.91618636056958
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.026839457169446915,
+          "s14_soap_ppm": 238.33220674707243,
+          "s25_ffa_pct": 0.044561553729144214,
+          "s25_soap_ppm": 13.713600742456451,
+          "s25_phosphorus_ppm": 3.3355949034136954,
+          "s25_moisture_pct": 0.04966026483679843,
+          "s25_impurities_pct": 0.036319000534957464,
+          "s15_moisture_pct": 40.719541665892535
+        },
+        "actual_excess_pct": -0.000518973593979352,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-14 08:00",
+        "lab_row": 126,
+        "feed_ffa_pct": 0.77,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 277.56,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 28.29,
+          "s25_phosphorus_ppm": 3.14,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 41.12
+        },
+        "original": {
+          "s14_ffa_pct": 0.023468087725893403,
+          "s14_soap_ppm": 300.83583106721517,
+          "s25_ffa_pct": 0.04056858434248086,
+          "s25_soap_ppm": 43.72875356159744,
+          "s25_phosphorus_ppm": 4.253849071132493,
+          "s25_moisture_pct": 0.03648191536213977,
+          "s25_impurities_pct": 0.036234932951767336,
+          "s15_moisture_pct": 39.71040542833524
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.023471732519432447,
+          "s14_soap_ppm": 207.13834189132112,
+          "s25_ffa_pct": 0.03887621585656393,
+          "s25_soap_ppm": 14.366397256633837,
+          "s25_phosphorus_ppm": 4.25425082614867,
+          "s25_moisture_pct": 0.03648585590794526,
+          "s25_impurities_pct": 0.036238846820094636,
+          "s15_moisture_pct": 39.536118357679854
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.023466154459661118,
+          "s14_soap_ppm": 307.9355566722787,
+          "s25_ffa_pct": 0.04191859438525968,
+          "s25_soap_ppm": 34.13828188304509,
+          "s25_phosphorus_ppm": 4.0926721483707516,
+          "s25_moisture_pct": 0.04955865370669664,
+          "s25_impurities_pct": 0.03636131124810776,
+          "s15_moisture_pct": 39.3741334432847
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.023469856950370818,
+          "s14_soap_ppm": 212.74811265894158,
+          "s25_ffa_pct": 0.03928664773531496,
+          "s25_soap_ppm": 12.255684708592552,
+          "s25_phosphorus_ppm": 4.093065573516037,
+          "s25_moisture_pct": 0.04956415182154657,
+          "s25_impurities_pct": 0.03636534522906533,
+          "s15_moisture_pct": 39.19652043653839
+        },
+        "actual_excess_pct": 0.010541719538845529,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-15 08:00",
+        "lab_row": 151,
+        "feed_ffa_pct": 0.8,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 295.54,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 34.62,
+          "s25_phosphorus_ppm": 5.2,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 38.66
+        },
+        "original": {
+          "s14_ffa_pct": 0.024396591323993574,
+          "s14_soap_ppm": 319.43295096861505,
+          "s25_ffa_pct": 0.04398204376249761,
+          "s25_soap_ppm": 40.66233867143762,
+          "s25_phosphorus_ppm": 4.4059661141137765,
+          "s25_moisture_pct": 0.03650278778849554,
+          "s25_impurities_pct": 0.036382874139109615,
+          "s15_moisture_pct": 38.73458565415126
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.02440058583770988,
+          "s14_soap_ppm": 220.656344521753,
+          "s25_ffa_pct": 0.04081000929114032,
+          "s25_soap_ppm": 15.298481221769551,
+          "s25_phosphorus_ppm": 4.406440607025375,
+          "s25_moisture_pct": 0.036507249223777315,
+          "s25_impurities_pct": 0.03638732091833308,
+          "s15_moisture_pct": 38.555674964500454
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.024397062637641694,
+          "s14_soap_ppm": 319.6624011277109,
+          "s25_ffa_pct": 0.0427929459086411,
+          "s25_soap_ppm": 37.968611233735345,
+          "s25_phosphorus_ppm": 4.16511899803747,
+          "s25_moisture_pct": 0.049622614933122,
+          "s25_impurities_pct": 0.03638334643736502,
+          "s15_moisture_pct": 39.56148876693007
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.024401059605127947,
+          "s14_soap_ppm": 220.82706466563914,
+          "s25_ffa_pct": 0.04081996429711321,
+          "s25_soap_ppm": 12.71124115676513,
+          "s25_phosphorus_ppm": 4.165513537455843,
+          "s25_moisture_pct": 0.04962807859087108,
+          "s25_impurities_pct": 0.03638735239619988,
+          "s15_moisture_pct": 39.382362767469424
+        },
+        "actual_excess_pct": 0.004813761470284371,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-17 08:00",
+        "lab_row": 199,
+        "feed_ffa_pct": 0.81,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 301.22,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 29.51,
+          "s25_phosphorus_ppm": 3.88,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 41.27
+        },
+        "original": {
+          "s14_ffa_pct": 0.024680489983982305,
+          "s14_soap_ppm": 331.3031685463099,
+          "s25_ffa_pct": 0.04438418210515985,
+          "s25_soap_ppm": 44.485505915975075,
+          "s25_phosphorus_ppm": 3.911125086163643,
+          "s25_moisture_pct": 0.036716716678925405,
+          "s25_impurities_pct": 0.04103557405344358,
+          "s15_moisture_pct": 39.459612085151804
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.024684651999877683,
+          "s14_soap_ppm": 229.5704271370238,
+          "s25_ffa_pct": 0.041757894965232835,
+          "s25_soap_ppm": 15.86193440032952,
+          "s25_phosphorus_ppm": 3.9115433234160464,
+          "s25_moisture_pct": 0.036721194319703346,
+          "s25_impurities_pct": 0.04104057838325157,
+          "s15_moisture_pct": 39.26705483431633
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.024681590626823572,
+          "s14_soap_ppm": 317.341721308497,
+          "s25_ffa_pct": 0.04325966017328402,
+          "s25_soap_ppm": 36.65755932199817,
+          "s25_phosphorus_ppm": 3.544590475865734,
+          "s25_moisture_pct": 0.049561579011205906,
+          "s25_impurities_pct": 0.04080646614904925,
+          "s15_moisture_pct": 40.161673813874245
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.024685623133805644,
+          "s14_soap_ppm": 218.77669896222548,
+          "s25_ffa_pct": 0.04095194134160358,
+          "s25_soap_ppm": 12.602416654623534,
+          "s25_phosphorus_ppm": 3.5449337299687533,
+          "s25_moisture_pct": 0.049567134103481854,
+          "s25_impurities_pct": 0.04081103992755744,
+          "s15_moisture_pct": 39.97548606988167
+        },
+        "actual_excess_pct": 0.0030081727526394854,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-19 08:00",
+        "lab_row": 247,
+        "feed_ffa_pct": 0.98,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 306.58,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 34.59,
+          "s25_phosphorus_ppm": 3.19,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.53
+        },
+        "original": {
+          "s14_ffa_pct": 0.02995700279776461,
+          "s14_soap_ppm": 388.75960328692315,
+          "s25_ffa_pct": 0.047454432624101144,
+          "s25_soap_ppm": 74.66543508080241,
+          "s25_phosphorus_ppm": 4.043793576125069,
+          "s25_moisture_pct": 0.03685992449688234,
+          "s25_impurities_pct": 0.040987835607162924,
+          "s15_moisture_pct": 40.5266458956295
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.02996298771138381,
+          "s14_soap_ppm": 268.24797559578235,
+          "s25_ffa_pct": 0.047460426803824736,
+          "s25_soap_ppm": 27.635140328718407,
+          "s25_phosphorus_ppm": 4.04423281933434,
+          "s25_moisture_pct": 0.036864580437324886,
+          "s25_impurities_pct": 0.04099301296235452,
+          "s15_moisture_pct": 40.33050927408244
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.029955181855280743,
+          "s14_soap_ppm": 394.2542760445538,
+          "s25_ffa_pct": 0.04813562646128099,
+          "s25_soap_ppm": 61.82359716672517,
+          "s25_phosphorus_ppm": 3.8731314988392453,
+          "s25_moisture_pct": 0.04987936027902824,
+          "s25_impurities_pct": 0.041072902205341696,
+          "s15_moisture_pct": 40.513549207788394
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.02996122320688856,
+          "s14_soap_ppm": 272.5999319186921,
+          "s25_ffa_pct": 0.04814138947136465,
+          "s25_soap_ppm": 22.125558604473124,
+          "s25_phosphorus_ppm": 3.873521614682943,
+          "s25_moisture_pct": 0.04988533205663637,
+          "s25_impurities_pct": 0.04107781963484196,
+          "s15_moisture_pct": 40.315214612933985
+        },
+        "actual_excess_pct": 0.009373923320814524,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-20 08:00",
+        "lab_row": 271,
+        "feed_ffa_pct": 0.98,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 285.17,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 32.26,
+          "s25_phosphorus_ppm": 4.35,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 37.08
+        },
+        "original": {
+          "s14_ffa_pct": 0.02995300916411753,
+          "s14_soap_ppm": 400.7116012918198,
+          "s25_ffa_pct": 0.04732781493414083,
+          "s25_soap_ppm": 79.66046232897901,
+          "s25_phosphorus_ppm": 4.069763530235077,
+          "s25_moisture_pct": 0.03682003750583106,
+          "s25_impurities_pct": 0.041136210954496266,
+          "s15_moisture_pct": 40.5158341448232
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.02995913015327539,
+          "s14_soap_ppm": 277.4459793275516,
+          "s25_ffa_pct": 0.04733394265192499,
+          "s25_soap_ppm": 31.287321508735523,
+          "s25_phosphorus_ppm": 4.070216204807801,
+          "s25_moisture_pct": 0.03682480474046785,
+          "s25_impurities_pct": 0.04114153702103429,
+          "s15_moisture_pct": 40.31392521544193
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.029951459329297873,
+          "s14_soap_ppm": 394.716761822949,
+          "s25_ffa_pct": 0.048144644971008975,
+          "s25_soap_ppm": 61.929617681535376,
+          "s25_phosphorus_ppm": 3.802387643245365,
+          "s25_moisture_pct": 0.04987259802924563,
+          "s25_impurities_pct": 0.04107448856425337,
+          "s15_moisture_pct": 40.60472004037278
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.029957504964083618,
+          "s14_soap_ppm": 272.96113037961106,
+          "s25_ffa_pct": 0.04815041419681913,
+          "s25_soap_ppm": 22.191461795942914,
+          "s25_phosphorus_ppm": 3.8027709496042372,
+          "s25_moisture_pct": 0.04987857431757309,
+          "s25_impurities_pct": 0.04107941056543766,
+          "s15_moisture_pct": 40.40497060072372
+        },
+        "actual_excess_pct": 0.009219737243310008,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-21 08:00",
+        "lab_row": 295,
+        "feed_ffa_pct": 0.99,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 288.62,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 33.59,
+          "s25_phosphorus_ppm": 4.1,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 37.86
+        },
+        "original": {
+          "s14_ffa_pct": 0.030272398624676275,
+          "s14_soap_ppm": 407.92119169220285,
+          "s25_ffa_pct": 0.04816569060217773,
+          "s25_soap_ppm": 80.284915378616,
+          "s25_phosphorus_ppm": 4.305142852215889,
+          "s25_moisture_pct": 0.03680918423259227,
+          "s25_impurities_pct": 0.041197382143357344,
+          "s15_moisture_pct": 40.16797825831513
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.030278682919159042,
+          "s14_soap_ppm": 282.70360652827264,
+          "s25_ffa_pct": 0.04817202380480375,
+          "s25_soap_ppm": 31.184531691917634,
+          "s25_phosphorus_ppm": 4.305628769935809,
+          "s25_moisture_pct": 0.03681402419272424,
+          "s25_impurities_pct": 0.041202799098154705,
+          "s15_moisture_pct": 39.96726119033564
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.030271736746292414,
+          "s14_soap_ppm": 399.13044427338355,
+          "s25_ffa_pct": 0.04840067868398919,
+          "s25_soap_ppm": 63.494208509369656,
+          "s25_phosphorus_ppm": 4.004014210932385,
+          "s25_moisture_pct": 0.04990935660555509,
+          "s25_impurities_pct": 0.041097561202954665,
+          "s15_moisture_pct": 40.390399512893325
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03027791463760223,
+          "s14_soap_ppm": 276.0285079247784,
+          "s25_ffa_pct": 0.04840654540231235,
+          "s25_soap_ppm": 23.263754010432418,
+          "s25_phosphorus_ppm": 4.004422504099628,
+          "s25_moisture_pct": 0.04991540619297528,
+          "s25_impurities_pct": 0.04110254269953493,
+          "s15_moisture_pct": 40.19311288194561
+        },
+        "actual_excess_pct": 0.008138481906887585,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-22 08:00",
+        "lab_row": 319,
+        "feed_ffa_pct": 0.99,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 296.64,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 31.24,
+          "s25_phosphorus_ppm": 4.21,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 35.53
+        },
+        "original": {
+          "s14_ffa_pct": 0.030257327428249436,
+          "s14_soap_ppm": 399.60122677192277,
+          "s25_ffa_pct": 0.048176058873943314,
+          "s25_soap_ppm": 77.18573383851957,
+          "s25_phosphorus_ppm": 3.9600570075468764,
+          "s25_moisture_pct": 0.03671562533763511,
+          "s25_impurities_pct": 0.03651299926615797,
+          "s15_moisture_pct": 40.59509736404567
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.030263510825308072,
+          "s14_soap_ppm": 276.33100138977983,
+          "s25_ffa_pct": 0.04818229098523679,
+          "s25_soap_ppm": 28.924793116296268,
+          "s25_phosphorus_ppm": 3.9604974117809095,
+          "s25_moisture_pct": 0.03672037491384914,
+          "s25_impurities_pct": 0.03651772263042653,
+          "s15_moisture_pct": 40.39269084186834
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.030256292199217102,
+          "s14_soap_ppm": 399.32043994541345,
+          "s25_ffa_pct": 0.04844419975369216,
+          "s25_soap_ppm": 63.374931925874016,
+          "s25_phosphorus_ppm": 3.7325429929359832,
+          "s25_moisture_pct": 0.049877803320850386,
+          "s25_impurities_pct": 0.03651658353105676,
+          "s15_moisture_pct": 40.779065851244766
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.030262468043471408,
+          "s14_soap_ppm": 276.19651496053274,
+          "s25_ffa_pct": 0.04845007282478169,
+          "s25_soap_ppm": 23.13395240042446,
+          "s25_phosphorus_ppm": 3.7329236608905054,
+          "s25_moisture_pct": 0.04988385019304938,
+          "s25_impurities_pct": 0.0365210105727277,
+          "s15_moisture_pct": 40.57665153567616
+        },
+        "actual_excess_pct": 0.007662450031573809,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-24 08:00",
+        "lab_row": 368,
+        "feed_ffa_pct": 1.15,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 386.7,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 30.05,
+          "s25_phosphorus_ppm": 3.29,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 38.61
+        },
+        "original": {
+          "s14_ffa_pct": 0.03524700311942947,
+          "s14_soap_ppm": 466.00651629343105,
+          "s25_ffa_pct": 0.05088031211750508,
+          "s25_soap_ppm": 97.30497377084527,
+          "s25_phosphorus_ppm": 4.072942943854948,
+          "s25_moisture_pct": 0.04610409126476625,
+          "s25_impurities_pct": 0.036633839120324314,
+          "s15_moisture_pct": 43.235042919188146
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03525540014722192,
+          "s14_soap_ppm": 322.31960797108485,
+          "s25_ffa_pct": 0.05088770597031041,
+          "s25_soap_ppm": 46.55690872300433,
+          "s25_phosphorus_ppm": 4.073444653236058,
+          "s25_moisture_pct": 0.04611079104411799,
+          "s25_impurities_pct": 0.03663916269643611,
+          "s15_moisture_pct": 43.024726319563364
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03524816276678612,
+          "s14_soap_ppm": 458.9659903450696,
+          "s25_ffa_pct": 0.05318703658811507,
+          "s25_soap_ppm": 82.54736802164493,
+          "s25_phosphorus_ppm": 3.9508374357781264,
+          "s25_moisture_pct": 0.05014557761760865,
+          "s25_impurities_pct": 0.036576117194438595,
+          "s15_moisture_pct": 40.87635360902553
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03525645723617945,
+          "s14_soap_ppm": 317.03703706719,
+          "s25_ffa_pct": 0.05319450338345934,
+          "s25_soap_ppm": 35.55064580323388,
+          "s25_phosphorus_ppm": 3.951304654336286,
+          "s25_moisture_pct": 0.05015261743011767,
+          "s25_impurities_pct": 0.036581252024259894,
+          "s15_moisture_pct": 40.67064252376859
+        },
+        "actual_excess_pct": 0.010579654590099187,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-25 08:00",
+        "lab_row": 392,
+        "feed_ffa_pct": 1.16,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 283.02,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 31.87,
+          "s25_phosphorus_ppm": 4.1,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 39.86
+        },
+        "original": {
+          "s14_ffa_pct": 0.03561060455359223,
+          "s14_soap_ppm": 445.8508436266345,
+          "s25_ffa_pct": 0.05193846646541854,
+          "s25_soap_ppm": 88.19731019145702,
+          "s25_phosphorus_ppm": 4.68071374889123,
+          "s25_moisture_pct": 0.04616864740551976,
+          "s25_impurities_pct": 0.0364433996429419,
+          "s15_moisture_pct": 41.99506081637262
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.035618834152050326,
+          "s14_soap_ppm": 306.46212731254616,
+          "s25_ffa_pct": 0.051945761199358974,
+          "s25_soap_ppm": 39.478873588884866,
+          "s25_phosphorus_ppm": 4.681271325991351,
+          "s25_moisture_pct": 0.046175131771003235,
+          "s25_impurities_pct": 0.036448518101810094,
+          "s15_moisture_pct": 41.80411900331996
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03561020188184133,
+          "s14_soap_ppm": 464.6971092563908,
+          "s25_ffa_pct": 0.05332555711253382,
+          "s25_soap_ppm": 84.97372047963351,
+          "s25_phosphorus_ppm": 4.802438979369378,
+          "s25_moisture_pct": 0.05025151479865721,
+          "s25_impurities_pct": 0.03664292334568673,
+          "s15_moisture_pct": 40.009138306991275
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03561868244548212,
+          "s14_soap_ppm": 321.0605374351252,
+          "s25_ffa_pct": 0.053333136972980005,
+          "s25_soap_ppm": 37.35127634784824,
+          "s25_phosphorus_ppm": 4.803013954267856,
+          "s25_moisture_pct": 0.05025865770517348,
+          "s25_impurities_pct": 0.036648131884712665,
+          "s15_moisture_pct": 39.814443422635534
+        },
+        "actual_excess_pct": 0.011388657258168408,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-26 08:00",
+        "lab_row": 416,
+        "feed_ffa_pct": 0.94,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 345.35,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 27.65,
+          "s25_phosphorus_ppm": 6.27,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 41.72
+        },
+        "original": {
+          "s14_ffa_pct": 0.02877766300748258,
+          "s14_soap_ppm": 389.61371576057735,
+          "s25_ffa_pct": 0.02914668107960176,
+          "s25_soap_ppm": 126.42443932966273,
+          "s25_phosphorus_ppm": 4.895012183084731,
+          "s25_moisture_pct": 0.04584950644588922,
+          "s25_impurities_pct": 0.041083974064180684,
+          "s15_moisture_pct": 45.54794831307562
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.028783420416341927,
+          "s14_soap_ppm": 268.9323101461931,
+          "s25_ffa_pct": 0.029150341684779466,
+          "s25_soap_ppm": 80.27051333406261,
+          "s25_phosphorus_ppm": 4.8955365575038465,
+          "s25_moisture_pct": 0.04585526480102518,
+          "s25_impurities_pct": 0.041089133904087305,
+          "s15_moisture_pct": 45.36428438005842
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.028760921716483676,
+          "s14_soap_ppm": 380.19724179024513,
+          "s25_ffa_pct": 0.04675651718231683,
+          "s25_soap_ppm": 58.037732732504104,
+          "s25_phosphorus_ppm": 4.857274872125513,
+          "s25_moisture_pct": 0.049919885822306845,
+          "s25_impurities_pct": 0.04112892170771954,
+          "s15_moisture_pct": 39.24058380385923
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.02876651098165817,
+          "s14_soap_ppm": 262.97028121657615,
+          "s25_ffa_pct": 0.046761904926518875,
+          "s25_soap_ppm": 19.920091183445113,
+          "s25_phosphorus_ppm": 4.857745543907259,
+          "s25_moisture_pct": 0.04992563808084991,
+          "s25_impurities_pct": 0.04113366098521113,
+          "s15_moisture_pct": 39.05922859375565
+        },
+        "actual_excess_pct": 0.051700241817031665,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-27 08:00",
+        "lab_row": 440,
+        "feed_ffa_pct": 1.17,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 371.85,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 34.16,
+          "s25_phosphorus_ppm": 4.91,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 41.43
+        },
+        "original": {
+          "s14_ffa_pct": 0.0359181305876556,
+          "s14_soap_ppm": 472.15073413499994,
+          "s25_ffa_pct": 0.04744745916069939,
+          "s25_soap_ppm": 113.89186673894612,
+          "s25_phosphorus_ppm": 4.659945874909631,
+          "s25_moisture_pct": 0.046016894050901605,
+          "s25_impurities_pct": 0.04121096387631445,
+          "s15_moisture_pct": 43.28234055614381
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.035926832882916745,
+          "s14_soap_ppm": 326.02406944883796,
+          "s25_ffa_pct": 0.04745452867519532,
+          "s25_soap_ppm": 61.08909909470697,
+          "s25_phosphorus_ppm": 4.660535141884192,
+          "s25_moisture_pct": 0.04602375041592737,
+          "s25_impurities_pct": 0.04121710417363845,
+          "s15_moisture_pct": 43.08217583270325
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.035912401479628445,
+          "s14_soap_ppm": 476.7030995226849,
+          "s25_ffa_pct": 0.05358911851212363,
+          "s25_soap_ppm": 88.8173751183566,
+          "s25_phosphorus_ppm": 4.667498209220783,
+          "s25_moisture_pct": 0.05026547998679276,
+          "s25_impurities_pct": 0.041306645431725464,
+          "s15_moisture_pct": 40.184990572458
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.035921136984639015,
+          "s14_soap_ppm": 329.99649219514976,
+          "s25_ffa_pct": 0.05359690713360041,
+          "s25_soap_ppm": 40.02601173469926,
+          "s25_phosphorus_ppm": 4.668069102887338,
+          "s25_moisture_pct": 0.05027278555194918,
+          "s25_impurities_pct": 0.04131264892337965,
+          "s15_moisture_pct": 39.98485174130529
+        },
+        "actual_excess_pct": 0.02254647342418346,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-28 08:00",
+        "lab_row": 465,
+        "feed_ffa_pct": 1.18,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 258.8,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 34.62,
+          "s25_phosphorus_ppm": 4.27,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 43.99
+        },
+        "original": {
+          "s14_ffa_pct": 0.03623753339690463,
+          "s14_soap_ppm": 485.9379554253926,
+          "s25_ffa_pct": 0.04817812239761676,
+          "s25_soap_ppm": 116.96184786654692,
+          "s25_phosphorus_ppm": 4.909725205032937,
+          "s25_moisture_pct": 0.046014299590881304,
+          "s25_impurities_pct": 0.036738775640677124,
+          "s15_moisture_pct": 43.01037917219729
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03624652195694696,
+          "s14_soap_ppm": 336.33817721526106,
+          "s25_ffa_pct": 0.04818547309838891,
+          "s25_soap_ppm": 62.87284178399942,
+          "s25_phosphorus_ppm": 4.910360016573015,
+          "s25_moisture_pct": 0.04602132014981344,
+          "s25_impurities_pct": 0.03674438100122316,
+          "s15_moisture_pct": 42.808125390855245
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.0362333050264454,
+          "s14_soap_ppm": 482.5839705510736,
+          "s25_ffa_pct": 0.05383595320518557,
+          "s25_soap_ppm": 90.85194883028794,
+          "s25_phosphorus_ppm": 4.857299176065217,
+          "s25_moisture_pct": 0.050298701670715235,
+          "s25_impurities_pct": 0.03674620552137346,
+          "s15_moisture_pct": 40.07967750880697
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.036242219792176525,
+          "s14_soap_ppm": 334.1942371734834,
+          "s25_ffa_pct": 0.05384387093053687,
+          "s25_soap_ppm": 41.43793826638444,
+          "s25_phosphorus_ppm": 4.857900284627052,
+          "s25_moisture_pct": 0.05030609916777149,
+          "s25_impurities_pct": 0.03675160983476812,
+          "s15_moisture_pct": 39.880367207901664
+        },
+        "actual_excess_pct": 0.02128314926147092,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-06-29 08:00",
+        "lab_row": 489,
+        "feed_ffa_pct": 1.18,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 341.46,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 30.32,
+          "s25_phosphorus_ppm": 3.73,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 47.11
+        },
+        "original": {
+          "s14_ffa_pct": 0.03621138230216987,
+          "s14_soap_ppm": 544.1230887751441,
+          "s25_ffa_pct": 0.04961964427722191,
+          "s25_soap_ppm": 132.74113695857883,
+          "s25_phosphorus_ppm": 5.158398084483468,
+          "s25_moisture_pct": 0.04492580199499628,
+          "s25_impurities_pct": 0.03725076932531248,
+          "s15_moisture_pct": 42.581168371240345
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.03622113726649646,
+          "s14_soap_ppm": 381.66619836654667,
+          "s25_ffa_pct": 0.04962792308122217,
+          "s25_soap_ppm": 72.87188967267835,
+          "s25_phosphorus_ppm": 5.159124347124754,
+          "s25_moisture_pct": 0.044933297653513976,
+          "s25_impurities_pct": 0.037256984440769185,
+          "s15_moisture_pct": 42.35623442403261
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03621202685720208,
+          "s14_soap_ppm": 524.6323910350536,
+          "s25_ffa_pct": 0.053497396986759566,
+          "s25_soap_ppm": 104.90192396060917,
+          "s25_phosphorus_ppm": 4.925328505796605,
+          "s25_moisture_pct": 0.05033923011178848,
+          "s25_impurities_pct": 0.0371072726282274,
+          "s15_moisture_pct": 40.18301509143211
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.036221505662317965,
+          "s14_soap_ppm": 366.7722993505673,
+          "s25_ffa_pct": 0.05350580149715477,
+          "s25_soap_ppm": 51.71177470416003,
+          "s25_phosphorus_ppm": 4.925976812670179,
+          "s25_moisture_pct": 0.05034713847007487,
+          "s25_impurities_pct": 0.03711310222884551,
+          "s15_moisture_pct": 39.96674545622797
+        },
+        "actual_excess_pct": 0.014994670327890189,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-10 08:00",
+        "lab_row": 54,
+        "feed_ffa_pct": 2.08,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 262.13,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 32.23,
+          "s25_phosphorus_ppm": 2.65,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 37.37
+        },
+        "original": {
+          "s14_ffa_pct": 0.06469179483492311,
+          "s14_soap_ppm": 703.8564228946298,
+          "s25_ffa_pct": 0.08316456311568932,
+          "s25_soap_ppm": 163.45348232297627,
+          "s25_phosphorus_ppm": 3.52328202041203,
+          "s25_moisture_pct": 0.046988537615738735,
+          "s25_impurities_pct": 0.040916462986665125,
+          "s15_moisture_pct": 43.770918105788795
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.06471615028053378,
+          "s14_soap_ppm": 476.87548549387355,
+          "s25_ffa_pct": 0.08318367004889982,
+          "s25_soap_ppm": 83.2616040802947,
+          "s25_phosphorus_ppm": 3.523973809340662,
+          "s25_moisture_pct": 0.0469993331615367,
+          "s25_impurities_pct": 0.04092586348245573,
+          "s15_moisture_pct": 43.563018408930525
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.06469385241787923,
+          "s14_soap_ppm": 774.0561465613234,
+          "s25_ffa_pct": 0.08170442679633771,
+          "s25_soap_ppm": 180.8179043631,
+          "s25_phosphorus_ppm": 3.744152660640846,
+          "s25_moisture_pct": 0.05151388887269534,
+          "s25_impurities_pct": 0.04139108901839947,
+          "s15_moisture_pct": 42.07510343571269
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.06472004200843838,
+          "s14_soap_ppm": 530.0180493093794,
+          "s25_ffa_pct": 0.08172432911151785,
+          "s25_soap_ppm": 98.05505088692226,
+          "s25_phosphorus_ppm": 3.7449250813486663,
+          "s25_moisture_pct": 0.05152643709918317,
+          "s25_impurities_pct": 0.04140117144026562,
+          "s15_moisture_pct": 41.853800654614595
+        },
+        "actual_excess_pct": 0.003490009044148533,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-12 08:00",
+        "lab_row": 103,
+        "feed_ffa_pct": 1.82,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 306.91,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 26.86,
+          "s25_phosphorus_ppm": 3.83,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 29.94
+        },
+        "original": {
+          "s14_ffa_pct": 0.056315103780291184,
+          "s14_soap_ppm": 630.2391399693016,
+          "s25_ffa_pct": 0.07471782811312198,
+          "s25_soap_ppm": 159.05190846115966,
+          "s25_phosphorus_ppm": 3.2654872116506377,
+          "s25_moisture_pct": 0.0377717573888929,
+          "s25_impurities_pct": 0.03629965316051869,
+          "s15_moisture_pct": 44.07197750527031
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.05633396243268411,
+          "s14_soap_ppm": 428.31822781268795,
+          "s25_ffa_pct": 0.07473377338296909,
+          "s25_soap_ppm": 78.65230943508935,
+          "s25_phosphorus_ppm": 3.2660915580582115,
+          "s25_moisture_pct": 0.037779818127265184,
+          "s25_impurities_pct": 0.036307399742286625,
+          "s15_moisture_pct": 43.85901706146103
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05631656772366064,
+          "s14_soap_ppm": 698.8523118216284,
+          "s25_ffa_pct": 0.07362218791333823,
+          "s25_soap_ppm": 157.55385977486293,
+          "s25_phosphorus_ppm": 3.3101149988043344,
+          "s25_moisture_pct": 0.05108716730308809,
+          "s25_impurities_pct": 0.0367533569522793,
+          "s15_moisture_pct": 42.27865180259783
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05633697027300671,
+          "s14_soap_ppm": 480.431322870975,
+          "s25_ffa_pct": 0.07363823177875711,
+          "s25_soap_ppm": 83.51766915973671,
+          "s25_phosphorus_ppm": 3.3107247485316993,
+          "s25_moisture_pct": 0.051098300300626925,
+          "s25_impurities_pct": 0.03676136630284803,
+          "s15_moisture_pct": 42.05025138713009
+        },
+        "actual_excess_pct": 0.0031145403188669652,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-13 08:00",
+        "lab_row": 128,
+        "feed_ffa_pct": 1.76,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 272.38,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 31.69,
+          "s25_phosphorus_ppm": 2.88,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 30.28
+        },
+        "original": {
+          "s14_ffa_pct": 0.05444171484598909,
+          "s14_soap_ppm": 597.7575238247823,
+          "s25_ffa_pct": 0.07654970541475246,
+          "s25_soap_ppm": 132.0597818656224,
+          "s25_phosphorus_ppm": 3.5655234976270496,
+          "s25_moisture_pct": 0.037950924995229694,
+          "s25_impurities_pct": 0.040733001526632305,
+          "s15_moisture_pct": 43.01850989822354
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.05445907723203048,
+          "s14_soap_ppm": 405.4498834920878,
+          "s25_ffa_pct": 0.07656513807801926,
+          "s25_soap_ppm": 57.10129056816571,
+          "s25_phosphorus_ppm": 3.566146512183604,
+          "s25_moisture_pct": 0.037958576022009506,
+          "s25_impurities_pct": 0.040741213428859765,
+          "s15_moisture_pct": 42.813948404061804
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05444687625868103,
+          "s14_soap_ppm": 667.759552209904,
+          "s25_ffa_pct": 0.0718095113373135,
+          "s25_soap_ppm": 147.9110002406508,
+          "s25_phosphorus_ppm": 3.6350064620382625,
+          "s25_moisture_pct": 0.051022330154650034,
+          "s25_impurities_pct": 0.04127441496839804,
+          "s15_moisture_pct": 41.87920964346312
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05446577989723416,
+          "s14_soap_ppm": 458.42498742610434,
+          "s25_ffa_pct": 0.07182449371723107,
+          "s25_soap_ppm": 77.15446550474418,
+          "s25_phosphorus_ppm": 3.6356479172177676,
+          "s25_moisture_pct": 0.051032975484501475,
+          "s25_impurities_pct": 0.041283026487323814,
+          "s15_moisture_pct": 41.65908041307959
+        },
+        "actual_excess_pct": -0.007002123703308443,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-15 08:00",
+        "lab_row": 176,
+        "feed_ffa_pct": 1.75,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 341.79,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 30.26,
+          "s25_phosphorus_ppm": 3.78,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": null
+        },
+        "original": {
+          "s14_ffa_pct": 0.0541227600250768,
+          "s14_soap_ppm": 607.6878854987336,
+          "s25_ffa_pct": 0.07386244568506567,
+          "s25_soap_ppm": 101.25148541499622,
+          "s25_phosphorus_ppm": 3.190977970441012,
+          "s25_moisture_pct": 0.06841518158939679,
+          "s25_impurities_pct": 0.03628924119441725,
+          "s15_moisture_pct": 43.336582391894886
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.054140217183638276,
+          "s14_soap_ppm": 413.19424919760223,
+          "s25_ffa_pct": 0.07387587993443365,
+          "s25_soap_ppm": 47.41866281575493,
+          "s25_phosphorus_ppm": 3.1914636692241536,
+          "s25_moisture_pct": 0.0684276250794749,
+          "s25_impurities_pct": 0.03629584155419493,
+          "s15_moisture_pct": 43.12868565594968
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05412665835456365,
+          "s14_soap_ppm": 676.5736969034964,
+          "s25_ffa_pct": 0.07140467034189935,
+          "s25_soap_ppm": 150.8903583372477,
+          "s25_phosphorus_ppm": 3.713078021774906,
+          "s25_moisture_pct": 0.05102729314856562,
+          "s25_impurities_pct": 0.036765842636948126,
+          "s15_moisture_pct": 41.87819120455221
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05414561018217335,
+          "s14_soap_ppm": 465.46698563564786,
+          "s25_ffa_pct": 0.07141970407257725,
+          "s25_soap_ppm": 79.4022704708794,
+          "s25_phosphorus_ppm": 3.713738556576785,
+          "s25_moisture_pct": 0.05103803657163227,
+          "s25_impurities_pct": 0.03677358341599947,
+          "s15_moisture_pct": 41.6549069803309
+        },
+        "actual_excess_pct": -0.0005317976748097189,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-16 08:00",
+        "lab_row": 200,
+        "feed_ffa_pct": 1.76,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 264.71,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 30.7,
+          "s25_phosphorus_ppm": 3.01,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 30.64
+        },
+        "original": {
+          "s14_ffa_pct": 0.05446951310176638,
+          "s14_soap_ppm": 623.4201898460028,
+          "s25_ffa_pct": 0.07659577900334433,
+          "s25_soap_ppm": 133.1491139256108,
+          "s25_phosphorus_ppm": 3.8662323413223456,
+          "s25_moisture_pct": 0.04206360770147905,
+          "s25_impurities_pct": 0.03640657851785306,
+          "s15_moisture_pct": 42.63835426927163
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.054487455043602605,
+          "s14_soap_ppm": 424.80320013009344,
+          "s25_ffa_pct": 0.07661141680883637,
+          "s25_soap_ppm": 59.79573348705724,
+          "s25_phosphorus_ppm": 3.8669095765250914,
+          "s25_moisture_pct": 0.04207219541380587,
+          "s25_impurities_pct": 0.036414011290270824,
+          "s15_moisture_pct": 42.4298451149136
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05447319626796272,
+          "s14_soap_ppm": 694.8448220579977,
+          "s25_ffa_pct": 0.07157677448343501,
+          "s25_soap_ppm": 156.95159670530182,
+          "s25_phosphorus_ppm": 4.043890625485101,
+          "s25_moisture_pct": 0.05110697511664058,
+          "s25_impurities_pct": 0.03688405463302717,
+          "s15_moisture_pct": 41.7462649633634
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.054492686747288584,
+          "s14_soap_ppm": 479.1256928803024,
+          "s25_ffa_pct": 0.0715921863959493,
+          "s25_soap_ppm": 83.73987007955871,
+          "s25_phosphorus_ppm": 4.04462550933921,
+          "s25_moisture_pct": 0.05111797947154554,
+          "s25_impurities_pct": 0.03689199650840894,
+          "s15_moisture_pct": 41.52218788171388
+        },
+        "actual_excess_pct": -0.00620136355015569,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-17 08:00",
+        "lab_row": 224,
+        "feed_ffa_pct": 1.75,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 246.25,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 28.78,
+          "s25_phosphorus_ppm": 3.12,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 37.05
+        },
+        "original": {
+          "s14_ffa_pct": 0.054082565462912534,
+          "s14_soap_ppm": 590.4105629802486,
+          "s25_ffa_pct": 0.07485887079400402,
+          "s25_soap_ppm": 126.33217714316959,
+          "s25_phosphorus_ppm": 3.0822716632500744,
+          "s25_moisture_pct": 0.04231801354853283,
+          "s25_impurities_pct": 0.040667058799984966,
+          "s15_moisture_pct": 44.785170602913105
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.054099625610004386,
+          "s14_soap_ppm": 400.1933976972436,
+          "s25_ffa_pct": 0.07487348466175979,
+          "s25_soap_ppm": 56.38192239083776,
+          "s25_phosphorus_ppm": 3.0827895238181586,
+          "s25_moisture_pct": 0.042326274825347794,
+          "s25_impurities_pct": 0.04067499777920033,
+          "s15_moisture_pct": 44.57623666991929
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05409138800884042,
+          "s14_soap_ppm": 655.7425227976304,
+          "s25_ffa_pct": 0.07161639396156595,
+          "s25_soap_ppm": 143.79426460778834,
+          "s25_phosphorus_ppm": 3.200289968145813,
+          "s25_moisture_pct": 0.0509485545244522,
+          "s25_impurities_pct": 0.041179632852002025,
+          "s15_moisture_pct": 42.2239620884264
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05410988210104111,
+          "s14_soap_ppm": 449.59313192154804,
+          "s25_ffa_pct": 0.07163110100354816,
+          "s25_soap_ppm": 74.21119059452207,
+          "s25_phosphorus_ppm": 3.200846186586098,
+          "s25_moisture_pct": 0.05095901724798343,
+          "s25_impurities_pct": 0.041188089443512224,
+          "s15_moisture_pct": 42.0011931237195
+        },
+        "actual_excess_pct": -0.0032728478352918528,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-18 08:00",
+        "lab_row": 248,
+        "feed_ffa_pct": 1.57,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 331.15,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 34.14,
+          "s25_phosphorus_ppm": 3.57,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 28.97
+        },
+        "original": {
+          "s14_ffa_pct": 0.04838307996502519,
+          "s14_soap_ppm": 480.73040051807163,
+          "s25_ffa_pct": 0.0690021574428562,
+          "s25_soap_ppm": 88.95106824607116,
+          "s25_phosphorus_ppm": 2.872231883684876,
+          "s25_moisture_pct": 0.04244562584657819,
+          "s25_impurities_pct": 0.03562357010986859,
+          "s15_moisture_pct": 45.603343814278276
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.048395781907691504,
+          "s14_soap_ppm": 322.3943378089946,
+          "s25_ffa_pct": 0.06901327507275991,
+          "s25_soap_ppm": 32.04800290322471,
+          "s25_phosphorus_ppm": 2.8726316175278668,
+          "s25_moisture_pct": 0.042452464687227257,
+          "s25_impurities_pct": 0.03562930978067031,
+          "s15_moisture_pct": 45.412781119699865
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.0483944926581151,
+          "s14_soap_ppm": 532.8538646179586,
+          "s25_ffa_pct": 0.06655463659766298,
+          "s25_soap_ppm": 104.27554931984206,
+          "s25_phosphorus_ppm": 2.984865358198631,
+          "s25_moisture_pct": 0.050571133787020515,
+          "s25_impurities_pct": 0.036061503183741635,
+          "s15_moisture_pct": 42.07970900511185
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.04840825466198688,
+          "s14_soap_ppm": 361.35888772692994,
+          "s25_ffa_pct": 0.06656593599618776,
+          "s25_soap_ppm": 47.379261786026426,
+          "s25_phosphorus_ppm": 2.9852964141728227,
+          "s25_moisture_pct": 0.0505797195659192,
+          "s25_impurities_pct": 0.03606762557155271,
+          "s15_moisture_pct": 41.877597128267794
+        },
+        "actual_excess_pct": -0.0017733706815474305,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-19 08:00",
+        "lab_row": 272,
+        "feed_ffa_pct": 1.6,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 226.28,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 27.01,
+          "s25_phosphorus_ppm": 3.41,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 43.27
+        },
+        "original": {
+          "s14_ffa_pct": 0.04937823332312182,
+          "s14_soap_ppm": 515.3621621249009,
+          "s25_ffa_pct": 0.07187461404710509,
+          "s25_soap_ppm": 94.36513838641525,
+          "s25_phosphorus_ppm": 3.457629483197521,
+          "s25_moisture_pct": 0.042114800387432094,
+          "s25_impurities_pct": 0.04039800683285417,
+          "s15_moisture_pct": 44.42243707850741
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.04939196143291976,
+          "s14_soap_ppm": 347.69289636742116,
+          "s25_ffa_pct": 0.0718868970316084,
+          "s25_soap_ppm": 33.848294465743294,
+          "s25_phosphorus_ppm": 3.4581380194979734,
+          "s25_moisture_pct": 0.04212199758003449,
+          "s25_impurities_pct": 0.04040491063468283,
+          "s15_moisture_pct": 44.229106400400084
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.049393001181342856,
+          "s14_soap_ppm": 575.8093687586389,
+          "s25_ffa_pct": 0.06716984097167669,
+          "s25_soap_ppm": 118.6088032716062,
+          "s25_phosphorus_ppm": 3.6241836069230113,
+          "s25_moisture_pct": 0.050743999172973585,
+          "s25_impurities_pct": 0.04091970944323194,
+          "s15_moisture_pct": 41.66395816668968
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.04940797457155253,
+          "s14_soap_ppm": 393.0037830230605,
+          "s25_ffa_pct": 0.06718203123804378,
+          "s25_soap_ppm": 57.48136772453774,
+          "s25_phosphorus_ppm": 3.6247413643055952,
+          "s25_moisture_pct": 0.050753208408212215,
+          "s25_impurities_pct": 0.04092713572488693,
+          "s15_moisture_pct": 41.45839087802681
+        },
+        "actual_excess_pct": -0.007138620830745962,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-20 08:00",
+        "lab_row": 296,
+        "feed_ffa_pct": 1.92,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 228.39,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 29.82,
+          "s25_phosphorus_ppm": 2.6,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": null
+        },
+        "original": {
+          "s14_ffa_pct": 0.0595185962473277,
+          "s14_soap_ppm": 746.4616573101271,
+          "s25_ffa_pct": 0.08190835396270016,
+          "s25_soap_ppm": 173.86340386289217,
+          "s25_phosphorus_ppm": 3.8817622696192084,
+          "s25_moisture_pct": 0.04246711546974986,
+          "s25_impurities_pct": 0.03689611565549917,
+          "s15_moisture_pct": 45.09451467808084
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.05954155060555497,
+          "s14_soap_ppm": 513.9609440843562,
+          "s25_ffa_pct": 0.08192801983254028,
+          "s25_soap_ppm": 87.00707477226526,
+          "s25_phosphorus_ppm": 3.8825581287212296,
+          "s25_moisture_pct": 0.042477311655180386,
+          "s25_impurities_pct": 0.036904974266043555,
+          "s15_moisture_pct": 44.86083323425986
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05953789886570095,
+          "s14_soap_ppm": 785.560730186268,
+          "s25_ffa_pct": 0.07629719851810146,
+          "s25_soap_ppm": 185.45200631400064,
+          "s25_phosphorus_ppm": 3.8827026518682017,
+          "s25_moisture_pct": 0.05136834957875431,
+          "s25_impurities_pct": 0.03711853477722147,
+          "s15_moisture_pct": 42.03629268389637
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05956177634674285,
+          "s14_soap_ppm": 543.8039564391962,
+          "s25_ffa_pct": 0.07631565696168302,
+          "s25_soap_ppm": 102.85255103413216,
+          "s25_phosphorus_ppm": 3.8834940018188058,
+          "s25_moisture_pct": 0.051380777030888766,
+          "s25_impurities_pct": 0.03712751479737061,
+          "s15_moisture_pct": 41.79893566823879
+        },
+        "actual_excess_pct": -0.007339631687524959,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-07-21 08:00",
+        "lab_row": 321,
+        "feed_ffa_pct": 1.25,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 317.09,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 27.42,
+          "s25_phosphorus_ppm": 4.05,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 38.46
+        },
+        "original": {
+          "s14_ffa_pct": 0.040087837798787065,
+          "s14_soap_ppm": 409.006062734107,
+          "s25_ffa_pct": 0.06281221131867344,
+          "s25_soap_ppm": 57.383791278581675,
+          "s25_phosphorus_ppm": 3.240936521180365,
+          "s25_moisture_pct": 0.041259982697356826,
+          "s25_impurities_pct": 0.03577782308351363,
+          "s15_moisture_pct": 40.25198376569494
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.040096634386921015,
+          "s14_soap_ppm": 276.646149325827,
+          "s25_ffa_pct": 0.06068352652260575,
+          "s25_soap_ppm": 17.829183079904166,
+          "s25_phosphorus_ppm": 3.2413556546906217,
+          "s25_moisture_pct": 0.041266092768958575,
+          "s25_impurities_pct": 0.03578312131794088,
+          "s15_moisture_pct": 40.06722774352903
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03835261793437592,
+          "s14_soap_ppm": 463.5433025782911,
+          "s25_ffa_pct": 0.05652057762628973,
+          "s25_soap_ppm": 83.15323079587121,
+          "s25_phosphorus_ppm": 3.404356750394015,
+          "s25_moisture_pct": 0.05020233019908178,
+          "s25_impurities_pct": 0.03628805931110613,
+          "s15_moisture_pct": 41.475692371397564
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.03836189997428262,
+          "s14_soap_ppm": 317.5731716780031,
+          "s25_ffa_pct": 0.05652872904481449,
+          "s25_soap_ppm": 34.98222309558718,
+          "s25_phosphorus_ppm": 3.4047720589767123,
+          "s25_moisture_pct": 0.050209570397635246,
+          "s25_impurities_pct": 0.03629329278838678,
+          "s15_moisture_pct": 41.27218928497914
+        },
+        "actual_excess_pct": -0.007655988393713219,
+        "ffa_limited": true
+      },
+      {
+        "date": "2026-07-22 08:00",
+        "lab_row": 345,
+        "feed_ffa_pct": 1.25,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 272.26,
+          "s25_ffa_pct": 0.07,
+          "s25_soap_ppm": 30.53,
+          "s25_phosphorus_ppm": 4.09,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 42.14
+        },
+        "original": {
+          "s14_ffa_pct": 0.08036992895650075,
+          "s14_soap_ppm": 398.0111911140574,
+          "s25_ffa_pct": 0.1031170814122005,
+          "s25_soap_ppm": 50.46752084046423,
+          "s25_phosphorus_ppm": 3.246046632327665,
+          "s25_moisture_pct": 0.045628242977559026,
+          "s25_impurities_pct": 0.04026064463455799,
+          "s15_moisture_pct": 40.00106721860879
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.0803870651559389,
+          "s14_soap_ppm": 269.39854063744264,
+          "s25_ffa_pct": 0.10046652446207151,
+          "s25_soap_ppm": 16.326223348983245,
+          "s25_phosphorus_ppm": 3.2464582762311305,
+          "s25_moisture_pct": 0.04563488183937529,
+          "s25_impurities_pct": 0.040266502516407475,
+          "s15_moisture_pct": 39.818470807245944
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.03836010272591336,
+          "s14_soap_ppm": 455.01315341847305,
+          "s25_ffa_pct": 0.05658622955061223,
+          "s25_soap_ppm": 80.3180533117941,
+          "s25_phosphorus_ppm": 3.4241085872116415,
+          "s25_moisture_pct": 0.05019832443964385,
+          "s25_impurities_pct": 0.04073868326878156,
+          "s15_moisture_pct": 41.35343383055787
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.038369257490161866,
+          "s14_soap_ppm": 311.07062537816404,
+          "s25_ffa_pct": 0.056594269662641215,
+          "s25_soap_ppm": 32.94542977227028,
+          "s25_phosphorus_ppm": 3.4245205188984116,
+          "s25_moisture_pct": 0.05020545691967243,
+          "s25_impurities_pct": 0.04074447166606471,
+          "s15_moisture_pct": 41.15441712942426
+        },
+        "actual_excess_pct": -0.013094241511705287,
+        "ffa_limited": true
+      },
+      {
+        "date": "2026-07-23 08:00",
+        "lab_row": 369,
+        "feed_ffa_pct": 1.25,
+        "observed": {
+          "s14_ffa_pct": 0.03,
+          "s14_soap_ppm": 259.46,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 29.73,
+          "s25_phosphorus_ppm": 2.51,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 43.45
+        },
+        "original": {
+          "s14_ffa_pct": 0.06312637687774024,
+          "s14_soap_ppm": 365.3913982255578,
+          "s25_ffa_pct": 0.08584709251768563,
+          "s25_soap_ppm": 39.86138338146083,
+          "s25_phosphorus_ppm": 2.816165864559228,
+          "s25_moisture_pct": 0.045453061010139656,
+          "s25_impurities_pct": 0.03534608995383776,
+          "s15_moisture_pct": 40.503700180108176
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.06313902085710626,
+          "s14_soap_ppm": 244.56574148301132,
+          "s25_ffa_pct": 0.08135101403055146,
+          "s25_soap_ppm": 14.857003970789062,
+          "s25_phosphorus_ppm": 2.816539996769322,
+          "s25_moisture_pct": 0.04545986677716978,
+          "s25_impurities_pct": 0.03535138238625718,
+          "s15_moisture_pct": 40.33089992832526
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.038343460489142486,
+          "s14_soap_ppm": 423.9978974468485,
+          "s25_ffa_pct": 0.05687699054693076,
+          "s25_soap_ppm": 69.72670773893584,
+          "s25_phosphorus_ppm": 3.0243472376385547,
+          "s25_moisture_pct": 0.05011210856211723,
+          "s25_impurities_pct": 0.03588495868837231,
+          "s15_moisture_pct": 41.69047711969136
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.0383521315904218,
+          "s14_soap_ppm": 287.5939282494316,
+          "s25_ffa_pct": 0.05688462172671716,
+          "s25_soap_ppm": 25.292459763766853,
+          "s25_phosphorus_ppm": 3.02469207327175,
+          "s25_moisture_pct": 0.050118832098405564,
+          "s25_impurities_pct": 0.03588977336947174,
+          "s15_moisture_pct": 41.49850444725668
+        },
+        "actual_excess_pct": -0.011128796142330925,
+        "ffa_limited": true
+      }
+    ]
+  },
+  "holdout": {
+    "original": {
+      "s14_ffa_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.05708308483234117,
+        "bias": 0.05708308483234117,
+        "rmse": 0.061887735594323985
+      },
+      "s14_soap_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 319.03777048924707,
+        "bias": 319.03777048924707,
+        "rmse": 335.78463934208213
+      },
+      "s25_ffa_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.04425267760920246,
+        "bias": 0.04425267760920246,
+        "rmse": 0.05501685581643799
+      },
+      "s25_soap_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 120.22692839687986,
+        "bias": 120.22692839687986,
+        "rmse": 130.27942354980993
+      },
+      "s25_phosphorus_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 0.5513418653203701,
+        "bias": -0.24799529459645,
+        "rmse": 0.619659214233285
+      },
+      "s25_moisture_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.004973091885861957,
+        "bias": 0.00026866829937412094,
+        "rmse": 0.005581209049576849
+      },
+      "s25_impurities_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.002724583164395776,
+        "bias": -0.001504518685532776,
+        "rmse": 0.0029770792132237304
+      },
+      "s15_moisture_pct": {
+        "n": 17,
+        "unit": "pp",
+        "mae": 4.0337181768049275,
+        "bias": 2.664489960769035,
+        "rmse": 5.156234728658473
+      }
+    },
+    "calibrated": {
+      "s14_ffa_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.057112118771773544,
+        "bias": 0.057112118771773544,
+        "rmse": 0.061917316033394315
+      },
+      "s14_soap_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 108.42550321324359,
+        "bias": 91.22653107235405,
+        "rmse": 133.36716100191012
+      },
+      "s25_ffa_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.04427408407242526,
+        "bias": 0.04427408407242526,
+        "rmse": 0.05503569998019337
+      },
+      "s25_soap_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 45.67821633506618,
+        "bias": 44.64164696747125,
+        "rmse": 56.6798547401653
+      },
+      "s25_phosphorus_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 0.5510061502814773,
+        "bias": -0.24737108886550657,
+        "rmse": 0.6193707407153279
+      },
+      "s25_moisture_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.0049745819965364615,
+        "bias": 0.0002805477068656652,
+        "rmse": 0.005583955115389383
+      },
+      "s25_impurities_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.0027247519943340683,
+        "bias": -0.0014957484793655447,
+        "rmse": 0.002974227685488761
+      },
+      "s15_moisture_pct": {
+        "n": 17,
+        "unit": "pp",
+        "mae": 3.873746938355625,
+        "bias": 2.4457665456608733,
+        "rmse": 5.050052806804134
+      }
+    },
+    "feed_only_original": {
+      "s14_ffa_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.042032830734944605,
+        "bias": 0.042032830734944605,
+        "rmse": 0.043370019118205504
+      },
+      "s14_soap_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 369.02697902827583,
+        "bias": 369.02697902827583,
+        "rmse": 381.2387413203122
+      },
+      "s25_ffa_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.027511441442988286,
+        "bias": 0.027511441442988286,
+        "rmse": 0.029032716782571594
+      },
+      "s25_soap_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 143.9528535833979,
+        "bias": 143.9528535833979,
+        "rmse": 150.31823429482293
+      },
+      "s25_phosphorus_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 0.4791765871597313,
+        "bias": -0.10010419230989627,
+        "rmse": 0.5637450111878474
+      },
+      "s25_moisture_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.0025162001952006865,
+        "bias": -0.0001922908452607597,
+        "rmse": 0.0036805868286761923
+      },
+      "s25_impurities_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.0026013196244309574,
+        "bias": -0.0012054559234614451,
+        "rmse": 0.0027630724896162044
+      },
+      "s15_moisture_pct": {
+        "n": 17,
+        "unit": "pp",
+        "mae": 6.139096742220087,
+        "bias": 0.9635480571383477,
+        "rmse": 7.313232662521768
+      }
+    },
+    "feed_only_calibrated": {
+      "s14_ffa_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.04205832516172693,
+        "bias": 0.04205832516172693,
+        "rmse": 0.0433968552617198
+      },
+      "s14_soap_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 132.17293944522513,
+        "bias": 128.82363824117502,
+        "rmse": 158.35123203293128
+      },
+      "s25_ffa_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.02753085687494285,
+        "bias": 0.02753085687494285,
+        "rmse": 0.029051094080998853
+      },
+      "s25_soap_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 62.369955770467506,
+        "bias": 62.369955770467506,
+        "rmse": 67.88792639789209
+      },
+      "s25_phosphorus_ppm": {
+        "n": 19,
+        "unit": "ppm",
+        "mae": 0.478802754317469,
+        "bias": -0.09941211064287112,
+        "rmse": 0.563575521688874
+      },
+      "s25_moisture_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.0025244442595723816,
+        "bias": -0.00017993658873193314,
+        "rmse": 0.003680072826967951
+      },
+      "s25_impurities_pct": {
+        "n": 19,
+        "unit": "pp",
+        "mae": 0.002601355992770338,
+        "bias": -0.0011960741801124632,
+        "rmse": 0.002760596992966959
+      },
+      "s15_moisture_pct": {
+        "n": 17,
+        "unit": "pp",
+        "mae": 6.064145194573038,
+        "bias": 0.7331830437397474,
+        "rmse": 7.278442053168814
+      }
+    },
+    "initial": 29,
+    "selected": 19,
+    "excluded": [
+      {
+        "date": "2026-08-04 08:00",
+        "lab_row": 55,
+        "reason": "FT2522"
+      },
+      {
+        "date": "2026-08-07 08:00",
+        "lab_row": 128,
+        "reason": "TT2512"
+      },
+      {
+        "date": "2026-08-09 00:00",
+        "lab_row": 170,
+        "reason": "TT2512"
+      },
+      {
+        "date": "2026-08-09 08:00",
+        "lab_row": 178,
+        "reason": "TT2512"
+      },
+      {
+        "date": "2026-08-11 08:00",
+        "lab_row": 227,
+        "reason": "TT2512"
+      },
+      {
+        "date": "2026-08-12 08:00",
+        "lab_row": 251,
+        "reason": "FT2513"
+      },
+      {
+        "date": "2026-08-13 08:00",
+        "lab_row": 275,
+        "reason": "FT2522"
+      },
+      {
+        "date": "2026-08-16 08:00",
+        "lab_row": 348,
+        "reason": "FT2500"
+      },
+      {
+        "date": "2026-08-21 08:00",
+        "lab_row": 470,
+        "reason": "FT2500"
+      },
+      {
+        "date": "2026-08-29 08:00",
+        "lab_row": 663,
+        "reason": "FT2500"
+      }
+    ],
+    "complete": 29,
+    "feed_ffa_range_pct": [
+      1.41,
+      2.53
+    ],
+    "above_90_c": 5,
+    "predictions": [
+      {
+        "date": "2026-08-03 08:00",
+        "lab_row": 31,
+        "feed_ffa_pct": 1.79,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 342.18,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 33.29,
+          "s25_phosphorus_ppm": 2.58,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 52.66
+        },
+        "original": {
+          "s14_ffa_pct": 0.05533177260513814,
+          "s14_soap_ppm": 602.0521156356101,
+          "s25_ffa_pct": 0.07709042991638965,
+          "s25_soap_ppm": 119.46143104951155,
+          "s25_phosphorus_ppm": 2.794414172945837,
+          "s25_moisture_pct": 0.046679148480784714,
+          "s25_impurities_pct": 0.03614786381710936,
+          "s15_moisture_pct": 43.90958418567368
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.055349575887805584,
+          "s14_soap_ppm": 408.03442184730045,
+          "s25_ffa_pct": 0.0771054592625127,
+          "s25_soap_ppm": 52.26064464119561,
+          "s25_phosphorus_ppm": 2.794880626922218,
+          "s25_moisture_pct": 0.04668824892399157,
+          "s25_impurities_pct": 0.03615491110893929,
+          "s15_moisture_pct": 43.69790807380965
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.055339245460269006,
+          "s14_soap_ppm": 671.4464975324354,
+          "s25_ffa_pct": 0.0728662793114287,
+          "s25_soap_ppm": 148.55584152071168,
+          "s25_phosphorus_ppm": 2.944182506337371,
+          "s25_moisture_pct": 0.05098932673479025,
+          "s25_impurities_pct": 0.036617413132914584,
+          "s15_moisture_pct": 42.61548217843322
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05535861415766756,
+          "s14_soap_ppm": 460.42192340589986,
+          "s25_ffa_pct": 0.07288160320400787,
+          "s25_soap_ppm": 77.24736733879384,
+          "s25_phosphorus_ppm": 2.944706522092631,
+          "s25_moisture_pct": 0.051000049870003845,
+          "s25_impurities_pct": 0.03662511383220482,
+          "s15_moisture_pct": 42.38784892194934
+        },
+        "actual_excess_pct": -0.007505297744793722,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-05 08:00",
+        "lab_row": 80,
+        "feed_ffa_pct": 1.41,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 358.91,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 26.09,
+          "s25_phosphorus_ppm": 1.95,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 39.11
+        },
+        "original": {
+          "s14_ffa_pct": 0.04330982466765476,
+          "s14_soap_ppm": 444.3975002000471,
+          "s25_ffa_pct": 0.06511998317581401,
+          "s25_soap_ppm": 67.98695839985248,
+          "s25_phosphorus_ppm": 2.63472181840552,
+          "s25_moisture_pct": 0.046794515648654514,
+          "s25_impurities_pct": 0.035662208919617466,
+          "s15_moisture_pct": 47.887266006459335
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.04332024771411024,
+          "s14_soap_ppm": 299.2406238335378,
+          "s25_ffa_pct": 0.06512936659991107,
+          "s25_soap_ppm": 19.42124306063557,
+          "s25_phosphorus_ppm": 2.6350473104753025,
+          "s25_moisture_pct": 0.046801258475730544,
+          "s25_impurities_pct": 0.03566734764377266,
+          "s15_moisture_pct": 47.69083374617024
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.043328383566157855,
+          "s14_soap_ppm": 492.22402932142205,
+          "s25_ffa_pct": 0.061634413100778176,
+          "s25_soap_ppm": 91.47332360785542,
+          "s25_phosphorus_ppm": 2.760529926422158,
+          "s25_moisture_pct": 0.050325944819445426,
+          "s25_impurities_pct": 0.03607930190837955,
+          "s15_moisture_pct": 42.19193443973666
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.043339682848373515,
+          "s14_soap_ppm": 334.94410317906954,
+          "s25_ffa_pct": 0.06164399640474241,
+          "s25_soap_ppm": 39.489089155045825,
+          "s25_phosphorus_ppm": 2.7608943302104163,
+          "s25_moisture_pct": 0.05033376981204662,
+          "s25_impurities_pct": 0.03608491174385313,
+          "s15_moisture_pct": 41.9853343489566
+        },
+        "actual_excess_pct": -0.0067960280693547485,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-06 08:00",
+        "lab_row": 104,
+        "feed_ffa_pct": 1.42,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 188.82,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 26.93,
+          "s25_phosphorus_ppm": 2.23,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 41.08
+        },
+        "original": {
+          "s14_ffa_pct": 0.05136027362598754,
+          "s14_soap_ppm": 477.30671131614673,
+          "s25_ffa_pct": 0.07417897090015914,
+          "s25_soap_ppm": 75.56448808774392,
+          "s25_phosphorus_ppm": 3.0472140274341806,
+          "s25_moisture_pct": 0.04645425408296722,
+          "s25_impurities_pct": 0.03598738016244955,
+          "s15_moisture_pct": 49.58076594132373
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.051373335490019566,
+          "s14_soap_ppm": 323.9214962813585,
+          "s25_ffa_pct": 0.07419030459292705,
+          "s25_soap_ppm": 23.751347947212672,
+          "s25_phosphorus_ppm": 3.047610690192903,
+          "s25_moisture_pct": 0.04646135175818636,
+          "s25_impurities_pct": 0.03599287861983356,
+          "s15_moisture_pct": 49.375869972562235
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.04366623860625647,
+          "s14_soap_ppm": 521.8906604830863,
+          "s25_ffa_pct": 0.06168725750414677,
+          "s25_soap_ppm": 101.5110825602653,
+          "s25_phosphorus_ppm": 3.1972413994163333,
+          "s25_moisture_pct": 0.05042315193686793,
+          "s25_impurities_pct": 0.03633128634742884,
+          "s15_moisture_pct": 41.83916687138222
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.04367816600677383,
+          "s14_soap_ppm": 357.1603245773256,
+          "s25_ffa_pct": 0.061697328648533015,
+          "s25_soap_ppm": 46.67254326160103,
+          "s25_phosphorus_ppm": 3.1976833719813635,
+          "s25_moisture_pct": 0.05043138408827346,
+          "s25_impurities_pct": 0.03633721784196024,
+          "s15_moisture_pct": 41.62849252027332
+        },
+        "actual_excess_pct": -0.008423842442548962,
+        "ffa_limited": true
+      },
+      {
+        "date": "2026-08-10 08:00",
+        "lab_row": 202,
+        "feed_ffa_pct": 1.46,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 226.51,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 30.86,
+          "s25_phosphorus_ppm": 3.47,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 55.27
+        },
+        "original": {
+          "s14_ffa_pct": 0.08202844611811953,
+          "s14_soap_ppm": 513.6287838117294,
+          "s25_ffa_pct": 0.10492460393105318,
+          "s25_soap_ppm": 87.29483479074904,
+          "s25_phosphorus_ppm": 3.1495655075231856,
+          "s25_moisture_pct": 0.04654685895512239,
+          "s25_impurities_pct": 0.036283098875824885,
+          "s15_moisture_pct": 52.38197597802124
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.08205054172271212,
+          "s14_soap_ppm": 351.1783337032725,
+          "s25_ffa_pct": 0.10494164041357323,
+          "s25_soap_ppm": 31.9133161467721,
+          "s25_phosphorus_ppm": 3.149999390640118,
+          "s25_moisture_pct": 0.04655441671297176,
+          "s25_impurities_pct": 0.03628899011921883,
+          "s15_moisture_pct": 52.165329398614396
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.04491776700115878,
+          "s14_soap_ppm": 573.566246483008,
+          "s25_ffa_pct": 0.06261770669335816,
+          "s25_soap_ppm": 118.42614026303796,
+          "s25_phosphorus_ppm": 3.3205252046201936,
+          "s25_moisture_pct": 0.050544452737845344,
+          "s25_impurities_pct": 0.036649025753469816,
+          "s15_moisture_pct": 41.9200578241784
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.04493103281986199,
+          "s14_soap_ppm": 395.47103210600295,
+          "s25_ffa_pct": 0.06262879905587018,
+          "s25_soap_ppm": 58.53150292153838,
+          "s25_phosphorus_ppm": 3.3210215440872966,
+          "s25_moisture_pct": 0.0505534063936457,
+          "s25_impurities_pct": 0.036655517915205486,
+          "s15_moisture_pct": 41.69604298065622
+        },
+        "actual_excess_pct": -0.012085292865553054,
+        "ffa_limited": true
+      },
+      {
+        "date": "2026-08-14 08:00",
+        "lab_row": 300,
+        "feed_ffa_pct": 1.92,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 195.74,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 31.53,
+          "s25_phosphorus_ppm": 3.92,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 50.99
+        },
+        "original": {
+          "s14_ffa_pct": 0.1365836517648832,
+          "s14_soap_ppm": 621.2800765833226,
+          "s25_ffa_pct": 0.1598339481319948,
+          "s25_soap_ppm": 120.3012101343493,
+          "s25_phosphorus_ppm": 3.8411943058559874,
+          "s25_moisture_pct": 0.047404391926610445,
+          "s25_impurities_pct": 0.036236416472605455,
+          "s15_moisture_pct": 52.592410864247576
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.13662897391220977,
+          "s14_soap_ppm": 421.1954396152794,
+          "s25_ffa_pct": 0.15986598154989873,
+          "s25_soap_ppm": 51.74607550310165,
+          "s25_phosphorus_ppm": 3.8418617713005445,
+          "s25_moisture_pct": 0.0474138925659603,
+          "s25_impurities_pct": 0.0362436788613894,
+          "s15_moisture_pct": 52.38372733727967
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05956242420492015,
+          "s14_soap_ppm": 697.040166796325,
+          "s25_ffa_pct": 0.07689722224960485,
+          "s25_soap_ppm": 156.65787814367505,
+          "s25_phosphorus_ppm": 3.6498214014467836,
+          "s25_moisture_pct": 0.05122841878963555,
+          "s25_impurities_pct": 0.036586481909187,
+          "s15_moisture_pct": 41.9826455456735
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05958425617501885,
+          "s14_soap_ppm": 476.0525295872076,
+          "s25_ffa_pct": 0.07691415244442795,
+          "s25_soap_ppm": 82.06857514274424,
+          "s25_phosphorus_ppm": 3.6505028120128915,
+          "s25_moisture_pct": 0.051239697572993584,
+          "s25_impurities_pct": 0.03659453702806508,
+          "s15_moisture_pct": 41.76794255856075
+        },
+        "actual_excess_pct": -0.01913530274462818,
+        "ffa_limited": true
+      },
+      {
+        "date": "2026-08-15 08:00",
+        "lab_row": 324,
+        "feed_ffa_pct": 1.9,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 242.87,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 29.08,
+          "s25_phosphorus_ppm": 3.39,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 47.72
+        },
+        "original": {
+          "s14_ffa_pct": 0.11666540570645959,
+          "s14_soap_ppm": 528.3278261116304,
+          "s25_ffa_pct": 0.1397919225960834,
+          "s25_soap_ppm": 91.153826724616,
+          "s25_phosphorus_ppm": 2.9052967248754613,
+          "s25_moisture_pct": 0.04675527291863324,
+          "s25_impurities_pct": 0.03551351005406855,
+          "s15_moisture_pct": 50.03656659405381
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.11669957121145878,
+          "s14_soap_ppm": 351.7180752967897,
+          "s25_ffa_pct": 0.13981653479381648,
+          "s25_soap_ppm": 31.38994979142371,
+          "s25_phosphorus_ppm": 2.9057364337588987,
+          "s25_moisture_pct": 0.04676350479641821,
+          "s25_impurities_pct": 0.03551976267235589,
+          "s15_moisture_pct": 49.85108436260048
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05891213524600665,
+          "s14_soap_ppm": 596.5711197446326,
+          "s25_ffa_pct": 0.07696359968344327,
+          "s25_soap_ppm": 123.74546827325264,
+          "s25_phosphorus_ppm": 3.0804967120276223,
+          "s25_moisture_pct": 0.05101046654922692,
+          "s25_impurities_pct": 0.03591933566343517,
+          "s15_moisture_pct": 42.180043863513596
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.058931256102329105,
+          "s14_soap_ppm": 400.8569111623363,
+          "s25_ffa_pct": 0.07697852147588444,
+          "s25_soap_ppm": 58.72630536578825,
+          "s25_phosphorus_ppm": 3.081007192430049,
+          "s25_moisture_pct": 0.05102035651795636,
+          "s25_impurities_pct": 0.0359262997461132,
+          "s15_moisture_pct": 41.98693030969255
+        },
+        "actual_excess_pct": -0.016579675201850216,
+        "ffa_limited": true
+      },
+      {
+        "date": "2026-08-17 08:00",
+        "lab_row": 372,
+        "feed_ffa_pct": 1.88,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 284.68,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 30.48,
+          "s25_phosphorus_ppm": 3.92,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": null
+        },
+        "original": {
+          "s14_ffa_pct": 0.1257584722677707,
+          "s14_soap_ppm": 610.1536139670123,
+          "s25_ffa_pct": 0.14892098433373432,
+          "s25_soap_ppm": 117.89833316486131,
+          "s25_phosphorus_ppm": 3.5741775737955948,
+          "s25_moisture_pct": 0.04657757756756864,
+          "s25_impurities_pct": 0.04075187904558736,
+          "s15_moisture_pct": 47.03891655343574
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.12579947205696138,
+          "s14_soap_ppm": 413.5668064134825,
+          "s25_ffa_pct": 0.1489503832690431,
+          "s25_soap_ppm": 49.97903863739176,
+          "s25_phosphorus_ppm": 3.57477922701185,
+          "s25_moisture_pct": 0.046586772585959606,
+          "s25_impurities_pct": 0.04075992399547224,
+          "s15_moisture_pct": 46.832872404133795
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05830425321099306,
+          "s14_soap_ppm": 676.9733329105148,
+          "s25_ffa_pct": 0.07571205676322544,
+          "s25_soap_ppm": 150.33662069293902,
+          "s25_phosphorus_ppm": 3.7178120895661824,
+          "s25_moisture_pct": 0.0511817910605937,
+          "s25_impurities_pct": 0.0411062717683315,
+          "s15_moisture_pct": 41.91390656649863
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05832504884485903,
+          "s14_soap_ppm": 461.92613100986887,
+          "s25_ffa_pct": 0.07572826707914672,
+          "s25_soap_ppm": 77.88634600782599,
+          "s25_phosphorus_ppm": 3.7184873470982986,
+          "s25_moisture_pct": 0.05119274932851005,
+          "s25_impurities_pct": 0.04111507281905179,
+          "s15_moisture_pct": 41.70270259066072
+        },
+        "actual_excess_pct": -0.01793173954432683,
+        "ffa_limited": true
+      },
+      {
+        "date": "2026-08-18 08:00",
+        "lab_row": 397,
+        "feed_ffa_pct": 1.91,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 282.23,
+          "s25_ffa_pct": 0.04,
+          "s25_soap_ppm": 30.07,
+          "s25_phosphorus_ppm": 4.03,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 43.93
+        },
+        "original": {
+          "s14_ffa_pct": 0.07948395893755726,
+          "s14_soap_ppm": 683.2458960676404,
+          "s25_ffa_pct": 0.10258288163756568,
+          "s25_soap_ppm": 141.75656713168019,
+          "s25_phosphorus_ppm": 3.4063700282438503,
+          "s25_moisture_pct": 0.04651826541486303,
+          "s25_impurities_pct": 0.03655848103095435,
+          "s15_moisture_pct": 47.2465931539979
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.07951248888455402,
+          "s14_soap_ppm": 466.83514768564896,
+          "s25_ffa_pct": 0.10260528248444512,
+          "s25_soap_ppm": 65.98913874481273,
+          "s25_phosphorus_ppm": 3.407002876253221,
+          "s25_moisture_pct": 0.04652842352822484,
+          "s25_impurities_pct": 0.03656646424338362,
+          "s15_moisture_pct": 47.022519842812734
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05921229068378016,
+          "s14_soap_ppm": 723.625474194014,
+          "s25_ffa_pct": 0.07642420671309577,
+          "s25_soap_ppm": 165.20288557426116,
+          "s25_phosphorus_ppm": 3.4650244900416833,
+          "s25_moisture_pct": 0.05124207393229022,
+          "s25_impurities_pct": 0.03675803617418031,
+          "s15_moisture_pct": 42.28794949068237
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05923458548962576,
+          "s14_soap_ppm": 496.62848482338916,
+          "s25_ffa_pct": 0.0764415168094315,
+          "s25_soap_ppm": 88.25748832333866,
+          "s25_phosphorus_ppm": 3.4656884411108737,
+          "s25_moisture_pct": 0.05125368027109777,
+          "s25_impurities_pct": 0.036766361875874225,
+          "s15_moisture_pct": 42.06238353916088
+        },
+        "actual_excess_pct": -0.012355470492644998,
+        "ffa_limited": true
+      },
+      {
+        "date": "2026-08-19 08:00",
+        "lab_row": 421,
+        "feed_ffa_pct": 1.91,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 208.69,
+          "s25_ffa_pct": 0.03,
+          "s25_soap_ppm": 29.29,
+          "s25_phosphorus_ppm": 2.87,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 46.7
+        },
+        "original": {
+          "s14_ffa_pct": 0.07748538583166538,
+          "s14_soap_ppm": 742.7149737244371,
+          "s25_ffa_pct": 0.10058728483446949,
+          "s25_soap_ppm": 151.6346192998403,
+          "s25_phosphorus_ppm": 3.390184218950369,
+          "s25_moisture_pct": 0.05141872168219618,
+          "s25_impurities_pct": 0.04153347953479165,
+          "s15_moisture_pct": 47.674268000662515
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.07751501077652555,
+          "s14_soap_ppm": 512.2248801955262,
+          "s25_ffa_pct": 0.10061028851193281,
+          "s25_soap_ppm": 74.86591047565177,
+          "s25_phosphorus_ppm": 3.3908369391170567,
+          "s25_moisture_pct": 0.051430480819457905,
+          "s25_impurities_pct": 0.04154297797953761,
+          "s15_moisture_pct": 47.43337309868573
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05918767316143232,
+          "s14_soap_ppm": 759.9091573867028,
+          "s25_ffa_pct": 0.0761951089513301,
+          "s25_soap_ppm": 176.9467981622054,
+          "s25_phosphorus_ppm": 3.428437454337146,
+          "s25_moisture_pct": 0.051280113261015135,
+          "s25_impurities_pct": 0.04158953729754653,
+          "s15_moisture_pct": 42.29165727432413
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.0592107920556136,
+          "s14_soap_ppm": 524.4378924425622,
+          "s25_ffa_pct": 0.07621304493606836,
+          "s25_soap_ppm": 96.71883318850283,
+          "s25_phosphorus_ppm": 3.429118366939317,
+          "s25_moisture_pct": 0.05129218436822247,
+          "s25_impurities_pct": 0.04159932728691077,
+          "s15_moisture_pct": 42.055673407897295
+        },
+        "actual_excess_pct": -0.012384601630947468,
+        "ffa_limited": true
+      },
+      {
+        "date": "2026-08-20 08:00",
+        "lab_row": 445,
+        "feed_ffa_pct": 1.92,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 276.57,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 25.56,
+          "s25_phosphorus_ppm": 4.77,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 41.49
+        },
+        "original": {
+          "s14_ffa_pct": 0.05950935611822154,
+          "s14_soap_ppm": 716.6464211205258,
+          "s25_ffa_pct": 0.08127799216883773,
+          "s25_soap_ppm": 137.84260515501902,
+          "s25_phosphorus_ppm": 3.3999141155865327,
+          "s25_moisture_pct": 0.05763158836004463,
+          "s25_impurities_pct": 0.04129986742113807,
+          "s15_moisture_pct": 47.76881039598337
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.0595316098902394,
+          "s14_soap_ppm": 491.19567557298143,
+          "s25_ffa_pct": 0.08129576007043324,
+          "s25_soap_ppm": 67.81474583293999,
+          "s25_phosphorus_ppm": 3.4005372865390737,
+          "s25_moisture_pct": 0.057644187002843864,
+          "s25_impurities_pct": 0.041308895842739855,
+          "s15_moisture_pct": 47.540047831209385
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.05954511818087524,
+          "s14_soap_ppm": 727.9060410099198,
+          "s25_ffa_pct": 0.07672213178530783,
+          "s25_soap_ppm": 166.57976088765946,
+          "s25_phosphorus_ppm": 3.5617283396266,
+          "s25_moisture_pct": 0.05127300266378073,
+          "s25_impurities_pct": 0.04137171746366264,
+          "s15_moisture_pct": 42.184803363535636
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.05956766937325329,
+          "s14_soap_ppm": 499.583636326219,
+          "s25_ffa_pct": 0.07673961210023544,
+          "s25_soap_ppm": 89.17571502814862,
+          "s25_phosphorus_ppm": 3.56241482895038,
+          "s25_moisture_pct": 0.05128468466756492,
+          "s25_impurities_pct": 0.04138114356579943,
+          "s15_moisture_pct": 41.96042330943499
+        },
+        "actual_excess_pct": -0.0053466931408871704,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-22 08:00",
+        "lab_row": 494,
+        "feed_ffa_pct": 2.52,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 518.09,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 32.8,
+          "s25_phosphorus_ppm": 3.53,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.79
+        },
+        "original": {
+          "s14_ffa_pct": 0.0790028176744457,
+          "s14_soap_ppm": 774.7626769614818,
+          "s25_ffa_pct": 0.0899947944983683,
+          "s25_soap_ppm": 189.90168957510093,
+          "s25_phosphorus_ppm": 2.9901424316164924,
+          "s25_moisture_pct": 0.056393458928711414,
+          "s25_impurities_pct": 0.04067151853650217,
+          "s15_moisture_pct": 39.8434365029988
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.07903643195472357,
+          "s14_soap_ppm": 518.2713633295288,
+          "s25_ffa_pct": 0.09001748502679172,
+          "s25_soap_ppm": 106.77262088783118,
+          "s25_phosphorus_ppm": 2.9907868782591924,
+          "s25_moisture_pct": 0.05640767749979488,
+          "s25_impurities_pct": 0.04068177311014191,
+          "s15_moisture_pct": 39.65298098772248
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.07893406185917824,
+          "s14_soap_ppm": 806.5009318643793,
+          "s25_ffa_pct": 0.09625730978777255,
+          "s25_soap_ppm": 188.8180490054856,
+          "s25_phosphorus_ppm": 3.1470336765219424,
+          "s25_moisture_pct": 0.05196197247481376,
+          "s25_impurities_pct": 0.04090106964370086,
+          "s15_moisture_pct": 42.6589523170998
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.07896861638669056,
+          "s14_soap_ppm": 542.6193570766422,
+          "s25_ffa_pct": 0.09628257918807172,
+          "s25_soap_ppm": 100.22727195157181,
+          "s25_phosphorus_ppm": 3.1477394342333276,
+          "s25_moisture_pct": 0.05197561349476014,
+          "s25_impurities_pct": 0.04091180696332645,
+          "s15_moisture_pct": 42.45521130351299
+        },
+        "actual_excess_pct": 0.02684330283381333,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-23 08:00",
+        "lab_row": 518,
+        "feed_ffa_pct": 2.53,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 539.12,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 43.64,
+          "s25_phosphorus_ppm": 4.3,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.51
+        },
+        "original": {
+          "s14_ffa_pct": 0.07929635952315764,
+          "s14_soap_ppm": 991.6633281661783,
+          "s25_ffa_pct": 0.0890941850178748,
+          "s25_soap_ppm": 256.84044169329286,
+          "s25_phosphorus_ppm": 3.6982981115196845,
+          "s25_moisture_pct": 0.05626886848544707,
+          "s25_impurities_pct": 0.041915159326309244,
+          "s15_moisture_pct": 39.525210957245825
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.07933711736192248,
+          "s14_soap_ppm": 681.9263670733399,
+          "s25_ffa_pct": 0.08912153692807505,
+          "s25_soap_ppm": 154.13249403938377,
+          "s25_phosphorus_ppm": 3.6992548419766873,
+          "s25_moisture_pct": 0.05628614302516675,
+          "s25_impurities_pct": 0.041928027278058194,
+          "s15_moisture_pct": 39.294790417575264
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.07923057635099984,
+          "s14_soap_ppm": 1024.1126848205984,
+          "s25_ffa_pct": 0.09521393912287582,
+          "s25_soap_ppm": 258.40470703566325,
+          "s25_phosphorus_ppm": 3.87244078604076,
+          "s25_moisture_pct": 0.052353939704847696,
+          "s25_impurities_pct": 0.04210512910797613,
+          "s15_moisture_pct": 42.5265652698177
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.07927220413827633,
+          "s14_soap_ppm": 707.5189906894182,
+          "s25_ffa_pct": 0.09524415309521193,
+          "s25_soap_ppm": 149.97417178538413,
+          "s25_phosphorus_ppm": 3.8734767243098673,
+          "s25_moisture_pct": 0.05237055303374156,
+          "s25_impurities_pct": 0.04211849021053944,
+          "s15_moisture_pct": 42.28199987042038
+        },
+        "actual_excess_pct": 0.022474312980016276,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-24 08:00",
+        "lab_row": 542,
+        "feed_ffa_pct": 2.52,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 587.23,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 45.1,
+          "s25_phosphorus_ppm": 2.98,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": null
+        },
+        "original": {
+          "s14_ffa_pct": 0.07900127337744998,
+          "s14_soap_ppm": 936.9561562174637,
+          "s25_ffa_pct": 0.08775295991144731,
+          "s25_soap_ppm": 243.5125251452517,
+          "s25_phosphorus_ppm": 3.6252581841413343,
+          "s25_moisture_pct": 0.056533015851855085,
+          "s25_impurities_pct": 0.04163926669340697,
+          "s15_moisture_pct": 39.695130926387215
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.07904016029782115,
+          "s14_soap_ppm": 640.3063834393058,
+          "s25_ffa_pct": 0.08777872040218206,
+          "s25_soap_ppm": 145.57322168374918,
+          "s25_phosphorus_ppm": 3.6261575167442412,
+          "s25_moisture_pct": 0.0565496115112212,
+          "s25_impurities_pct": 0.04165149018928607,
+          "s15_moisture_pct": 39.475292069872275
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.07892449282893042,
+          "s14_soap_ppm": 990.220147151742,
+          "s25_ffa_pct": 0.09507913841414456,
+          "s25_soap_ppm": 247.710810087436,
+          "s25_phosphorus_ppm": 3.8807964645604245,
+          "s25_moisture_pct": 0.052298036929404816,
+          "s25_impurities_pct": 0.041952504225764436,
+          "s15_moisture_pct": 42.47002378306845
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.07896488595396753,
+          "s14_soap_ppm": 681.8077479876022,
+          "s25_ffa_pct": 0.09510850145047682,
+          "s25_soap_ppm": 142.34902098025825,
+          "s25_phosphorus_ppm": 3.8818085236849518,
+          "s25_moisture_pct": 0.05231418799244637,
+          "s25_impurities_pct": 0.04196546030557708,
+          "s15_moisture_pct": 42.23216071420202
+        },
+        "actual_excess_pct": 0.027548830451439518,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-25 08:00",
+        "lab_row": 566,
+        "feed_ffa_pct": 1.96,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 470.26,
+          "s25_ffa_pct": 0.05,
+          "s25_soap_ppm": 33.92,
+          "s25_phosphorus_ppm": 3.4,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 26.57
+        },
+        "original": {
+          "s14_ffa_pct": 0.06079474211741381,
+          "s14_soap_ppm": 664.3909807322497,
+          "s25_ffa_pct": 0.07854227906334717,
+          "s25_soap_ppm": 139.7085908351567,
+          "s25_phosphorus_ppm": 2.8321952857060038,
+          "s25_moisture_pct": 0.054500006999481744,
+          "s25_impurities_pct": 0.03626328693037381,
+          "s15_moisture_pct": 37.38776554794475
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.06081632923728691,
+          "s14_soap_ppm": 450.2993863881313,
+          "s25_ffa_pct": 0.07855877616762476,
+          "s25_soap_ppm": 70.62417394923087,
+          "s25_phosphorus_ppm": 2.8327011758520277,
+          "s25_moisture_pct": 0.05451145423922729,
+          "s25_impurities_pct": 0.03627090370993601,
+          "s15_moisture_pct": 37.18588148838798
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.060762438029610275,
+          "s14_soap_ppm": 750.6272726737252,
+          "s25_ffa_pct": 0.07794075732126167,
+          "s25_soap_ppm": 173.5296291018823,
+          "s25_phosphorus_ppm": 3.1119742682840017,
+          "s25_moisture_pct": 0.05128205216774262,
+          "s25_impurities_pct": 0.03680989735552879,
+          "s15_moisture_pct": 42.55534258675742
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.06078610584487192,
+          "s14_soap_ppm": 515.8090519604444,
+          "s25_ffa_pct": 0.07795903435312058,
+          "s25_soap_ppm": 93.75521728392455,
+          "s25_phosphorus_ppm": 3.1125912848113413,
+          "s25_moisture_pct": 0.05129407775914657,
+          "s25_impurities_pct": 0.03681852924069148,
+          "s15_moisture_pct": 42.32245687519542
+        },
+        "actual_excess_pct": 0.00289721347838378,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-26 08:00",
+        "lab_row": 590,
+        "feed_ffa_pct": 1.96,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 553.68,
+          "s25_ffa_pct": 0.06,
+          "s25_soap_ppm": 36.94,
+          "s25_phosphorus_ppm": 4.29,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.81
+        },
+        "original": {
+          "s14_ffa_pct": 0.060836077655856864,
+          "s14_soap_ppm": 729.8718745091924,
+          "s25_ffa_pct": 0.07869302120005947,
+          "s25_soap_ppm": 157.07777958696056,
+          "s25_phosphorus_ppm": 3.4025576684226877,
+          "s25_moisture_pct": 0.05542153917140244,
+          "s25_impurities_pct": 0.036708772210079545,
+          "s15_moisture_pct": 36.95175296668921
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.060859282968812246,
+          "s14_soap_ppm": 499.91309784802826,
+          "s25_ffa_pct": 0.0787107727041127,
+          "s25_soap_ppm": 82.94556774493563,
+          "s25_phosphorus_ppm": 3.403205367923569,
+          "s25_moisture_pct": 0.05543404111455108,
+          "s25_impurities_pct": 0.03671705294334838,
+          "s15_moisture_pct": 36.738929189670564
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.06080212898343,
+          "s14_soap_ppm": 818.6198317324344,
+          "s25_ffa_pct": 0.07743826353850497,
+          "s25_soap_ppm": 195.81450660489077,
+          "s25_phosphorus_ppm": 3.767365376396056,
+          "s25_moisture_pct": 0.0514533350365225,
+          "s25_impurities_pct": 0.03722891987091972,
+          "s15_moisture_pct": 42.27764403586768
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.06082740912523795,
+          "s14_soap_ppm": 567.9970488692173,
+          "s25_ffa_pct": 0.07745770371991333,
+          "s25_soap_ppm": 109.97179944353971,
+          "s25_phosphorus_ppm": 3.7681612535497067,
+          "s25_moisture_pct": 0.051466251934725905,
+          "s25_impurities_pct": 0.03723826585729463,
+          "s15_moisture_pct": 42.033401540654054
+        },
+        "actual_excess_pct": 0.0023166020676056035,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-27 08:00",
+        "lab_row": 615,
+        "feed_ffa_pct": 2.23,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 519.82,
+          "s25_ffa_pct": 0.07,
+          "s25_soap_ppm": 39.04,
+          "s25_phosphorus_ppm": 4.06,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 37.24
+        },
+        "original": {
+          "s14_ffa_pct": 0.06948071306794193,
+          "s14_soap_ppm": 896.2397258022957,
+          "s25_ffa_pct": 0.08912350764811452,
+          "s25_soap_ppm": 199.4051002185056,
+          "s25_phosphorus_ppm": 3.4520827238640712,
+          "s25_moisture_pct": 0.05579849315585365,
+          "s25_impurities_pct": 0.04185407060682473,
+          "s15_moisture_pct": 38.458271127091315
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.06951266470426848,
+          "s14_soap_ppm": 619.0783307818051,
+          "s25_ffa_pct": 0.08914779849574454,
+          "s25_soap_ppm": 109.53455334528506,
+          "s25_phosphorus_ppm": 3.4528723565330126,
+          "s25_moisture_pct": 0.055813701182680704,
+          "s25_impurities_pct": 0.04186547804442044,
+          "s15_moisture_pct": 38.2225048840291
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.06945563293532082,
+          "s14_soap_ppm": 947.0862319377837,
+          "s25_ffa_pct": 0.08564884599864027,
+          "s25_soap_ppm": 235.4762176972535,
+          "s25_phosphorus_ppm": 3.6610556220905983,
+          "s25_moisture_pct": 0.051906840358107574,
+          "s25_impurities_pct": 0.042136259805320125,
+          "s15_moisture_pct": 42.54907386722105
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.06948893012872517,
+          "s14_soap_ppm": 658.1730109738324,
+          "s25_ffa_pct": 0.085673673796718,
+          "s25_soap_ppm": 136.15631375646916,
+          "s25_phosphorus_ppm": 3.6619479112722346,
+          "s25_moisture_pct": 0.051921887058810165,
+          "s25_impurities_pct": 0.04214847422033062,
+          "s15_moisture_pct": 42.29553794692178
+        },
+        "actual_excess_pct": -0.0029954390863441032,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-28 08:00",
+        "lab_row": 639,
+        "feed_ffa_pct": 2.23,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 551.27,
+          "s25_ffa_pct": 0.07,
+          "s25_soap_ppm": 46.62,
+          "s25_phosphorus_ppm": 3.72,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 38.52
+        },
+        "original": {
+          "s14_ffa_pct": 0.06942283592598954,
+          "s14_soap_ppm": 913.8982424893712,
+          "s25_ffa_pct": 0.08896308624426458,
+          "s25_soap_ppm": 204.57237941758234,
+          "s25_phosphorus_ppm": 3.060738026986122,
+          "s25_moisture_pct": 0.05593228496863191,
+          "s25_impurities_pct": 0.04192537138463831,
+          "s15_moisture_pct": 38.91187787086599
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.06945522290056959,
+          "s14_soap_ppm": 632.7345706655277,
+          "s25_ffa_pct": 0.08898769133358483,
+          "s25_soap_ppm": 113.32990687646482,
+          "s25_phosphorus_ppm": 3.0614488747216324,
+          "s25_moisture_pct": 0.05594775451814552,
+          "s25_impurities_pct": 0.04193696695254466,
+          "s15_moisture_pct": 38.667055874639374
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.06940048701026688,
+          "s14_soap_ppm": 945.5291229370234,
+          "s25_ffa_pct": 0.08571837775935791,
+          "s25_soap_ppm": 234.73223704165278,
+          "s25_phosphorus_ppm": 3.1641523855567324,
+          "s25_moisture_pct": 0.05185362038789972,
+          "s25_impurities_pct": 0.04209821584690814,
+          "s15_moisture_pct": 42.881096011672625
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.06943370898101361,
+          "s14_soap_ppm": 657.0387957883221,
+          "s25_ffa_pct": 0.08574319031459754,
+          "s25_soap_ppm": 135.540621892947,
+          "s25_phosphorus_ppm": 3.164922533546234,
+          "s25_moisture_pct": 0.051868630247557376,
+          "s25_impurities_pct": 0.042110401848714236,
+          "s15_moisture_pct": 42.62248758781393
+        },
+        "actual_excess_pct": -0.0038111819994359197,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-30 08:00",
+        "lab_row": 688,
+        "feed_ffa_pct": 2.23,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 593.83,
+          "s25_ffa_pct": 0.07,
+          "s25_soap_ppm": 45.74,
+          "s25_phosphorus_ppm": 3.42,
+          "s25_moisture_pct": 0.05,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.25
+        },
+        "original": {
+          "s14_ffa_pct": 0.06946124770491045,
+          "s14_soap_ppm": 900.9154333777471,
+          "s25_ffa_pct": 0.08175555328254919,
+          "s25_soap_ppm": 223.71883297425794,
+          "s25_phosphorus_ppm": 3.1478522912130726,
+          "s25_moisture_pct": 0.055831029124750554,
+          "s25_impurities_pct": 0.03718806167880251,
+          "s15_moisture_pct": 39.65361896031471
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.06949337469288484,
+          "s14_soap_ppm": 622.1570338120308,
+          "s25_ffa_pct": 0.08177811385947159,
+          "s25_soap_ppm": 131.53368787507569,
+          "s25_phosphorus_ppm": 3.148583219508719,
+          "s25_moisture_pct": 0.05584643578737655,
+          "s25_impurities_pct": 0.037198323784462785,
+          "s15_moisture_pct": 39.4138405116506
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.06941390163704625,
+          "s14_soap_ppm": 946.2192938098443,
+          "s25_ffa_pct": 0.08568804239771205,
+          "s25_soap_ppm": 235.04733235898127,
+          "s25_phosphorus_ppm": 3.3214875522326057,
+          "s25_moisture_pct": 0.05186667240534452,
+          "s25_impurities_pct": 0.03742952178916109,
+          "s15_moisture_pct": 42.805959261067414
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.06944715014882624,
+          "s14_soap_ppm": 657.5546192345108,
+          "s25_ffa_pct": 0.08571286113905209,
+          "s25_soap_ppm": 135.793605015298,
+          "s25_phosphorus_ppm": 3.3222964635943733,
+          "s25_moisture_pct": 0.05188169510268451,
+          "s25_impurities_pct": 0.03744036290063678,
+          "s15_moisture_pct": 42.54854982664897
+        },
+        "actual_excess_pct": 0.015595243897231357,
+        "ffa_limited": false
+      },
+      {
+        "date": "2026-08-31 08:00",
+        "lab_row": 712,
+        "feed_ffa_pct": 2.24,
+        "observed": {
+          "s14_ffa_pct": 0.02,
+          "s14_soap_ppm": 667.83,
+          "s25_ffa_pct": 0.07,
+          "s25_soap_ppm": 52.96,
+          "s25_phosphorus_ppm": 3.34,
+          "s25_moisture_pct": 0.06,
+          "s25_impurities_pct": 0.04,
+          "s15_moisture_pct": 36.61
+        },
+        "original": {
+          "s14_ffa_pct": 0.0697659971238587,
+          "s14_soap_ppm": 921.5953025016131,
+          "s25_ffa_pct": 0.08257248608272008,
+          "s25_soap_ppm": 228.61942615638577,
+          "s25_phosphorus_ppm": 3.105912185581462,
+          "s25_moisture_pct": 0.05564540596452947,
+          "s25_impurities_pct": 0.03727445227379328,
+          "s15_moisture_pct": 39.736154279499836
+        },
+        "calibrated": {
+          "s14_ffa_pct": 0.06979884499881177,
+          "s14_soap_ppm": 637.8366565918519,
+          "s25_ffa_pct": 0.08259570090999921,
+          "s25_soap_ppm": 134.5536551988601,
+          "s25_phosphorus_ppm": 3.1066465278251063,
+          "s25_moisture_pct": 0.05566105038253875,
+          "s25_impurities_pct": 0.03728493179321326,
+          "s15_moisture_pct": 39.49135425881497
+        },
+        "feed_only_original": {
+          "s14_ffa_pct": 0.06972453500731517,
+          "s14_soap_ppm": 949.7743587476494,
+          "s25_ffa_pct": 0.08601273032078861,
+          "s25_soap_ppm": 236.07492946545156,
+          "s25_phosphorus_ppm": 3.215914690586775,
+          "s25_moisture_pct": 0.05187126198987119,
+          "s25_impurities_pct": 0.037426412390417316,
+          "s15_moisture_pct": 42.88194277038849
+        },
+        "feed_only_calibrated": {
+          "s14_ffa_pct": 0.06975806349182578,
+          "s14_soap_ppm": 659.9775353824544,
+          "s25_ffa_pct": 0.08603774140840426,
+          "s25_soap_ppm": 136.4273717961625,
+          "s25_phosphorus_ppm": 3.2167010118698944,
+          "s25_moisture_pct": 0.05188634529990593,
+          "s25_impurities_pct": 0.03743729537571432,
+          "s15_moisture_pct": 42.623394895826245
+        },
+        "actual_excess_pct": 0.013472514301222911,
+        "ffa_limited": false
+      }
+    ]
+  },
+  "inversions": [
+    {
+      "date": "2026-05-03 08:00",
+      "lab_row": 27,
+      "soap_efficiency": 0.974610765631316,
+      "soap_partition": 20.05130090408079
+    },
+    {
+      "date": "2026-05-04 08:00",
+      "lab_row": 51,
+      "soap_efficiency": 0.9700994388878813,
+      "soap_partition": 43.34396380374119
+    },
+    {
+      "date": "2026-05-05 08:00",
+      "lab_row": 75,
+      "soap_efficiency": 0.9671461390242428,
+      "soap_partition": 103.80787781058046
+    },
+    {
+      "date": "2026-05-07 08:00",
+      "lab_row": 126,
+      "soap_efficiency": 0.9619989781535695,
+      "soap_partition": 406.00965202764496
+    },
+    {
+      "date": "2026-05-08 08:00",
+      "lab_row": 151,
+      "soap_efficiency": 0.9718065075749392,
+      "soap_partition": 123.74500320051385
+    },
+    {
+      "date": "2026-05-09 08:00",
+      "lab_row": 175,
+      "soap_efficiency": 0.9710810336836941,
+      "soap_partition": 142.1918521510772
+    },
+    {
+      "date": "2026-05-10 08:00",
+      "lab_row": 200,
+      "soap_efficiency": 0.9707357828623621,
+      "soap_partition": 174.82755251362192
+    },
+    {
+      "date": "2026-05-11 08:00",
+      "lab_row": 224,
+      "soap_efficiency": 0.9826508222961909,
+      "soap_partition": 98.4469648857633
+    },
+    {
+      "date": "2026-05-12 08:00",
+      "lab_row": 248,
+      "soap_efficiency": 0.9799666890884073,
+      "soap_partition": 69.01589345608419
+    },
+    {
+      "date": "2026-05-13 08:00",
+      "lab_row": 272,
+      "soap_efficiency": 0.9837177590050608,
+      "soap_partition": 67.75556773954062
+    },
+    {
+      "date": "2026-05-14 08:00",
+      "lab_row": 296,
+      "soap_efficiency": 0.9783522375293161,
+      "soap_partition": 151.008180393036
+    },
+    {
+      "date": "2026-05-15 08:00",
+      "lab_row": 320,
+      "soap_efficiency": 0.9826875731120247,
+      "soap_partition": 40.564717356548464
+    },
+    {
+      "date": "2026-05-17 08:00",
+      "lab_row": 369,
+      "soap_efficiency": 0.9742355397974839,
+      "soap_partition": 258.85858949413097
+    },
+    {
+      "date": "2026-05-18 08:00",
+      "lab_row": 393,
+      "soap_efficiency": 0.9826098230814394,
+      "soap_partition": 33.41033504429269
+    },
+    {
+      "date": "2026-05-19 08:00",
+      "lab_row": 417,
+      "soap_efficiency": 0.982029177055837,
+      "soap_partition": 85.5552665332392
+    },
+    {
+      "date": "2026-05-21 08:00",
+      "lab_row": 467,
+      "soap_efficiency": 0.9846024525631539,
+      "soap_partition": 30.15945461326841
+    },
+    {
+      "date": "2026-05-22 08:00",
+      "lab_row": 492,
+      "soap_efficiency": 0.9876702209737014,
+      "soap_partition": 17.979498954006843
+    },
+    {
+      "date": "2026-05-23 08:00",
+      "lab_row": 517,
+      "soap_efficiency": 0.9880353850897855,
+      "soap_partition": 7.843908109520592
+    },
+    {
+      "date": "2026-05-24 08:00",
+      "lab_row": 541,
+      "soap_efficiency": 0.9838129915944877,
+      "soap_partition": 61.372630720308
+    },
+    {
+      "date": "2026-05-25 08:00",
+      "lab_row": 566,
+      "soap_efficiency": 0.9845043806596622,
+      "soap_partition": 49.95840320382471
+    },
+    {
+      "date": "2026-05-26 08:00",
+      "lab_row": 590,
+      "soap_efficiency": 0.9886599409886705,
+      "soap_partition": 7.8198174089067205
+    },
+    {
+      "date": "2026-05-27 08:00",
+      "lab_row": 614,
+      "soap_efficiency": 0.9858930525059412,
+      "soap_partition": 29.181874374709587
+    },
+    {
+      "date": "2026-05-28 08:00",
+      "lab_row": 638,
+      "soap_efficiency": 0.9864969431014161,
+      "soap_partition": 12.154421988764367
+    },
+    {
+      "date": "2026-05-29 08:00",
+      "lab_row": 662,
+      "soap_efficiency": 0.9841059177782532,
+      "soap_partition": 13.160076377371102
+    },
+    {
+      "date": "2026-05-30 08:00",
+      "lab_row": 686,
+      "soap_efficiency": 0.9818134665310476,
+      "soap_partition": 27.152323972042943
+    },
+    {
+      "date": "2026-06-10 00:00",
+      "lab_row": 29,
+      "soap_efficiency": 0.9747293907813167,
+      "soap_partition": 13.912315470649217
+    },
+    {
+      "date": "2026-06-11 08:00",
+      "lab_row": 53,
+      "soap_efficiency": 0.9761551232020281,
+      "soap_partition": 17.899389897689932
+    },
+    {
+      "date": "2026-06-12 08:00",
+      "lab_row": 77,
+      "soap_efficiency": 0.978119247217228,
+      "soap_partition": 10.744618285361172
+    },
+    {
+      "date": "2026-06-13 08:00",
+      "lab_row": 101,
+      "soap_efficiency": 0.9717403819782938,
+      "soap_partition": 57.27897842294789
+    },
+    {
+      "date": "2026-06-14 08:00",
+      "lab_row": 126,
+      "soap_efficiency": 0.9724396851768469,
+      "soap_partition": 64.4560389343024
+    },
+    {
+      "date": "2026-06-15 08:00",
+      "lab_row": 151,
+      "soap_efficiency": 0.9723785442291962,
+      "soap_partition": 38.4885428305566
+    },
+    {
+      "date": "2026-06-17 08:00",
+      "lab_row": 199,
+      "soap_efficiency": 0.9729092380074301,
+      "soap_partition": 55.21895053950414
+    },
+    {
+      "date": "2026-06-19 08:00",
+      "lab_row": 247,
+      "soap_efficiency": 0.9766726432690422,
+      "soap_partition": 67.5322918753412
+    },
+    {
+      "date": "2026-06-20 08:00",
+      "lab_row": 271,
+      "soap_efficiency": 0.9791468214496606,
+      "soap_partition": 55.88990905874106
+    },
+    {
+      "date": "2026-06-21 08:00",
+      "lab_row": 295,
+      "soap_efficiency": 0.9792955289447411,
+      "soap_partition": 50.346639597907
+    },
+    {
+      "date": "2026-06-22 08:00",
+      "lab_row": 319,
+      "soap_efficiency": 0.9781606615728661,
+      "soap_partition": 64.73404621769647
+    },
+    {
+      "date": "2026-06-24 08:00",
+      "lab_row": 368,
+      "soap_efficiency": 0.975411161020256,
+      "soap_partition": 182.42535996548702
+    },
+    {
+      "date": "2026-06-25 08:00",
+      "lab_row": 392,
+      "soap_efficiency": 0.9813708026936968,
+      "soap_partition": 52.73107491233712
+    },
+    {
+      "date": "2026-06-26 08:00",
+      "lab_row": 416,
+      "soap_efficiency": 0.9736011678700712,
+      "soap_partition": 553.439786891541
+    },
+    {
+      "date": "2026-06-27 08:00",
+      "lab_row": 440,
+      "soap_efficiency": 0.9767169012079104,
+      "soap_partition": 182.12626234178688
+    },
+    {
+      "date": "2026-06-28 08:00",
+      "lab_row": 465,
+      "soap_efficiency": 0.9846935290772023,
+      "soap_partition": 63.33562824600551
+    },
+    {
+      "date": "2026-06-29 08:00",
+      "lab_row": 489,
+      "soap_efficiency": 0.9821001042098825,
+      "soap_partition": 155.22291329275893
+    },
+    {
+      "date": "2026-07-10 08:00",
+      "lab_row": 54,
+      "soap_efficiency": 0.9889301063213438,
+      "soap_partition": 20.272371889004003
+    },
+    {
+      "date": "2026-07-12 08:00",
+      "lab_row": 103,
+      "soap_efficiency": 0.9855737892069714,
+      "soap_partition": 87.55426627238245
+    },
+    {
+      "date": "2026-07-13 08:00",
+      "lab_row": 128,
+      "soap_efficiency": 0.9864622942680756,
+      "soap_partition": 17.649794876076868
+    },
+    {
+      "date": "2026-07-15 08:00",
+      "lab_row": 176,
+      "soap_efficiency": 0.9833088667583351,
+      "soap_partition": 52.22461672551783
+    },
+    {
+      "date": "2026-07-16 08:00",
+      "lab_row": 200,
+      "soap_efficiency": 0.9875259846958726,
+      "soap_partition": 16.049059205270808
+    },
+    {
+      "date": "2026-07-17 08:00",
+      "lab_row": 224,
+      "soap_efficiency": 0.9876027641061397,
+      "soap_partition": 15.651486872347393
+    },
+    {
+      "date": "2026-07-18 08:00",
+      "lab_row": 248,
+      "soap_efficiency": 0.9792092487800476,
+      "soap_partition": 52.98773910377028
+    },
+    {
+      "date": "2026-07-19 08:00",
+      "lab_row": 272,
+      "soap_efficiency": 0.9868126938166217,
+      "soap_partition": 14.904638864994888
+    },
+    {
+      "date": "2026-07-20 08:00",
+      "lab_row": 296,
+      "soap_efficiency": 0.9913781527660844,
+      "soap_partition": 11.567055854132057
+    },
+    {
+      "date": "2026-07-21 08:00",
+      "lab_row": 321,
+      "soap_efficiency": 0.9767732498926519,
+      "soap_partition": 39.28420816975245
+    },
+    {
+      "date": "2026-07-22 08:00",
+      "lab_row": 345,
+      "soap_efficiency": 0.9795334991614707,
+      "soap_partition": 16.025085009481987
+    },
+    {
+      "date": "2026-07-23 08:00",
+      "lab_row": 369,
+      "soap_efficiency": 0.9785436338699891,
+      "soap_partition": 15.2733600480517
+    }
+  ],
+  "diagnostics": {
+    "all_complete": {
+      "original": {
+        "n": 29,
+        "unit": "ppm",
+        "mae": 108.19903743002698,
+        "bias": 108.19903743002698,
+        "rmse": 121.776844585357
+      },
+      "calibrated": {
+        "n": 29,
+        "unit": "ppm",
+        "mae": 40.7313027787536,
+        "bias": 37.018359600534275,
+        "rmse": 52.78181989417906
+      }
+    },
+    "training_ffa_max_pct": 2.08,
+    "above_training_ffa": {
+      "n": 7,
+      "unit": "ppm",
+      "mae": 84.21859141523568,
+      "bias": 84.21859141523568,
+      "rmse": 85.53460730713796
+    },
+    "at_or_below_training_ffa": {
+      "n": 12,
+      "unit": "ppm",
+      "mae": 23.196330871633965,
+      "bias": 21.55509603960867,
+      "rmse": 28.61574363244593
+    },
+    "soap_comparison_n": 19,
+    "above_80_ppm": {
+      "observed": 0,
+      "original": 17,
+      "calibrated": 8
+    },
+    "overestimated": {
+      "original": 19,
+      "calibrated": 17
+    },
+    "negative_excess": 12,
+    "ffa_limited": 7
+  }
+}

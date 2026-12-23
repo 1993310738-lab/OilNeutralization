@@ -1,0 +1,5279 @@
+[
+  {
+    "date": "2026-05-03 08:00",
+    "lab_row": 27,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.1-5.06",
+      "first_row": 3362,
+      "last_row": 3421,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.003252455017844,
+      "ffa_pct": 0.86,
+      "phosphorus_ppm": 142,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 32.03688749949215
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.634224658024808,
+      "lye_stock_kg_h": 148.24155239108177,
+      "dilution_water_kg_h": 359.38807264963793,
+      "wash_water_kg_h": 1869.9166666666667,
+      "acid_temp_c": 77.14313694188992,
+      "separator_temp_c": 85.18370782296793,
+      "wash_temp_c": 84.03110627813246,
+      "preheat_temp_c": 94.97370043438083
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 260.08,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 30.08,
+      "s25_phosphorus_ppm": 5.53,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.03,
+      "s15_moisture_pct": 38.67
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.8872072696686,
+        "FT2523": 13.3442286252975,
+        "FT2520": 147.500618916005,
+        "FT2522": 323.285773277283,
+        "FT2513": 1844.0
+      },
+      "std": {
+        "FT2500": 0.05413107975860251,
+        "FT2523": 0.1592491860461639,
+        "FT2520": 0.2805009865816167,
+        "FT2522": 16.861519663661685,
+        "FT2513": 9.221879177020027
+      },
+      "feed_max_t_h": 34.1810792684555
+    }
+  },
+  {
+    "date": "2026-05-04 08:00",
+    "lab_row": 51,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.1-5.06",
+      "first_row": 4802,
+      "last_row": 4861,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.108177534490814,
+      "ffa_pct": 0.86,
+      "phosphorus_ppm": 145,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 30.45666028902051
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.249494361815357,
+      "lye_stock_kg_h": 145.99089624239133,
+      "dilution_water_kg_h": 346.0876398603121,
+      "wash_water_kg_h": 1815.2333333333333,
+      "acid_temp_c": 75.87181127081469,
+      "separator_temp_c": 84.95125579791201,
+      "wash_temp_c": 86.9191728528453,
+      "preheat_temp_c": 94.9919917101351
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 280.13,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 26.76,
+      "s25_phosphorus_ppm": 4.92,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 38.46
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 32.9279727041721,
+        "FT2523": 12.9047236219048,
+        "FT2520": 145.608832301572,
+        "FT2522": 331.653738975525,
+        "FT2513": 1770.0
+      },
+      "std": {
+        "FT2500": 0.0648169940046488,
+        "FT2523": 0.16313202258579157,
+        "FT2520": 0.11760648999835135,
+        "FT2522": 6.006076000631965,
+        "FT2513": 17.67047128843924
+      },
+      "feed_max_t_h": 33.2249212563038
+    }
+  },
+  {
+    "date": "2026-05-05 08:00",
+    "lab_row": 75,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.1-5.06",
+      "first_row": 6242,
+      "last_row": 6301,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.512448257130266,
+      "ffa_pct": 0.88,
+      "phosphorus_ppm": 199,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 41.35664105070755
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.098833503512047,
+      "lye_stock_kg_h": 173.09612479358915,
+      "dilution_water_kg_h": 458.9693084220092,
+      "wash_water_kg_h": 1839.5333333333333,
+      "acid_temp_c": 77.48002785210653,
+      "separator_temp_c": 86.11550038633189,
+      "wash_temp_c": 85.34939558858193,
+      "preheat_temp_c": 94.98694165327275
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 332.22,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 38.12,
+      "s25_phosphorus_ppm": 7.86,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.77
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.3066666722298,
+        "FT2523": 14.7130965590477,
+        "FT2520": 172.708837276325,
+        "FT2522": 427.275317192078,
+        "FT2513": 1779.0
+      },
+      "std": {
+        "FT2500": 0.0649433763624621,
+        "FT2523": 0.16608405679473592,
+        "FT2520": 0.16449049400458565,
+        "FT2522": 7.8719172985015256,
+        "FT2513": 18.801122897907515
+      },
+      "feed_max_t_h": 33.6353665497154
+    }
+  },
+  {
+    "date": "2026-05-06 08:00",
+    "lab_row": 101,
+    "dcs": null,
+    "feed": {
+      "feed_t_h": null,
+      "ffa_pct": 0.88,
+      "phosphorus_ppm": 205,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": null
+    },
+    "operation": {
+      "acid_solution_kg_h": null,
+      "lye_stock_kg_h": null,
+      "dilution_water_kg_h": null,
+      "wash_water_kg_h": null,
+      "acid_temp_c": null,
+      "separator_temp_c": null,
+      "wash_temp_c": null,
+      "preheat_temp_c": null
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 379.26,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 31.88,
+      "s25_phosphorus_ppm": 4.31,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 35.79
+    },
+    "quality": {
+      "min_valid_points": 0,
+      "minimum": {
+        "FT2500": null,
+        "FT2523": null,
+        "FT2520": null,
+        "FT2522": null,
+        "FT2513": null
+      },
+      "std": {
+        "FT2500": null,
+        "FT2523": null,
+        "FT2520": null,
+        "FT2522": null,
+        "FT2513": null
+      },
+      "feed_max_t_h": null
+    }
+  },
+  {
+    "date": "2026-05-07 08:00",
+    "lab_row": 126,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.7-5.15",
+      "first_row": 481,
+      "last_row": 540,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.49234617023418,
+      "ffa_pct": 0.87,
+      "phosphorus_ppm": 203,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 37.91624682692733
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.18346641647319,
+      "lye_stock_kg_h": 184.2643016668037,
+      "dilution_water_kg_h": 488.4206494073073,
+      "wash_water_kg_h": 1898.3333333333333,
+      "acid_temp_c": 76.96716887455744,
+      "separator_temp_c": 86.17897000049511,
+      "wash_temp_c": 84.42903516833175,
+      "preheat_temp_c": 94.9836348009063
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 419.07,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 29.09,
+      "s25_phosphorus_ppm": 4.29,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.21
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.3243609815836,
+        "FT2523": 15.3940030932426,
+        "FT2520": 183.967642039061,
+        "FT2522": 475.434017181396,
+        "FT2513": 1877.0
+      },
+      "std": {
+        "FT2500": 0.07157854449281517,
+        "FT2523": 0.2141909042437136,
+        "FT2520": 0.09591217556487532,
+        "FT2522": 7.070994864005604,
+        "FT2513": 13.373688928472784
+      },
+      "feed_max_t_h": 34.6292755007744
+    }
+  },
+  {
+    "date": "2026-05-08 08:00",
+    "lab_row": 151,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.7-5.15",
+      "first_row": 1921,
+      "last_row": 1980,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.70585670471191,
+      "ffa_pct": 0.88,
+      "phosphorus_ppm": 163,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 37.013923630005834
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.202538547354434,
+      "lye_stock_kg_h": 168.35490705333652,
+      "dilution_water_kg_h": 499.4931205570698,
+      "wash_water_kg_h": 1901.7166666666667,
+      "acid_temp_c": 76.15000988124521,
+      "separator_temp_c": 86.0023711911946,
+      "wash_temp_c": 86.28973886587386,
+      "preheat_temp_c": 94.99698995136035
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 319.02,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 28.67,
+      "s25_phosphorus_ppm": 4.26,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 39.4
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.5158172249794,
+        "FT2523": 13.5479954481125,
+        "FT2520": 168.007203601301,
+        "FT2522": 484.117365837097,
+        "FT2513": 1853.0
+      },
+      "std": {
+        "FT2500": 0.06760898984680822,
+        "FT2523": 0.21608970600218994,
+        "FT2520": 0.14034786621203504,
+        "FT2522": 7.902998557180502,
+        "FT2513": 17.770848475960722
+      },
+      "feed_max_t_h": 34.8880855180323
+    }
+  },
+  {
+    "date": "2026-05-09 08:00",
+    "lab_row": 175,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.7-5.15",
+      "first_row": 3361,
+      "last_row": 3420,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.80225408825403,
+      "ffa_pct": 0.88,
+      "phosphorus_ppm": 198,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 35.57797493874484
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.90300871767104,
+      "lye_stock_kg_h": 171.14626060506953,
+      "dilution_water_kg_h": 507.6165118972461,
+      "wash_water_kg_h": 1899.4833333333333,
+      "acid_temp_c": 67.47264666801397,
+      "separator_temp_c": 85.22603474824572,
+      "wash_temp_c": 83.83510891424376,
+      "preheat_temp_c": 95.0000095733907
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 337.61,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.78,
+      "s25_phosphorus_ppm": 5.13,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 38.28
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.6680077016354,
+        "FT2523": 13.2338658571243,
+        "FT2520": 170.056943925098,
+        "FT2522": 484.167503356934,
+        "FT2513": 1868.0
+      },
+      "std": {
+        "FT2500": 0.061507061557171186,
+        "FT2523": 0.23505956159819985,
+        "FT2520": 0.45389318189580663,
+        "FT2522": 8.950535091309584,
+        "FT2513": 10.441091364837725
+      },
+      "feed_max_t_h": 34.9745428003371
+    }
+  },
+  {
+    "date": "2026-05-10 08:00",
+    "lab_row": 200,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.7-5.15",
+      "first_row": 4801,
+      "last_row": 4860,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.595397141017024,
+      "ffa_pct": 1.06,
+      "phosphorus_ppm": 219,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 42.367523725195014
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.877276671367389,
+      "lye_stock_kg_h": 187.56247621940756,
+      "dilution_water_kg_h": 559.5356085618337,
+      "wash_water_kg_h": 1899.6333333333334,
+      "acid_temp_c": 67.26474407514712,
+      "separator_temp_c": 85.09932207156477,
+      "wash_temp_c": 85.35496213279839,
+      "preheat_temp_c": 94.99866346721538
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 403.38,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 30.75,
+      "s25_phosphorus_ppm": 7.36,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 38.11
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.2759365774691,
+        "FT2523": 14.5059750191867,
+        "FT2520": 187.347590293735,
+        "FT2522": 533.112995147705,
+        "FT2513": 1868.0
+      },
+      "std": {
+        "FT2500": 0.1309260010032394,
+        "FT2523": 0.19896116773710015,
+        "FT2520": 0.10780863563501676,
+        "FT2522": 11.58803262808583,
+        "FT2513": 13.104664140000773
+      },
+      "feed_max_t_h": 34.8810334727168
+    }
+  },
+  {
+    "date": "2026-05-11 08:00",
+    "lab_row": 224,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.7-5.15",
+      "first_row": 6241,
+      "last_row": 6300,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.59755630105113,
+      "ffa_pct": 1.07,
+      "phosphorus_ppm": 183,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 41.154504002785934
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.873929222114382,
+      "lye_stock_kg_h": 190.92768616429532,
+      "dilution_water_kg_h": 567.8164698561034,
+      "wash_water_kg_h": 1912.8,
+      "acid_temp_c": 68.57627703314454,
+      "separator_temp_c": 81.60558686677057,
+      "wash_temp_c": 83.58471198556168,
+      "preheat_temp_c": 94.9334130320077
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 269.47,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 20.58,
+      "s25_phosphorus_ppm": 3.53,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.86
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.2166536152363,
+        "FT2523": 14.4152604937553,
+        "FT2520": 188.982994377613,
+        "FT2522": 544.311944484711,
+        "FT2513": 1875.0
+      },
+      "std": {
+        "FT2500": 0.22575616102469104,
+        "FT2523": 0.2175809228832706,
+        "FT2520": 1.3196269740122168,
+        "FT2522": 9.89365569829889,
+        "FT2513": 16.79761887887685
+      },
+      "feed_max_t_h": 35.1676204502583
+    }
+  },
+  {
+    "date": "2026-05-12 08:00",
+    "lab_row": 248,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.7-5.15",
+      "first_row": 7681,
+      "last_row": 7740,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.59027473172172,
+      "ffa_pct": 1.07,
+      "phosphorus_ppm": 187,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 39.92010445084501
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.873805254325264,
+      "lye_stock_kg_h": 194.55224483999584,
+      "dilution_water_kg_h": 578.454947973291,
+      "wash_water_kg_h": 1899.7833333333333,
+      "acid_temp_c": 67.62214559867473,
+      "separator_temp_c": 84.65465492603447,
+      "wash_temp_c": 85.3695758774663,
+      "preheat_temp_c": 94.96702060375053
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 288.06,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 32.45,
+      "s25_phosphorus_ppm": 5.96,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.03,
+      "s15_moisture_pct": 36.57
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.3523167222738,
+        "FT2523": 14.2507617473602,
+        "FT2520": 194.353770636022,
+        "FT2522": 560.5,
+        "FT2513": 1868.0
+      },
+      "std": {
+        "FT2500": 0.11981509528255352,
+        "FT2523": 0.22044072641036241,
+        "FT2520": 0.10914346250787253,
+        "FT2522": 9.515261930623252,
+        "FT2513": 13.855313862277614
+      },
+      "feed_max_t_h": 34.9468090832233
+    }
+  },
+  {
+    "date": "2026-05-13 08:00",
+    "lab_row": 272,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.7-5.15",
+      "first_row": 9121,
+      "last_row": 9180,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 38.00402528795724,
+      "ffa_pct": 1.08,
+      "phosphorus_ppm": 192,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 48.253838775762894
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.747249487414958,
+      "lye_stock_kg_h": 191.22450644541533,
+      "dilution_water_kg_h": 567.119214630127,
+      "wash_water_kg_h": 1724.5833333333333,
+      "acid_temp_c": 73.71613367566606,
+      "separator_temp_c": 84.51606997236182,
+      "wash_temp_c": 84.34732739898803,
+      "preheat_temp_c": 94.97972786893757
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 332.69,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.24,
+      "s25_phosphorus_ppm": 5.68,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.08
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 37.8479824662209,
+        "FT2523": 10.8285461068153,
+        "FT2520": 189.029575675726,
+        "FT2522": 542.661766052246,
+        "FT2513": 1691.0
+      },
+      "std": {
+        "FT2500": 0.06325806373361406,
+        "FT2523": 0.8499795170238932,
+        "FT2520": 1.2525443171981396,
+        "FT2522": 10.769386425197233,
+        "FT2513": 12.983697042402403
+      },
+      "feed_max_t_h": 38.1784780323505
+    }
+  },
+  {
+    "date": "2026-05-14 08:00",
+    "lab_row": 296,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.7-5.15",
+      "first_row": 10561,
+      "last_row": 10620,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.596686940143506,
+      "ffa_pct": 1.07,
+      "phosphorus_ppm": 181,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 48.05867479318015
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.876892860482139,
+      "lye_stock_kg_h": 197.37290036650376,
+      "dilution_water_kg_h": 586.1461455066999,
+      "wash_water_kg_h": 1725.8333333333333,
+      "acid_temp_c": 73.8013627270547,
+      "separator_temp_c": 83.0219801150922,
+      "wash_temp_c": 82.141176712707,
+      "preheat_temp_c": 94.99075346686101
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 323.08,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 28.93,
+      "s25_phosphorus_ppm": 3.8,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 43.25
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.6778060719371,
+        "FT2523": 13.4032171964645,
+        "FT2520": 197.022678922862,
+        "FT2522": 568.85634803772,
+        "FT2513": 1694.0
+      },
+      "std": {
+        "FT2500": 0.18773513707965722,
+        "FT2523": 0.1707448854505844,
+        "FT2520": 0.11375399387872233,
+        "FT2522": 8.882410737641822,
+        "FT2513": 11.473399186330479
+      },
+      "feed_max_t_h": 35.033933788538
+    }
+  },
+  {
+    "date": "2026-05-15 08:00",
+    "lab_row": 320,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.7-5.15",
+      "first_row": 12001,
+      "last_row": 12060,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.59023572948451,
+      "ffa_pct": 1.09,
+      "phosphorus_ppm": 172,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 46.107969759292125
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.285082590704162,
+      "lye_stock_kg_h": 193.78152914061982,
+      "dilution_water_kg_h": 574.353097641468,
+      "wash_water_kg_h": 2416.3166666666666,
+      "acid_temp_c": 73.06607012483292,
+      "separator_temp_c": 82.95850350079127,
+      "wash_temp_c": 80.95375498998425,
+      "preheat_temp_c": 94.98819710869962
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 265.39,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 30.64,
+      "s25_phosphorus_ppm": 3.94,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.03,
+      "s15_moisture_pct": 40.19
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.2579316794872,
+        "FT2523": 12.6594004780054,
+        "FT2520": 192.64154087007,
+        "FT2522": 541.948680877686,
+        "FT2513": 2396.0
+      },
+      "std": {
+        "FT2500": 0.13790527207500852,
+        "FT2523": 0.42313242061046513,
+        "FT2520": 1.6872818051592582,
+        "FT2522": 10.970129744930222,
+        "FT2513": 8.24114002361863
+      },
+      "feed_max_t_h": 35.1078388392925
+    }
+  },
+  {
+    "date": "2026-05-16 08:00",
+    "lab_row": 344,
+    "dcs": null,
+    "feed": {
+      "feed_t_h": null,
+      "ffa_pct": 1.12,
+      "phosphorus_ppm": 168,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": null
+    },
+    "operation": {
+      "acid_solution_kg_h": null,
+      "lye_stock_kg_h": null,
+      "dilution_water_kg_h": null,
+      "wash_water_kg_h": null,
+      "acid_temp_c": null,
+      "separator_temp_c": null,
+      "wash_temp_c": null,
+      "preheat_temp_c": null
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 341.46,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 27.47,
+      "s25_phosphorus_ppm": 6.11,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.86
+    },
+    "quality": {
+      "min_valid_points": 0,
+      "minimum": {
+        "FT2500": null,
+        "FT2523": null,
+        "FT2520": null,
+        "FT2522": null,
+        "FT2513": null
+      },
+      "std": {
+        "FT2500": null,
+        "FT2523": null,
+        "FT2520": null,
+        "FT2522": null,
+        "FT2513": null
+      },
+      "feed_max_t_h": null
+    }
+  },
+  {
+    "date": "2026-05-17 08:00",
+    "lab_row": 369,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 481,
+      "last_row": 540,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.518967268026124,
+      "ffa_pct": 1.13,
+      "phosphorus_ppm": 218,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 45.44210103717244
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.507322051127755,
+      "lye_stock_kg_h": 220.40732167546327,
+      "dilution_water_kg_h": 653.5314598520597,
+      "wash_water_kg_h": 1723.15,
+      "acid_temp_c": 74.056455680272,
+      "separator_temp_c": 84.95695476169446,
+      "wash_temp_c": 83.84545901789582,
+      "preheat_temp_c": 97.9752542865773
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 389.86,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 34.03,
+      "s25_phosphorus_ppm": 4.25,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.64
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.2209415435791,
+        "FT2523": 15.0368351340294,
+        "FT2520": 220.107717597857,
+        "FT2522": 633.481525421143,
+        "FT2513": 1659.0
+      },
+      "std": {
+        "FT2500": 0.13827123226128937,
+        "FT2523": 0.18692750797919713,
+        "FT2520": 0.1285616623743436,
+        "FT2522": 9.470367755981359,
+        "FT2513": 17.094662909809013
+      },
+      "feed_max_t_h": 34.8291593641043
+    }
+  },
+  {
+    "date": "2026-05-18 08:00",
+    "lab_row": 393,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 1921,
+      "last_row": 1980,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.539522963700186,
+      "ffa_pct": 1.19,
+      "phosphorus_ppm": 210,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 43.09575310893706
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.875185426541917,
+      "lye_stock_kg_h": 207.78244810958083,
+      "dilution_water_kg_h": 613.3641394257546,
+      "wash_water_kg_h": 2760.4,
+      "acid_temp_c": 71.86256154617294,
+      "separator_temp_c": 84.79602391856703,
+      "wash_temp_c": 83.76124182073593,
+      "preheat_temp_c": 97.9912655587541
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 278.86,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 33.63,
+      "s25_phosphorus_ppm": 6.43,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.03,
+      "s15_moisture_pct": 36.05
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.2332684993744,
+        "FT2523": 13.5057034194469,
+        "FT2520": 206.239820207469,
+        "FT2522": 575.239375114441,
+        "FT2513": 2738.0
+      },
+      "std": {
+        "FT2500": 0.148527299885321,
+        "FT2523": 0.27431539312181086,
+        "FT2520": 2.4785459557343796,
+        "FT2522": 14.763774941557957,
+        "FT2513": 9.76933979345585
+      },
+      "feed_max_t_h": 34.9872634708881
+    }
+  },
+  {
+    "date": "2026-05-19 08:00",
+    "lab_row": 417,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 3361,
+      "last_row": 3420,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.686604757606986,
+      "ffa_pct": 1.2,
+      "phosphorus_ppm": 228,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 40.40259577875258
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.57250210487594,
+      "lye_stock_kg_h": 209.27104709962532,
+      "dilution_water_kg_h": 621.9082860509554,
+      "wash_water_kg_h": 1899.5833333333333,
+      "acid_temp_c": 73.5597770295067,
+      "separator_temp_c": 84.93204890683992,
+      "wash_temp_c": 83.61966076271104,
+      "preheat_temp_c": 97.97970880237408
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 294.01,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 25.01,
+      "s25_phosphorus_ppm": 5.88,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.39
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.4669064022601,
+        "FT2523": 15.1442961990833,
+        "FT2520": 209.101920245215,
+        "FT2522": 591.633270263672,
+        "FT2513": 1875.0
+      },
+      "std": {
+        "FT2500": 0.11215050482775747,
+        "FT2523": 0.1637149113663748,
+        "FT2520": 0.09162698708873836,
+        "FT2522": 10.878695936830235,
+        "FT2513": 12.801421362055422
+      },
+      "feed_max_t_h": 34.9804397821426
+    }
+  },
+  {
+    "date": "2026-05-20 13:00",
+    "lab_row": 448,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 5101,
+      "last_row": 5160,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 25.82884866063735,
+      "ffa_pct": 1.22,
+      "phosphorus_ppm": 176,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 43.59442888578633
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.271427992234628,
+      "lye_stock_kg_h": 213.91360396974105,
+      "dilution_water_kg_h": 630.6919030706088,
+      "wash_water_kg_h": 1369.4833333333333,
+      "acid_temp_c": 82.2995388005569,
+      "separator_temp_c": 83.30979636957733,
+      "wash_temp_c": 83.53185700932713,
+      "preheat_temp_c": 85.26868470835811
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 219.85,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 32.73,
+      "s25_phosphorus_ppm": 3.16,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.14
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 0.0206368304789066,
+        "FT2523": -0.0731301307678223,
+        "FT2520": 209.437048422173,
+        "FT2522": 596.562022209167,
+        "FT2513": 3.0
+      },
+      "std": {
+        "FT2500": 14.919660328471911,
+        "FT2523": 7.076651880088587,
+        "FT2520": 4.614500616131997,
+        "FT2522": 13.972791418412141,
+        "FT2513": 684.2388835211152
+      },
+      "feed_max_t_h": 34.8040723204613
+    }
+  },
+  {
+    "date": "2026-05-21 08:00",
+    "lab_row": 467,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 6241,
+      "last_row": 6300,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.51377087367388,
+      "ffa_pct": 1.24,
+      "phosphorus_ppm": 174,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 48.70266491640748
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.565584563091395,
+      "lye_stock_kg_h": 212.00333472183746,
+      "dilution_water_kg_h": 630.3953182816506,
+      "wash_water_kg_h": 1724.4,
+      "acid_temp_c": 72.56095255032803,
+      "separator_temp_c": 83.981614352526,
+      "wash_temp_c": 82.2710398662896,
+      "preheat_temp_c": 97.99030578578046
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 262.38,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 33.28,
+      "s25_phosphorus_ppm": 4.57,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.54
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.3282213509083,
+        "FT2523": 16.057980120182,
+        "FT2520": 211.79525078088,
+        "FT2522": 587.862325668335,
+        "FT2513": 1692.0
+      },
+      "std": {
+        "FT2500": 0.08070351789585406,
+        "FT2523": 0.18941026268084593,
+        "FT2520": 0.09961011477805984,
+        "FT2522": 11.101131316486013,
+        "FT2513": 13.735841194966303
+      },
+      "feed_max_t_h": 34.6651428639889
+    }
+  },
+  {
+    "date": "2026-05-22 08:00",
+    "lab_row": 492,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 7681,
+      "last_row": 7740,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.50434761277089,
+      "ffa_pct": 1.24,
+      "phosphorus_ppm": 198,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 52.09472882608146
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.55407535812507,
+      "lye_stock_kg_h": 217.5820904559145,
+      "dilution_water_kg_h": 642.9814905067285,
+      "wash_water_kg_h": 1726.5833333333333,
+      "acid_temp_c": 72.38906582379714,
+      "separator_temp_c": 84.01624929127865,
+      "wash_temp_c": 83.27882994149695,
+      "preheat_temp_c": 97.99410797983097
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 213.99,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 28.22,
+      "s25_phosphorus_ppm": 4.58,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.48
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.3210116922855,
+        "FT2523": 15.712544798851,
+        "FT2520": 217.316919632256,
+        "FT2522": 606.583150863647,
+        "FT2513": 1704.0
+      },
+      "std": {
+        "FT2500": 0.09247844495253132,
+        "FT2523": 0.19821032832003516,
+        "FT2520": 0.10118232559393989,
+        "FT2522": 12.596811671363929,
+        "FT2513": 11.528647892195433
+      },
+      "feed_max_t_h": 34.6900389939547
+    }
+  },
+  {
+    "date": "2026-05-23 08:00",
+    "lab_row": 517,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 9121,
+      "last_row": 9180,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.6804317932576,
+      "ffa_pct": 1.25,
+      "phosphorus_ppm": 156,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 52.888044529559565
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.687316518463195,
+      "lye_stock_kg_h": 217.56669725493222,
+      "dilution_water_kg_h": 644.8590096513431,
+      "wash_water_kg_h": 1726.4,
+      "acid_temp_c": 75.69660160219064,
+      "separator_temp_c": 85.03050151166585,
+      "wash_temp_c": 83.58175120037049,
+      "preheat_temp_c": 97.96135974475183
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 207.39,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 29.74,
+      "s25_phosphorus_ppm": 4.08,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.03
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.4564377069473,
+        "FT2523": 16.1502530872822,
+        "FT2520": 217.365534650162,
+        "FT2522": 620.386901855469,
+        "FT2513": 1708.0
+      },
+      "std": {
+        "FT2500": 0.09823723517921489,
+        "FT2523": 0.1729737218915989,
+        "FT2520": 0.0945163865623966,
+        "FT2522": 10.684449784591687,
+        "FT2513": 7.439085965358917
+      },
+      "feed_max_t_h": 34.8571597784758
+    }
+  },
+  {
+    "date": "2026-05-24 08:00",
+    "lab_row": 541,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 10561,
+      "last_row": 10620,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.69369795511787,
+      "ffa_pct": 1.26,
+      "phosphorus_ppm": 161,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 49.536117596656545
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.67665722804765,
+      "lye_stock_kg_h": 219.99615436058178,
+      "dilution_water_kg_h": 651.4989210824172,
+      "wash_water_kg_h": 1724.9666666666667,
+      "acid_temp_c": 74.00776513715779,
+      "separator_temp_c": 84.9720357644488,
+      "wash_temp_c": 84.8314409364752,
+      "preheat_temp_c": 97.9435694336115
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 279.48,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.6,
+      "s25_phosphorus_ppm": 3.8,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 35.88
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.4450487494469,
+        "FT2523": 16.2053101360798,
+        "FT2520": 219.22604574915,
+        "FT2522": 623.491060256958,
+        "FT2513": 1714.0
+      },
+      "std": {
+        "FT2500": 0.10033390071524755,
+        "FT2523": 0.17174005183814217,
+        "FT2520": 0.4514037292423314,
+        "FT2522": 11.957173842184899,
+        "FT2513": 6.891943767101476
+      },
+      "feed_max_t_h": 34.8969531059265
+    }
+  },
+  {
+    "date": "2026-05-25 08:00",
+    "lab_row": 566,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 12001,
+      "last_row": 12060,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.62461710648301,
+      "ffa_pct": 1.25,
+      "phosphorus_ppm": 166,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 53.15444442697723
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.63268251710882,
+      "lye_stock_kg_h": 218.28032513121147,
+      "dilution_water_kg_h": 646.9050000111262,
+      "wash_water_kg_h": 1724.4333333333334,
+      "acid_temp_c": 74.80865072793482,
+      "separator_temp_c": 84.99087271767591,
+      "wash_temp_c": 85.06715570796125,
+      "preheat_temp_c": 97.96012674295343
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 263.89,
+      "s25_ffa_pct": 0.03,
+      "s25_soap_ppm": 29.99,
+      "s25_phosphorus_ppm": 4.11,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.29
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.2915943264961,
+        "FT2523": 16.1030152440071,
+        "FT2520": 218.025307726115,
+        "FT2522": 602.70853805542,
+        "FT2513": 1707.0
+      },
+      "std": {
+        "FT2500": 0.14531405479919496,
+        "FT2523": 0.1951433898725341,
+        "FT2520": 0.11999191138108563,
+        "FT2522": 12.406975525067189,
+        "FT2513": 7.742451521033603
+      },
+      "feed_max_t_h": 35.0057058930397
+    }
+  },
+  {
+    "date": "2026-05-26 08:00",
+    "lab_row": 590,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 13441,
+      "last_row": 13500,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.98464646345626,
+      "ffa_pct": 1.27,
+      "phosphorus_ppm": 177,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 49.97599889864214
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.779981240568073,
+      "lye_stock_kg_h": 214.80415542051193,
+      "dilution_water_kg_h": 634.9057175119718,
+      "wash_water_kg_h": 1726.5333333333333,
+      "acid_temp_c": 72.19543953643878,
+      "separator_temp_c": 83.74865248447556,
+      "wash_temp_c": 83.8767875163166,
+      "preheat_temp_c": 97.98085826139432
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 213.86,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.75,
+      "s25_phosphorus_ppm": 3.48,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 38.87
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.446604847908,
+        "FT2523": 16.4104744791985,
+        "FT2520": 214.508165429346,
+        "FT2522": 447.119297027588,
+        "FT2513": 1703.0
+      },
+      "std": {
+        "FT2500": 0.12495787984933897,
+        "FT2523": 0.1683083354482555,
+        "FT2520": 0.17260490836988718,
+        "FT2522": 29.063197118231454,
+        "FT2513": 8.501895213552224
+      },
+      "feed_max_t_h": 35.189242426306
+    }
+  },
+  {
+    "date": "2026-05-27 08:00",
+    "lab_row": 614,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 14881,
+      "last_row": 14940,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.18771947554002,
+      "ffa_pct": 1.26,
+      "phosphorus_ppm": 169,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 45.25944777546295
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.892443851381543,
+      "lye_stock_kg_h": 216.0939289169386,
+      "dilution_water_kg_h": 640.6165328145028,
+      "wash_water_kg_h": 1752.3166666666666,
+      "acid_temp_c": 73.29124562983246,
+      "separator_temp_c": 83.89717501191771,
+      "wash_temp_c": 84.5352081302078,
+      "preheat_temp_c": 97.94835482882335
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 265.01,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 31.55,
+      "s25_phosphorus_ppm": 3.45,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.59
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.8800492584705,
+        "FT2523": 16.3209132999182,
+        "FT2520": 215.812337517738,
+        "FT2522": 615.240683555603,
+        "FT2513": 1726.0
+      },
+      "std": {
+        "FT2500": 0.11974769119706535,
+        "FT2523": 0.15937068344417962,
+        "FT2520": 0.12214893104787637,
+        "FT2522": 10.345993270744437,
+        "FT2513": 10.520601482593833
+      },
+      "feed_max_t_h": 35.4320898503065
+    }
+  },
+  {
+    "date": "2026-05-28 08:00",
+    "lab_row": 638,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 16321,
+      "last_row": 16380,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.192129548514885,
+      "ffa_pct": 1.15,
+      "phosphorus_ppm": 174,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 54.613752821978416
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.878033700957904,
+      "lye_stock_kg_h": 192.86296115800894,
+      "dilution_water_kg_h": 513.7935284892719,
+      "wash_water_kg_h": 1762.4166666666667,
+      "acid_temp_c": 74.45562058266562,
+      "separator_temp_c": 83.98919407558083,
+      "wash_temp_c": 82.94359208656435,
+      "preheat_temp_c": 98.03976052186917
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 227.32,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 28.31,
+      "s25_phosphorus_ppm": 3.97,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.89
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.9056640565395,
+        "FT2523": 15.3056034743786,
+        "FT2520": 191.379216108471,
+        "FT2522": 494.195336341858,
+        "FT2513": 1738.0
+      },
+      "std": {
+        "FT2500": 0.1352565629999323,
+        "FT2523": 0.24704703787289994,
+        "FT2520": 0.4964631636119277,
+        "FT2522": 9.761795463994618,
+        "FT2513": 26.202602712114093
+      },
+      "feed_max_t_h": 35.5176832675934
+    }
+  },
+  {
+    "date": "2026-05-29 08:00",
+    "lab_row": 662,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 17761,
+      "last_row": 17820,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.297929404194775,
+      "ffa_pct": 1.16,
+      "phosphorus_ppm": 157,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 51.75143814668214
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.907532653864479,
+      "lye_stock_kg_h": 190.3600303921694,
+      "dilution_water_kg_h": 564.4616403261821,
+      "wash_water_kg_h": 1759.6166666666666,
+      "acid_temp_c": 82.81003949192818,
+      "separator_temp_c": 87.77570238541811,
+      "wash_temp_c": 86.06814212126095,
+      "preheat_temp_c": 97.97871442086374
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 245.87,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 29.78,
+      "s25_phosphorus_ppm": 4.21,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 40.1
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 35.2025536075234,
+        "FT2523": 15.5612608790398,
+        "FT2520": 190.007848404348,
+        "FT2522": 538.212682723999,
+        "FT2513": 1725.0
+      },
+      "std": {
+        "FT2500": 0.031814316774230536,
+        "FT2523": 0.19374403331470436,
+        "FT2520": 0.10150521212345227,
+        "FT2522": 10.355515621574268,
+        "FT2513": 11.795608881651209
+      },
+      "feed_max_t_h": 35.3691134415567
+    }
+  },
+  {
+    "date": "2026-05-30 08:00",
+    "lab_row": 686,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "5.17-5.30",
+      "first_row": 19201,
+      "last_row": 19260,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.29839971056984,
+      "ffa_pct": 1.13,
+      "phosphorus_ppm": 181,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 56.77590539500816
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.659280341242756,
+      "lye_stock_kg_h": 192.0861632215636,
+      "dilution_water_kg_h": 571.0836752951145,
+      "wash_water_kg_h": 1759.6333333333334,
+      "acid_temp_c": 82.2727250531471,
+      "separator_temp_c": 87.59118117575755,
+      "wash_temp_c": 85.84565714695927,
+      "preheat_temp_c": 97.9569057899372
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 275.21,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 27.92,
+      "s25_phosphorus_ppm": 4.48,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 44.55
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 35.2316876612604,
+        "FT2523": 16.0331836342812,
+        "FT2520": 191.82736723125,
+        "FT2522": 552.945833206177,
+        "FT2513": 1732.0
+      },
+      "std": {
+        "FT2500": 0.026387992186915597,
+        "FT2523": 0.3982962367027954,
+        "FT2520": 0.10914080747877378,
+        "FT2522": 8.731853475268684,
+        "FT2513": 9.607231072941303
+      },
+      "feed_max_t_h": 35.3587354049087
+    }
+  },
+  {
+    "date": "2026-05-31 08:00",
+    "lab_row": 710,
+    "dcs": null,
+    "feed": {
+      "feed_t_h": null,
+      "ffa_pct": 1.14,
+      "phosphorus_ppm": 148,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": null
+    },
+    "operation": {
+      "acid_solution_kg_h": null,
+      "lye_stock_kg_h": null,
+      "dilution_water_kg_h": null,
+      "wash_water_kg_h": null,
+      "acid_temp_c": null,
+      "separator_temp_c": null,
+      "wash_temp_c": null,
+      "preheat_temp_c": null
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 381.44,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 29.31,
+      "s25_phosphorus_ppm": 5.03,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 42.36
+    },
+    "quality": {
+      "min_valid_points": 0,
+      "minimum": {
+        "FT2500": null,
+        "FT2523": null,
+        "FT2520": null,
+        "FT2522": null,
+        "FT2513": null
+      },
+      "std": {
+        "FT2500": null,
+        "FT2523": null,
+        "FT2520": null,
+        "FT2522": null,
+        "FT2513": null
+      },
+      "feed_max_t_h": null
+    }
+  },
+  {
+    "date": "2026-06-10 00:00",
+    "lab_row": 29,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.1-6.15",
+      "first_row": 12962,
+      "last_row": 13021,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.006503202145296,
+      "ffa_pct": 0.94,
+      "phosphorus_ppm": 152,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 52.726058145333084
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.20422326978296,
+      "lye_stock_kg_h": 154.3104278553743,
+      "dilution_water_kg_h": 365.4655799825986,
+      "wash_water_kg_h": 1645.8833333333334,
+      "acid_temp_c": 79.01995904576809,
+      "separator_temp_c": 87.9219297341692,
+      "wash_temp_c": 87.52637475696974,
+      "preheat_temp_c": 91.55887988444495
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 238.88,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 28.45,
+      "s25_phosphorus_ppm": 2.85,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 40.38
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 32.8657279014587,
+        "FT2523": 12.8917173147202,
+        "FT2520": 154.026674937457,
+        "FT2522": 354.254881858826,
+        "FT2513": 1591.0
+      },
+      "std": {
+        "FT2500": 0.060702336813426384,
+        "FT2523": 0.17493381900783958,
+        "FT2520": 0.13300332262494183,
+        "FT2522": 6.350092740395631,
+        "FT2513": 18.910395436255573
+      },
+      "feed_max_t_h": 33.1391176506877
+    }
+  },
+  {
+    "date": "2026-06-11 08:00",
+    "lab_row": 53,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.1-6.15",
+      "first_row": 14882,
+      "last_row": 14941,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.99499981471648,
+      "ffa_pct": 0.93,
+      "phosphorus_ppm": 152,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 50.091409443072436
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.991871885086102,
+      "lye_stock_kg_h": 153.66833890448336,
+      "dilution_water_kg_h": 362.573646825552,
+      "wash_water_kg_h": 1386.7833333333333,
+      "acid_temp_c": 77.22453205855176,
+      "separator_temp_c": 88.03413958497889,
+      "wash_temp_c": 87.30190548747875,
+      "preheat_temp_c": 97.98169463001346
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 273.38,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 32.12,
+      "s25_phosphorus_ppm": 2.6,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.03,
+      "s15_moisture_pct": 40.51
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.7180515788496,
+        "FT2523": 13.6052882522345,
+        "FT2520": 153.427756011486,
+        "FT2522": 349.976051330566,
+        "FT2513": 1354.0
+      },
+      "std": {
+        "FT2500": 0.11828535694572495,
+        "FT2523": 0.16629866730528337,
+        "FT2520": 0.12720546697838306,
+        "FT2522": 6.859266650306723,
+        "FT2513": 13.084458550339619
+      },
+      "feed_max_t_h": 35.257326155901
+    }
+  },
+  {
+    "date": "2026-06-12 08:00",
+    "lab_row": 77,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.1-6.15",
+      "first_row": 16322,
+      "last_row": 16381,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 35.00471246850987,
+      "ffa_pct": 0.88,
+      "phosphorus_ppm": 156,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 47.72207850565124
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.990089988149697,
+      "lye_stock_kg_h": 154.89213685180675,
+      "dilution_water_kg_h": 368.0952424844107,
+      "wash_water_kg_h": 1399.7666666666667,
+      "acid_temp_c": 76.52006281025243,
+      "separator_temp_c": 87.98473365528044,
+      "wash_temp_c": 88.11134645881734,
+      "preheat_temp_c": 97.9961419840809
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 240.36,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 33.59,
+      "s25_phosphorus_ppm": 4.04,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 38.91
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.8377690911293,
+        "FT2523": 13.6280786991119,
+        "FT2520": 154.603449864313,
+        "FT2522": 351.961765289307,
+        "FT2513": 1351.0
+      },
+      "std": {
+        "FT2500": 0.09611011563178345,
+        "FT2523": 0.14794336326581664,
+        "FT2520": 0.16925525773846298,
+        "FT2522": 7.4925320407715805,
+        "FT2513": 21.457995142966073
+      },
+      "feed_max_t_h": 35.182131305337
+    }
+  },
+  {
+    "date": "2026-06-13 08:00",
+    "lab_row": 101,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.1-6.15",
+      "first_row": 17762,
+      "last_row": 17821,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.99306344526509,
+      "ffa_pct": 0.88,
+      "phosphorus_ppm": 137,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 44.212646251249446
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.972061690501869,
+      "lye_stock_kg_h": 148.7042773343312,
+      "dilution_water_kg_h": 352.0054840346178,
+      "wash_water_kg_h": 1400.6833333333334,
+      "acid_temp_c": 74.56260828293549,
+      "separator_temp_c": 84.41788963106616,
+      "wash_temp_c": 85.60644216511767,
+      "preheat_temp_c": 97.99278004056153
+    },
+    "observed": {
+      "s14_ffa_pct": 0.04,
+      "s14_soap_ppm": 328.32,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 35.31,
+      "s25_phosphorus_ppm": 4.04,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 40.04
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.7857602387667,
+        "FT2523": 13.5846085548401,
+        "FT2520": 147.936039254069,
+        "FT2522": 336.88565826416,
+        "FT2513": 1343.0
+      },
+      "std": {
+        "FT2500": 0.09505434573805129,
+        "FT2523": 0.17301423420407605,
+        "FT2520": 0.30940688822299534,
+        "FT2522": 6.475529470441715,
+        "FT2513": 19.525617076605343
+      },
+      "feed_max_t_h": 35.213625729084
+    }
+  },
+  {
+    "date": "2026-06-14 08:00",
+    "lab_row": 126,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.1-6.15",
+      "first_row": 19202,
+      "last_row": 19261,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 35.21031743151446,
+      "ffa_pct": 0.77,
+      "phosphorus_ppm": 166,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 49.26537827282058
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.076161221290626,
+      "lye_stock_kg_h": 143.27950158709035,
+      "dilution_water_kg_h": 340.8122822304567,
+      "wash_water_kg_h": 1399.05,
+      "acid_temp_c": 77.41891125522088,
+      "separator_temp_c": 86.48807016463446,
+      "wash_temp_c": 85.67399388400567,
+      "preheat_temp_c": 97.97308461267191
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 277.56,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 28.29,
+      "s25_phosphorus_ppm": 3.14,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 41.12
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 35.0075414776802,
+        "FT2523": 13.5767168998718,
+        "FT2520": 142.738658957183,
+        "FT2522": 323.246341705322,
+        "FT2513": 1358.0
+      },
+      "std": {
+        "FT2500": 0.0991303631493373,
+        "FT2523": 0.1941522842739076,
+        "FT2520": 0.17699348342897445,
+        "FT2522": 8.902125155494167,
+        "FT2513": 10.471270219032647
+      },
+      "feed_max_t_h": 35.4826616048813
+    }
+  },
+  {
+    "date": "2026-06-15 08:00",
+    "lab_row": 151,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.1-6.15",
+      "first_row": 20642,
+      "last_row": 20701,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 35.1831553044729,
+      "ffa_pct": 0.8,
+      "phosphorus_ppm": 169,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 47.712025579528806
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.351849561308823,
+      "lye_stock_kg_h": 138.99254005141566,
+      "dilution_water_kg_h": 329.03711845874784,
+      "wash_water_kg_h": 1398.0,
+      "acid_temp_c": 75.87262909974669,
+      "separator_temp_c": 84.9143406985832,
+      "wash_temp_c": 85.02950649265355,
+      "preheat_temp_c": 98.0015996701084
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 295.54,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 34.62,
+      "s25_phosphorus_ppm": 5.2,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 38.66
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.9229249358177,
+        "FT2523": 11.6657054424286,
+        "FT2520": 137.377184301615,
+        "FT2522": 309.947834968567,
+        "FT2513": 1368.0
+      },
+      "std": {
+        "FT2500": 0.10075828298322408,
+        "FT2523": 0.2939474757039837,
+        "FT2520": 0.6150494158614269,
+        "FT2522": 10.19570216120007,
+        "FT2513": 10.422731567748126
+      },
+      "feed_max_t_h": 35.4752832055092
+    }
+  },
+  {
+    "date": "2026-06-16 08:00",
+    "lab_row": 175,
+    "dcs": null,
+    "feed": {
+      "feed_t_h": null,
+      "ffa_pct": 0.79,
+      "phosphorus_ppm": 157,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": null
+    },
+    "operation": {
+      "acid_solution_kg_h": null,
+      "lye_stock_kg_h": null,
+      "dilution_water_kg_h": null,
+      "wash_water_kg_h": null,
+      "acid_temp_c": null,
+      "separator_temp_c": null,
+      "wash_temp_c": null,
+      "preheat_temp_c": null
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 296.65,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 35.49,
+      "s25_phosphorus_ppm": 3.47,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 41.02
+    },
+    "quality": {
+      "min_valid_points": 0,
+      "minimum": {
+        "FT2500": null,
+        "FT2523": null,
+        "FT2520": null,
+        "FT2522": null,
+        "FT2513": null
+      },
+      "std": {
+        "FT2500": null,
+        "FT2523": null,
+        "FT2520": null,
+        "FT2522": null,
+        "FT2513": null
+      },
+      "feed_max_t_h": null
+    }
+  },
+  {
+    "date": "2026-06-17 08:00",
+    "lab_row": 199,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 481,
+      "last_row": 540,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.993840070193016,
+      "ffa_pct": 0.81,
+      "phosphorus_ppm": 146,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 43.499121369859985
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.269091286882757,
+      "lye_stock_kg_h": 138.90260057722526,
+      "dilution_water_kg_h": 327.57877786159514,
+      "wash_water_kg_h": 1399.8,
+      "acid_temp_c": 72.97795595530576,
+      "separator_temp_c": 82.72890416832912,
+      "wash_temp_c": 82.68633733578123,
+      "preheat_temp_c": 97.99887658810864
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 301.22,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 29.51,
+      "s25_phosphorus_ppm": 3.88,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 41.27
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.727327466011,
+        "FT2523": 11.5102446079254,
+        "FT2520": 137.230201497674,
+        "FT2522": 310.53519821167,
+        "FT2513": 1388.0
+      },
+      "std": {
+        "FT2500": 0.09872692136448086,
+        "FT2523": 0.259795969517702,
+        "FT2520": 0.45360218248489065,
+        "FT2522": 9.707218731151432,
+        "FT2513": 5.650368719532086
+      },
+      "feed_max_t_h": 35.1928654909134
+    }
+  },
+  {
+    "date": "2026-06-18 08:00",
+    "lab_row": 223,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 1921,
+      "last_row": 1980,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.55120380371809,
+      "ffa_pct": 0.98,
+      "phosphorus_ppm": 170,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 48.76506990944908
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.138049341862393,
+      "lye_stock_kg_h": 155.39798569463503,
+      "dilution_water_kg_h": 369.13913370768233,
+      "wash_water_kg_h": 1398.5666666666666,
+      "acid_temp_c": 78.00058157185946,
+      "separator_temp_c": 85.67793905206685,
+      "wash_temp_c": 85.06889385786684,
+      "preheat_temp_c": 98.00110489600726
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 353.38,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 37.28,
+      "s25_phosphorus_ppm": 5.57,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 35.51
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.8345943391323,
+        "FT2523": 11.0616847872734,
+        "FT2520": 154.232975840569,
+        "FT2522": 353.455462217331,
+        "FT2513": 1379.0
+      },
+      "std": {
+        "FT2500": 0.8802836192777836,
+        "FT2523": 0.4797046503287698,
+        "FT2520": 0.9280057586853973,
+        "FT2522": 6.667960552897481,
+        "FT2513": 10.988428256832528
+      },
+      "feed_max_t_h": 37.0805118381977
+    }
+  },
+  {
+    "date": "2026-06-19 08:00",
+    "lab_row": 247,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 3361,
+      "last_row": 3420,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.176721715802955,
+      "ffa_pct": 0.98,
+      "phosphorus_ppm": 156,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 47.258408948637474
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.983267949831989,
+      "lye_stock_kg_h": 172.11284409323707,
+      "dilution_water_kg_h": 410.0096930424372,
+      "wash_water_kg_h": 1402.1333333333334,
+      "acid_temp_c": 77.29184028561383,
+      "separator_temp_c": 85.8782531926001,
+      "wash_temp_c": 84.6065529401938,
+      "preheat_temp_c": 97.99826438054443
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 306.58,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 34.59,
+      "s25_phosphorus_ppm": 3.19,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.53
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.9398533701897,
+        "FT2523": 10.8575946092606,
+        "FT2520": 170.793813735247,
+        "FT2522": 398.765701293945,
+        "FT2513": 1366.0
+      },
+      "std": {
+        "FT2500": 0.0988890957068853,
+        "FT2523": 0.44178155511970607,
+        "FT2520": 0.5171622868274891,
+        "FT2522": 5.361065156686458,
+        "FT2513": 11.160147350679958
+      },
+      "feed_max_t_h": 35.374417245388
+    }
+  },
+  {
+    "date": "2026-06-20 08:00",
+    "lab_row": 271,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 4801,
+      "last_row": 4860,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.19233266310766,
+      "ffa_pct": 0.98,
+      "phosphorus_ppm": 153,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 45.744822631465894
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.94110337154319,
+      "lye_stock_kg_h": 172.0982317375485,
+      "dilution_water_kg_h": 407.0886359830698,
+      "wash_water_kg_h": 1400.6,
+      "acid_temp_c": 76.25708510432936,
+      "separator_temp_c": 84.46576799905354,
+      "wash_temp_c": 83.91338517771219,
+      "preheat_temp_c": 97.99746429068037
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 285.17,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 32.26,
+      "s25_phosphorus_ppm": 4.35,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.08
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.9728244543076,
+        "FT2523": 11.1595946550369,
+        "FT2520": 171.445991933346,
+        "FT2522": 397.652231693268,
+        "FT2513": 1362.0
+      },
+      "std": {
+        "FT2500": 0.10309542307114021,
+        "FT2523": 0.3069195476018743,
+        "FT2520": 0.24988225262073543,
+        "FT2522": 6.016116812323884,
+        "FT2513": 10.518555033843764
+      },
+      "feed_max_t_h": 35.427649885416
+    }
+  },
+  {
+    "date": "2026-06-21 08:00",
+    "lab_row": 295,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 6241,
+      "last_row": 6300,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.18909560795874,
+      "ffa_pct": 0.99,
+      "phosphorus_ppm": 161,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 44.45507365389882
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.97080359165556,
+      "lye_stock_kg_h": 172.10655162624704,
+      "dilution_water_kg_h": 409.52429720958077,
+      "wash_water_kg_h": 1398.9333333333334,
+      "acid_temp_c": 73.90312326765464,
+      "separator_temp_c": 84.05858216795508,
+      "wash_temp_c": 83.31422796200302,
+      "preheat_temp_c": 97.9817512690788
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 288.62,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 33.59,
+      "s25_phosphorus_ppm": 4.1,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.86
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.8690494298935,
+        "FT2523": 11.4691488621756,
+        "FT2520": 171.340805754066,
+        "FT2522": 398.954554319382,
+        "FT2513": 1385.0
+      },
+      "std": {
+        "FT2500": 0.12404821837483312,
+        "FT2523": 0.2537108673305759,
+        "FT2520": 0.2981124645370355,
+        "FT2522": 5.551883645108911,
+        "FT2513": 5.513216443742759
+      },
+      "feed_max_t_h": 35.4879239797592
+    }
+  },
+  {
+    "date": "2026-06-22 08:00",
+    "lab_row": 319,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 7681,
+      "last_row": 7740,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.205998017980406,
+      "ffa_pct": 0.99,
+      "phosphorus_ppm": 150,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 42.88143340305251
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.985386656348904,
+      "lye_stock_kg_h": 172.2104738461009,
+      "dilution_water_kg_h": 407.4923727452754,
+      "wash_water_kg_h": 1397.35,
+      "acid_temp_c": 75.97730732824033,
+      "separator_temp_c": 85.0663361252402,
+      "wash_temp_c": 84.8047632678339,
+      "preheat_temp_c": 97.99019936950256
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 296.64,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 31.24,
+      "s25_phosphorus_ppm": 4.21,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 35.53
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.9928914792836,
+        "FT2523": 11.2958505153656,
+        "FT2520": 171.382609643042,
+        "FT2522": 390.945209026337,
+        "FT2513": 1378.0
+      },
+      "std": {
+        "FT2500": 0.09576887768286256,
+        "FT2523": 0.23957598957401735,
+        "FT2520": 0.37954548243018765,
+        "FT2522": 6.080531098976834,
+        "FT2513": 9.488282247066643
+      },
+      "feed_max_t_h": 35.4748880267143
+    }
+  },
+  {
+    "date": "2026-06-23 08:00",
+    "lab_row": 344,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 9121,
+      "last_row": 9180,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.56563691555833,
+      "ffa_pct": 1.14,
+      "phosphorus_ppm": 172,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 51.72605273347581
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.07975637794782,
+      "lye_stock_kg_h": 193.23208967836882,
+      "dilution_water_kg_h": 458.9818342089653,
+      "wash_water_kg_h": 1399.6833333333334,
+      "acid_temp_c": 78.07124097289052,
+      "separator_temp_c": 85.79160276300293,
+      "wash_temp_c": 85.66801079179665,
+      "preheat_temp_c": 98.02572000825312
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 294.49,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 35.05,
+      "s25_phosphorus_ppm": 5.44,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.7
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 29.8096679747105,
+        "FT2523": 9.71385768055916,
+        "FT2520": 192.128076553345,
+        "FT2522": 439.987607002258,
+        "FT2513": 1378.0
+      },
+      "std": {
+        "FT2500": 1.3435387126429434,
+        "FT2523": 0.5246881869439437,
+        "FT2520": 1.2530573642808684,
+        "FT2522": 7.385607520834735,
+        "FT2513": 9.965760828400855
+      },
+      "feed_max_t_h": 35.50953553617
+    }
+  },
+  {
+    "date": "2026-06-24 08:00",
+    "lab_row": 368,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 10561,
+      "last_row": 10620,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.992841363201535,
+      "ffa_pct": 1.15,
+      "phosphorus_ppm": 160,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 49.83574210505854
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.784122690899924,
+      "lye_stock_kg_h": 204.0828595149951,
+      "dilution_water_kg_h": 538.7893631021182,
+      "wash_water_kg_h": 1750.4833333333333,
+      "acid_temp_c": 76.38597232240718,
+      "separator_temp_c": 84.78577706815364,
+      "wash_temp_c": 84.48676727747758,
+      "preheat_temp_c": 97.9839165461948
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 386.7,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.05,
+      "s25_phosphorus_ppm": 3.29,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 38.61
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.7068780660629,
+        "FT2523": 15.2478999495506,
+        "FT2520": 199.728611428291,
+        "FT2522": 518.57631111145,
+        "FT2513": 1692.0
+      },
+      "std": {
+        "FT2500": 0.1185810267977175,
+        "FT2523": 0.2714469189617691,
+        "FT2520": 1.692749108405874,
+        "FT2522": 9.204573334772242,
+        "FT2513": 12.19219923648815
+      },
+      "feed_max_t_h": 35.2027138769627
+    }
+  },
+  {
+    "date": "2026-06-25 08:00",
+    "lab_row": 392,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 12001,
+      "last_row": 12060,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.99344333785896,
+      "ffa_pct": 1.16,
+      "phosphorus_ppm": 194,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 47.925486596262395
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.790885769762095,
+      "lye_stock_kg_h": 204.89236717008365,
+      "dilution_water_kg_h": 541.1306173801422,
+      "wash_water_kg_h": 1752.0833333333333,
+      "acid_temp_c": 80.24554914873248,
+      "separator_temp_c": 87.45147268037933,
+      "wash_temp_c": 86.5334655744111,
+      "preheat_temp_c": 97.99966857583883
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 283.02,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 31.87,
+      "s25_phosphorus_ppm": 4.1,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 39.86
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.6565366983414,
+        "FT2523": 14.9501528739929,
+        "FT2520": 204.707344025373,
+        "FT2522": 510.223392486572,
+        "FT2513": 1687.0
+      },
+      "std": {
+        "FT2500": 0.11537005482171388,
+        "FT2523": 0.2826192511530327,
+        "FT2520": 0.11286711869155024,
+        "FT2522": 9.861184682786782,
+        "FT2513": 17.550205760110682
+      },
+      "feed_max_t_h": 35.2264739274979
+    }
+  },
+  {
+    "date": "2026-06-26 08:00",
+    "lab_row": 416,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 13441,
+      "last_row": 13500,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.21556572386375,
+      "ffa_pct": 0.94,
+      "phosphorus_ppm": 195,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 49.373817999030386
+    },
+    "operation": {
+      "acid_solution_kg_h": 19.3559664937357,
+      "lye_stock_kg_h": 221.08622666277614,
+      "dilution_water_kg_h": 586.693714950482,
+      "wash_water_kg_h": 1750.3666666666666,
+      "acid_temp_c": 79.82968507801803,
+      "separator_temp_c": 86.92595941964731,
+      "wash_temp_c": 85.87042480317469,
+      "preheat_temp_c": 97.99578023923483
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 345.35,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 27.65,
+      "s25_phosphorus_ppm": 6.27,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 41.72
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 35.0070666372776,
+        "FT2523": 18.5818758606911,
+        "FT2520": 220.805068090558,
+        "FT2522": 568.251266479492,
+        "FT2513": 1737.0
+      },
+      "std": {
+        "FT2500": 0.10182366459269035,
+        "FT2523": 0.2915693025245729,
+        "FT2520": 0.13341499892958025,
+        "FT2522": 7.077693139766501,
+        "FT2513": 6.638189177445574
+      },
+      "feed_max_t_h": 35.4911254048347
+    }
+  },
+  {
+    "date": "2026-06-27 08:00",
+    "lab_row": 440,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 14881,
+      "last_row": 14940,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.17575538087015,
+      "ffa_pct": 1.17,
+      "phosphorus_ppm": 186,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 48.20570140558993
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.54114571977407,
+      "lye_stock_kg_h": 221.10570874568074,
+      "dilution_water_kg_h": 582.7143288175265,
+      "wash_water_kg_h": 1750.1833333333334,
+      "acid_temp_c": 78.87479057295712,
+      "separator_temp_c": 86.58178470435863,
+      "wash_temp_c": 86.5824899167191,
+      "preheat_temp_c": 98.01954334171023
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 371.85,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 34.16,
+      "s25_phosphorus_ppm": 4.91,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 41.43
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.8931906670332,
+        "FT2523": 16.0162742733955,
+        "FT2520": 220.617206409574,
+        "FT2522": 545.743490219116,
+        "FT2513": 1734.0
+      },
+      "std": {
+        "FT2500": 0.11312667295972494,
+        "FT2523": 0.22839647778640446,
+        "FT2520": 0.1440232031210667,
+        "FT2522": 11.678490612499893,
+        "FT2513": 7.40830989872559
+      },
+      "feed_max_t_h": 35.4054872095585
+    }
+  },
+  {
+    "date": "2026-06-28 08:00",
+    "lab_row": 465,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 16321,
+      "last_row": 16380,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.203921486530454,
+      "ffa_pct": 1.18,
+      "phosphorus_ppm": 193,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 46.63087831144027
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.547440166274708,
+      "lye_stock_kg_h": 221.1020478395279,
+      "dilution_water_kg_h": 584.1872626860936,
+      "wash_water_kg_h": 1749.9333333333334,
+      "acid_temp_c": 77.93908496481987,
+      "separator_temp_c": 85.70207106431093,
+      "wash_temp_c": 86.05433023595154,
+      "preheat_temp_c": 98.00838962356404
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 258.8,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 34.62,
+      "s25_phosphorus_ppm": 4.27,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 43.99
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.9576246440411,
+        "FT2523": 15.675402879715,
+        "FT2520": 220.795203763992,
+        "FT2522": 564.170484542847,
+        "FT2513": 1737.0
+      },
+      "std": {
+        "FT2500": 0.101256134864428,
+        "FT2523": 0.30703907231699845,
+        "FT2520": 0.16503081203990982,
+        "FT2522": 8.916298204803866,
+        "FT2513": 5.929774213426867
+      },
+      "feed_max_t_h": 35.3817365840077
+    }
+  },
+  {
+    "date": "2026-06-29 08:00",
+    "lab_row": 489,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "6.17-6.29",
+      "first_row": 17761,
+      "last_row": 17820,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 36.13759082335358,
+      "ffa_pct": 1.18,
+      "phosphorus_ppm": 183,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 41.99588433522343
+    },
+    "operation": {
+      "acid_solution_kg_h": 16.42500149086118,
+      "lye_stock_kg_h": 219.57392665465989,
+      "dilution_water_kg_h": 578.2572675943375,
+      "wash_water_kg_h": 1749.4333333333334,
+      "acid_temp_c": 75.86658441517501,
+      "separator_temp_c": 83.891035182159,
+      "wash_temp_c": 83.48641449328134,
+      "preheat_temp_c": 97.99606847358324
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 341.46,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 30.32,
+      "s25_phosphorus_ppm": 3.73,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 47.11
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 35.6780253946781,
+        "FT2523": 15.7911324501038,
+        "FT2520": 212.508222341537,
+        "FT2522": 550.739255905151,
+        "FT2513": 1729.0
+      },
+      "std": {
+        "FT2500": 0.3471278392189125,
+        "FT2523": 0.4404173407325666,
+        "FT2520": 2.819284657149187,
+        "FT2522": 11.131460259737192,
+        "FT2513": 7.1725557199338335
+      },
+      "feed_max_t_h": 37.1869501471519
+    }
+  },
+  {
+    "date": "2026-07-09 13:00",
+    "lab_row": 34,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "7.1-7.14",
+      "first_row": 12301,
+      "last_row": 12360,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.7774454335897,
+      "ffa_pct": 2.08,
+      "phosphorus_ppm": 159,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 49.26410083601324
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.228583641350276,
+      "lye_stock_kg_h": 337.60287172153875,
+      "dilution_water_kg_h": 904.2435239828551,
+      "wash_water_kg_h": 1622.6153846153845,
+      "acid_temp_c": 80.68365019323447,
+      "separator_temp_c": 87.80868431263102,
+      "wash_temp_c": 86.06531446737847,
+      "preheat_temp_c": 93.010778532256
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 428.42,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 40.45,
+      "s25_phosphorus_ppm": 4.82,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": null
+    },
+    "quality": {
+      "min_valid_points": 26,
+      "minimum": {
+        "FT2500": 32.8814080357552,
+        "FT2523": 11.0676358342171,
+        "FT2520": 324.729004330933,
+        "FT2522": 868.944974899292,
+        "FT2513": 1546.0
+      },
+      "std": {
+        "FT2500": 0.6357727104405758,
+        "FT2523": 0.4516258844790952,
+        "FT2520": 7.235071044055969,
+        "FT2522": 22.649198116077343,
+        "FT2513": 43.146509728773516
+      },
+      "feed_max_t_h": 35.0325242727995
+    }
+  },
+  {
+    "date": "2026-07-10 08:00",
+    "lab_row": 54,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "7.1-7.14",
+      "first_row": 13441,
+      "last_row": 13500,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.708414848738656,
+      "ffa_pct": 2.08,
+      "phosphorus_ppm": 160,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 47.12185267848254
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.800414241974558,
+      "lye_stock_kg_h": 324.46729808223125,
+      "dilution_water_kg_h": 858.6854569753011,
+      "wash_water_kg_h": 1676.2333333333333,
+      "acid_temp_c": 70.21200394239276,
+      "separator_temp_c": 89.67219497205224,
+      "wash_temp_c": 89.34823379070633,
+      "preheat_temp_c": 95.29947016833661
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 262.13,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 32.23,
+      "s25_phosphorus_ppm": 2.65,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.37
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.516228556633,
+        "FT2523": 12.1724262237549,
+        "FT2520": 323.923330657184,
+        "FT2522": 840.862963676453,
+        "FT2513": 1651.0
+      },
+      "std": {
+        "FT2500": 0.06322147478184852,
+        "FT2523": 0.24953510631695813,
+        "FT2520": 0.20472682102095247,
+        "FT2522": 10.724327707557292,
+        "FT2513": 10.96869282194657
+      },
+      "feed_max_t_h": 33.8375190868974
+    }
+  },
+  {
+    "date": "2026-07-11 08:00",
+    "lab_row": 79,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "7.1-7.14",
+      "first_row": 14881,
+      "last_row": 14940,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.18101534207041,
+      "ffa_pct": 1.8,
+      "phosphorus_ppm": 145,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 51.08737596382465
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.909996408193065,
+      "lye_stock_kg_h": 291.1838095649766,
+      "dilution_water_kg_h": 770.9202906966209,
+      "wash_water_kg_h": 1359.7166666666667,
+      "acid_temp_c": 73.89343981612474,
+      "separator_temp_c": 92.07584130237811,
+      "wash_temp_c": 91.95071072434658,
+      "preheat_temp_c": 96.14038892492341
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 267.16,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 32.96,
+      "s25_phosphorus_ppm": 3.13,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 31.43
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.8383317142725,
+        "FT2523": 12.4219329953194,
+        "FT2520": 289.413766354322,
+        "FT2522": 742.501140594482,
+        "FT2513": 1343.0
+      },
+      "std": {
+        "FT2500": 0.10359712509062934,
+        "FT2523": 0.22018486886799335,
+        "FT2520": 0.32325223542368914,
+        "FT2522": 14.23452638632715,
+        "FT2513": 7.195117943593574
+      },
+      "feed_max_t_h": 34.3892035409808
+    }
+  },
+  {
+    "date": "2026-07-12 08:00",
+    "lab_row": 103,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "7.1-7.14",
+      "first_row": 16321,
+      "last_row": 16380,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.20628526505705,
+      "ffa_pct": 1.82,
+      "phosphorus_ppm": 138,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 48.78690221252036
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.959573797353853,
+      "lye_stock_kg_h": 290.4973972214541,
+      "dilution_water_kg_h": 766.9483695745469,
+      "wash_water_kg_h": 1359.2666666666667,
+      "acid_temp_c": 72.0895634965195,
+      "separator_temp_c": 90.70040608431833,
+      "wash_temp_c": 90.76419496094556,
+      "preheat_temp_c": 95.21502745471274
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 306.91,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 26.86,
+      "s25_phosphorus_ppm": 3.83,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 29.94
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.974179700017,
+        "FT2523": 12.4440449476242,
+        "FT2520": 290.123476764187,
+        "FT2522": 738.384878158569,
+        "FT2513": 1333.0
+      },
+      "std": {
+        "FT2500": 0.08371230490395311,
+        "FT2523": 0.26753745003684504,
+        "FT2520": 0.23521362686796415,
+        "FT2522": 20.18823297715683,
+        "FT2513": 10.867177902084586
+      },
+      "feed_max_t_h": 34.4302469193935
+    }
+  },
+  {
+    "date": "2026-07-13 08:00",
+    "lab_row": 128,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "7.1-7.14",
+      "first_row": 17761,
+      "last_row": 17820,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.10671010923882,
+      "ffa_pct": 1.76,
+      "phosphorus_ppm": 153,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 51.15217402449343
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.305613389921689,
+      "lye_stock_kg_h": 271.05174164075095,
+      "dilution_water_kg_h": 718.9491821050644,
+      "wash_water_kg_h": 1366.8,
+      "acid_temp_c": 73.77569755244379,
+      "separator_temp_c": 91.13151429689023,
+      "wash_temp_c": 91.05142706892026,
+      "preheat_temp_c": 95.20042306556522
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 272.38,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 31.69,
+      "s25_phosphorus_ppm": 2.88,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 30.28
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.8482083678246,
+        "FT2523": 13.2323023080826,
+        "FT2520": 269.509678579867,
+        "FT2522": 689.283055782318,
+        "FT2513": 1351.0
+      },
+      "std": {
+        "FT2500": 0.078884149682497,
+        "FT2523": 0.26811201154261605,
+        "FT2520": 0.5383813207111658,
+        "FT2522": 11.731100079333908,
+        "FT2513": 6.63023378170031
+      },
+      "feed_max_t_h": 34.2739942297339
+    }
+  },
+  {
+    "date": "2026-07-14 08:00",
+    "lab_row": 152,
+    "dcs": {
+      "file": "DATA5.1-7.15.xlsx",
+      "sheet": "7.1-7.14",
+      "first_row": 19201,
+      "last_row": 19260,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.70440607134563,
+      "ffa_pct": 1.72,
+      "phosphorus_ppm": 136,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 46.67074922638712
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.239381596259772,
+      "lye_stock_kg_h": 275.6265808541871,
+      "dilution_water_kg_h": 730.3442683955033,
+      "wash_water_kg_h": 2296.633333333333,
+      "acid_temp_c": 74.01838256261932,
+      "separator_temp_c": 88.81466882612246,
+      "wash_temp_c": 88.60865720607883,
+      "preheat_temp_c": 95.20612291108506
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 315.18,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 30.82,
+      "s25_phosphorus_ppm": 3.05,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 40.72
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.4916715472937,
+        "FT2523": 13.64123146981,
+        "FT2520": 274.735820219852,
+        "FT2522": 710.371238708496,
+        "FT2513": 1532.0
+      },
+      "std": {
+        "FT2500": 0.07202050328772668,
+        "FT2523": 0.2543509494160335,
+        "FT2520": 0.2077773445550405,
+        "FT2522": 12.118504591997175,
+        "FT2513": 562.1417367730511
+      },
+      "feed_max_t_h": 34.8860341608524
+    }
+  },
+  {
+    "date": "2026-07-15 08:00",
+    "lab_row": 176,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet1",
+      "first_row": 482,
+      "last_row": 541,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.30522406886642,
+      "ffa_pct": 1.75,
+      "phosphorus_ppm": 154,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 46.615688861924
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.07146529930954,
+      "lye_stock_kg_h": 277.55529335405055,
+      "dilution_water_kg_h": 731.3648909787337,
+      "wash_water_kg_h": 2558.6666666666665,
+      "acid_temp_c": 74.80932983416133,
+      "separator_temp_c": 90.93483701752655,
+      "wash_temp_c": 91.21542707890913,
+      "preheat_temp_c": 95.42165808887997
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 341.79,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.26,
+      "s25_phosphorus_ppm": 3.78,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": null
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.1519468203187,
+        "FT2523": 13.6828570961952,
+        "FT2520": 277.203380346298,
+        "FT2522": 622.182800292969,
+        "FT2513": 2393.0
+      },
+      "std": {
+        "FT2500": 0.0647625895461666,
+        "FT2523": 0.17639459481973455,
+        "FT2520": 0.1486885998222872,
+        "FT2522": 18.62185975310554,
+        "FT2513": 169.7864999213882
+      },
+      "feed_max_t_h": 34.413061529398
+    }
+  },
+  {
+    "date": "2026-07-16 08:00",
+    "lab_row": 200,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet1",
+      "first_row": 1922,
+      "last_row": 1981,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.505098840873686,
+      "ffa_pct": 1.76,
+      "phosphorus_ppm": 165,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 46.39597398338568
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.166276808331409,
+      "lye_stock_kg_h": 274.08187379053174,
+      "dilution_water_kg_h": 721.0565361976624,
+      "wash_water_kg_h": 1541.1333333333334,
+      "acid_temp_c": 74.52903952986622,
+      "separator_temp_c": 90.4874905985392,
+      "wash_temp_c": 89.50112731861107,
+      "preheat_temp_c": 95.23768564414544
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 264.71,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 30.7,
+      "s25_phosphorus_ppm": 3.01,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 30.64
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.3707418143749,
+        "FT2523": 13.5934866368771,
+        "FT2520": 273.724989894778,
+        "FT2522": 681.320987701416,
+        "FT2513": 1452.0
+      },
+      "std": {
+        "FT2500": 0.05785463201174927,
+        "FT2523": 0.22955142105954837,
+        "FT2520": 0.13798076223409322,
+        "FT2522": 13.198108223746235,
+        "FT2513": 18.22037931060224
+      },
+      "feed_max_t_h": 34.6552212387323
+    }
+  },
+  {
+    "date": "2026-07-17 08:00",
+    "lab_row": 224,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet1",
+      "first_row": 3362,
+      "last_row": 3421,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.0016045058767,
+      "ffa_pct": 1.75,
+      "phosphorus_ppm": 136,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 44.05768872987828
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.940705892179789,
+      "lye_stock_kg_h": 271.6161984614873,
+      "dilution_water_kg_h": 766.7485787391662,
+      "wash_water_kg_h": 1529.9666666666667,
+      "acid_temp_c": 74.30890482987742,
+      "separator_temp_c": 91.26184035529538,
+      "wash_temp_c": 91.08716167075764,
+      "preheat_temp_c": 95.18401997400602
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 246.25,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 28.78,
+      "s25_phosphorus_ppm": 3.12,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.05
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.8798830360174,
+        "FT2523": 12.5514207333326,
+        "FT2520": 271.271951764822,
+        "FT2522": 697.615836143494,
+        "FT2513": 1515.0
+      },
+      "std": {
+        "FT2500": 0.05788741666679262,
+        "FT2523": 0.21687346897996682,
+        "FT2520": 0.1285441951131806,
+        "FT2522": 45.87828754337161,
+        "FT2513": 7.481013003300793
+      },
+      "feed_max_t_h": 34.159227758646
+    }
+  },
+  {
+    "date": "2026-07-18 08:00",
+    "lab_row": 248,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet1",
+      "first_row": 4802,
+      "last_row": 4861,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 33.134842593424644,
+      "ffa_pct": 1.57,
+      "phosphorus_ppm": 137,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 43.74247036064431
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.584043363730114,
+      "lye_stock_kg_h": 239.7701327764507,
+      "dilution_water_kg_h": 712.142081407706,
+      "wash_water_kg_h": 1507.2666666666667,
+      "acid_temp_c": 73.62659785362581,
+      "separator_temp_c": 90.25952702426197,
+      "wash_temp_c": 90.5545157515051,
+      "preheat_temp_c": 94.60758537650108
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 331.15,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 34.14,
+      "s25_phosphorus_ppm": 3.57,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 28.97
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 32.7117008566856,
+        "FT2523": 12.0703589320183,
+        "FT2520": 239.204913288355,
+        "FT2522": 685.539745330811,
+        "FT2513": 1486.0
+      },
+      "std": {
+        "FT2500": 0.24485952619351609,
+        "FT2523": 0.23294594324900125,
+        "FT2520": 0.14463140431180274,
+        "FT2522": 11.78627816284247,
+        "FT2513": 6.612782235102626
+      },
+      "feed_max_t_h": 33.7120588123798
+    }
+  },
+  {
+    "date": "2026-07-19 08:00",
+    "lab_row": 272,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet1",
+      "first_row": 6242,
+      "last_row": 6301,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 33.66677716914565,
+      "ffa_pct": 1.6,
+      "phosphorus_ppm": 159,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 42.36312907626949
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.787317022557062,
+      "lye_stock_kg_h": 241.42697661909426,
+      "dilution_water_kg_h": 712.6871703267097,
+      "wash_water_kg_h": 1514.75,
+      "acid_temp_c": 73.00814275521164,
+      "separator_temp_c": 91.00907014949092,
+      "wash_temp_c": 91.4324969958029,
+      "preheat_temp_c": 95.50521030017407
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 226.28,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 27.01,
+      "s25_phosphorus_ppm": 3.41,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 43.27
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.4001946151257,
+        "FT2523": 12.4087715446949,
+        "FT2520": 239.41977288574,
+        "FT2522": 690.45173740387,
+        "FT2513": 1501.0
+      },
+      "std": {
+        "FT2500": 0.12002916774337961,
+        "FT2523": 0.17875277488989086,
+        "FT2520": 1.0299786524736025,
+        "FT2522": 11.763296942866527,
+        "FT2513": 6.679882733501639
+      },
+      "feed_max_t_h": 33.9297254905105
+    }
+  },
+  {
+    "date": "2026-07-20 08:00",
+    "lab_row": 296,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet1",
+      "first_row": 7682,
+      "last_row": 7741,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.791490309995915,
+      "ffa_pct": 1.92,
+      "phosphorus_ppm": 154,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 40.2937722817917
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.208505452160416,
+      "lye_stock_kg_h": 298.7688210958149,
+      "dilution_water_kg_h": 886.5360401829083,
+      "wash_water_kg_h": 1551.9,
+      "acid_temp_c": 70.49876368161834,
+      "separator_temp_c": 87.83659652747835,
+      "wash_temp_c": 88.57955550901049,
+      "preheat_temp_c": 92.74066519499756
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 228.39,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 29.82,
+      "s25_phosphorus_ppm": 2.6,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": null
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.5831558927894,
+        "FT2523": 12.8033437430859,
+        "FT2520": 298.407337501645,
+        "FT2522": 861.046823501587,
+        "FT2513": 1516.0
+      },
+      "std": {
+        "FT2500": 0.06870761383183249,
+        "FT2523": 0.22362585185119466,
+        "FT2520": 0.12397441527796726,
+        "FT2522": 14.187664066487116,
+        "FT2513": 9.171877306927591
+      },
+      "feed_max_t_h": 34.9563204720616
+    }
+  },
+  {
+    "date": "2026-07-21 08:00",
+    "lab_row": 321,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet1",
+      "first_row": 9122,
+      "last_row": 9181,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 34.186057379841806,
+      "ffa_pct": 1.25,
+      "phosphorus_ppm": 146,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 49.1163155426543
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.99025635925743,
+      "lye_stock_kg_h": 192.27221722832573,
+      "dilution_water_kg_h": 455.4757987340291,
+      "wash_water_kg_h": 1530.25,
+      "acid_temp_c": 73.42140718520774,
+      "separator_temp_c": 90.22965853064865,
+      "wash_temp_c": 90.7765012919927,
+      "preheat_temp_c": 94.97100926676454
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 317.09,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 27.42,
+      "s25_phosphorus_ppm": 4.05,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 38.46
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.9134062677622,
+        "FT2523": 12.4232569932938,
+        "FT2520": 192.00916178152,
+        "FT2522": 424.53528213501,
+        "FT2513": 1522.0
+      },
+      "std": {
+        "FT2500": 0.09019637718910768,
+        "FT2523": 0.20645045025671346,
+        "FT2520": 0.08945628112005352,
+        "FT2522": 8.603771533141263,
+        "FT2513": 4.01507575686105
+      },
+      "feed_max_t_h": 34.4000489115715
+    }
+  },
+  {
+    "date": "2026-07-22 08:00",
+    "lab_row": 345,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet1",
+      "first_row": 10562,
+      "last_row": 10621,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 33.995260287355634,
+      "ffa_pct": 1.25,
+      "phosphorus_ppm": 149,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 48.16647909309638
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.898612021096051,
+      "lye_stock_kg_h": 185.25466601016618,
+      "dilution_water_kg_h": 438.96247268915175,
+      "wash_water_kg_h": 1693.2166666666667,
+      "acid_temp_c": 72.46647541260657,
+      "separator_temp_c": 88.76099552407783,
+      "wash_temp_c": 89.29606939179163,
+      "preheat_temp_c": 93.47973970042075
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 272.26,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 30.53,
+      "s25_phosphorus_ppm": 4.09,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 42.14
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.7292504608631,
+        "FT2523": 12.4586169421673,
+        "FT2520": 184.647971240804,
+        "FT2522": 421.44069480896,
+        "FT2513": 1679.0
+      },
+      "std": {
+        "FT2500": 0.10117219509607077,
+        "FT2523": 0.1987517248483111,
+        "FT2520": 0.530318295507153,
+        "FT2522": 6.442219245564458,
+        "FT2513": 6.473256951145656
+      },
+      "feed_max_t_h": 34.1550334692001
+    }
+  },
+  {
+    "date": "2026-07-23 08:00",
+    "lab_row": 369,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet1",
+      "first_row": 12002,
+      "last_row": 12061,
+      "timestamp_column": "C"
+    },
+    "feed": {
+      "feed_t_h": 33.31095096056039,
+      "ffa_pct": 1.25,
+      "phosphorus_ppm": 139,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 45.11863083749388
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.611950948772328,
+      "lye_stock_kg_h": 183.9917366699316,
+      "dilution_water_kg_h": 436.7837664484978,
+      "wash_water_kg_h": 1654.95,
+      "acid_temp_c": 73.7676731842958,
+      "separator_temp_c": 90.49860848732447,
+      "wash_temp_c": 90.37344731971875,
+      "preheat_temp_c": 94.29311436330899
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 259.46,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 29.73,
+      "s25_phosphorus_ppm": 2.51,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 43.45
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.1465749442577,
+        "FT2523": 12.1261074542999,
+        "FT2520": 183.715744893067,
+        "FT2522": 416.015671730042,
+        "FT2513": 1637.0
+      },
+      "std": {
+        "FT2500": 0.07266092996930378,
+        "FT2523": 0.1937341771983317,
+        "FT2520": 0.1095984639995222,
+        "FT2522": 7.3082209764183315,
+        "FT2513": 6.34146407911191
+      },
+      "feed_max_t_h": 33.4570247903466
+    }
+  },
+  {
+    "date": "2026-08-03 08:00",
+    "lab_row": 31,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 4802,
+      "last_row": 4861,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.997288383916015,
+      "ffa_pct": 1.79,
+      "phosphorus_ppm": 125,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 46.98848305249897
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.636062456201769,
+      "lye_stock_kg_h": 274.59476930930583,
+      "dilution_water_kg_h": 725.7842332283655,
+      "wash_water_kg_h": 1699.5666666666666,
+      "acid_temp_c": 73.11802462756944,
+      "separator_temp_c": 90.01371702935236,
+      "wash_temp_c": 88.87561177653066,
+      "preheat_temp_c": 95.21064474643208
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 342.18,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 33.29,
+      "s25_phosphorus_ppm": 2.58,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 52.66
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.8314960058779,
+        "FT2523": 13.1973057985306,
+        "FT2520": 274.239146051928,
+        "FT2522": 688.192088127136,
+        "FT2513": 1671.0
+      },
+      "std": {
+        "FT2500": 0.06911092034181086,
+        "FT2523": 0.22002609132569598,
+        "FT2520": 0.14570639787912884,
+        "FT2522": 12.045057080442847,
+        "FT2513": 6.936297443321056
+      },
+      "feed_max_t_h": 34.1218355745077
+    }
+  },
+  {
+    "date": "2026-08-04 08:00",
+    "lab_row": 55,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 6242,
+      "last_row": 6301,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.00171146302795,
+      "ffa_pct": 1.78,
+      "phosphorus_ppm": 147,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 44.44469154551431
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.21957792366544,
+      "lye_stock_kg_h": 249.12773786932226,
+      "dilution_water_kg_h": 715.487802328666,
+      "wash_water_kg_h": 1697.6333333333334,
+      "acid_temp_c": 73.2709262208625,
+      "separator_temp_c": 89.49105999421639,
+      "wash_temp_c": 87.2811267181193,
+      "preheat_temp_c": 95.05872178988842
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 332.02,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 28.6,
+      "s25_phosphorus_ppm": 2.76,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 52.98
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 32.8285673707724,
+        "FT2523": 12.759973347187,
+        "FT2520": 247.004505965859,
+        "FT2522": 639.434768676758,
+        "FT2513": 1559.0
+      },
+      "std": {
+        "FT2500": 0.0750591517944617,
+        "FT2523": 0.19445135920907153,
+        "FT2520": 1.178229673627789,
+        "FT2522": 83.39823975271585,
+        "FT2513": 20.70987418814728
+      },
+      "feed_max_t_h": 33.1940726991743
+    }
+  },
+  {
+    "date": "2026-08-05 08:00",
+    "lab_row": 80,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 7682,
+      "last_row": 7741,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.512540565182775,
+      "ffa_pct": 1.41,
+      "phosphorus_ppm": 124,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 54.40852483283961
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.424035135842857,
+      "lye_stock_kg_h": 215.09299473199846,
+      "dilution_water_kg_h": 727.704201388359,
+      "wash_water_kg_h": 1695.5833333333333,
+      "acid_temp_c": 77.00851691635324,
+      "separator_temp_c": 91.00729599393283,
+      "wash_temp_c": 88.68363915605005,
+      "preheat_temp_c": 95.23053835385168
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 358.91,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 26.09,
+      "s25_phosphorus_ppm": 1.95,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 39.11
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.1794221401215,
+        "FT2523": 12.912603020668,
+        "FT2520": 214.877298988402,
+        "FT2522": 684.543857574463,
+        "FT2513": 1508.0
+      },
+      "std": {
+        "FT2500": 0.10747411672175773,
+        "FT2523": 0.23153034902664166,
+        "FT2520": 0.10516958577577712,
+        "FT2522": 13.971879687845451,
+        "FT2513": 29.33103684192262
+      },
+      "feed_max_t_h": 33.7209829986095
+    }
+  },
+  {
+    "date": "2026-08-06 08:00",
+    "lab_row": 104,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 9122,
+      "last_row": 9181,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.00430357037791,
+      "ffa_pct": 1.42,
+      "phosphorus_ppm": 138,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 52.2462229849499
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.204139800726752,
+      "lye_stock_kg_h": 213.97848802065326,
+      "dilution_water_kg_h": 829.5919661986331,
+      "wash_water_kg_h": 1698.8833333333334,
+      "acid_temp_c": 75.4293750418583,
+      "separator_temp_c": 89.64635048174532,
+      "wash_temp_c": 88.15096343318,
+      "preheat_temp_c": 95.10833046966776
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 188.82,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 26.93,
+      "s25_phosphorus_ppm": 2.23,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 41.08
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.7854817509651,
+        "FT2523": 10.6733186244965,
+        "FT2520": 213.809582665563,
+        "FT2522": 802.590688705444,
+        "FT2513": 1675.0
+      },
+      "std": {
+        "FT2500": 0.08731543611184565,
+        "FT2523": 0.18633815364914003,
+        "FT2520": 0.0956850465993189,
+        "FT2522": 11.821783316150675,
+        "FT2513": 13.76480011559275
+      },
+      "feed_max_t_h": 34.1882702708244
+    }
+  },
+  {
+    "date": "2026-08-07 08:00",
+    "lab_row": 128,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 10562,
+      "last_row": 10621,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.991946100164206,
+      "ffa_pct": 1.42,
+      "phosphorus_ppm": 141,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 56.454565150915485
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.242052172124385,
+      "lye_stock_kg_h": 201.28696436547523,
+      "dilution_water_kg_h": 775.195531519254,
+      "wash_water_kg_h": 1702.0,
+      "acid_temp_c": 77.49425563886761,
+      "separator_temp_c": 92.01525108483621,
+      "wash_temp_c": 90.27313535953095,
+      "preheat_temp_c": 95.23833107113992
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 246.73,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 30.26,
+      "s25_phosphorus_ppm": 4.61,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 44.23
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.8314434885979,
+        "FT2523": 10.7982801198959,
+        "FT2520": 201.052286610007,
+        "FT2522": 735.342445373535,
+        "FT2513": 1683.0
+      },
+      "std": {
+        "FT2500": 0.07488002870575201,
+        "FT2523": 0.15426840725636257,
+        "FT2520": 0.09561923538777195,
+        "FT2522": 14.549315461026932,
+        "FT2513": 8.290556877154474
+      },
+      "feed_max_t_h": 34.1574632711709
+    }
+  },
+  {
+    "date": "2026-08-09 00:00",
+    "lab_row": 170,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 12962,
+      "last_row": 13021,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.50144378903012,
+      "ffa_pct": 1.46,
+      "phosphorus_ppm": 139,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 53.97421759195082
+    },
+    "operation": {
+      "acid_solution_kg_h": 10.315859432052822,
+      "lye_stock_kg_h": 216.89969623581663,
+      "dilution_water_kg_h": 837.050931207339,
+      "wash_water_kg_h": 1699.8833333333334,
+      "acid_temp_c": 75.36357356308338,
+      "separator_temp_c": 93.50198708704362,
+      "wash_temp_c": 92.45114658906047,
+      "preheat_temp_c": 96.64559270821823
+    },
+    "observed": {
+      "s14_ffa_pct": 0.03,
+      "s14_soap_ppm": 485.11,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 37.04,
+      "s25_phosphorus_ppm": 5.43,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 43.78
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.3170337751508,
+        "FT2523": 10.0431848913431,
+        "FT2520": 216.663752264343,
+        "FT2522": 797.098634719849,
+        "FT2513": 1687.0
+      },
+      "std": {
+        "FT2500": 0.06912247373647812,
+        "FT2523": 0.12381158276465799,
+        "FT2520": 0.10733172475904133,
+        "FT2522": 12.628996578692893,
+        "FT2513": 6.723321764987569
+      },
+      "feed_max_t_h": 34.6333365887403
+    }
+  },
+  {
+    "date": "2026-08-09 08:00",
+    "lab_row": 178,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 13442,
+      "last_row": 13501,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.13291713238383,
+      "ffa_pct": 1.45,
+      "phosphorus_ppm": 129,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 53.40222494939905
+    },
+    "operation": {
+      "acid_solution_kg_h": 10.249339825675515,
+      "lye_stock_kg_h": 217.75874386058805,
+      "dilution_water_kg_h": 843.3908901810646,
+      "wash_water_kg_h": 1706.3833333333334,
+      "acid_temp_c": 74.74371803995842,
+      "separator_temp_c": 92.3091521178217,
+      "wash_temp_c": 91.17747975868987,
+      "preheat_temp_c": 95.11163567927822
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 259.04,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 31.76,
+      "s25_phosphorus_ppm": 7.42,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 44.85
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.8624202106148,
+        "FT2523": 9.61287534236908,
+        "FT2520": 216.50487103872,
+        "FT2522": 785.779356479645,
+        "FT2513": 1694.0
+      },
+      "std": {
+        "FT2500": 0.2359727221642759,
+        "FT2523": 0.20576384736896788,
+        "FT2520": 1.4466975772213808,
+        "FT2522": 19.88826520505541,
+        "FT2513": 10.071563378586708
+      },
+      "feed_max_t_h": 34.6308984383941
+    }
+  },
+  {
+    "date": "2026-08-10 08:00",
+    "lab_row": 202,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 14882,
+      "last_row": 14941,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.66615516956274,
+      "ffa_pct": 1.46,
+      "phosphorus_ppm": 136,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 51.823238083861845
+    },
+    "operation": {
+      "acid_solution_kg_h": 10.389644525821007,
+      "lye_stock_kg_h": 218.95924863205295,
+      "dilution_water_kg_h": 977.2083210627239,
+      "wash_water_kg_h": 1725.0333333333333,
+      "acid_temp_c": 74.70028861823181,
+      "separator_temp_c": 91.96802226948397,
+      "wash_temp_c": 90.17983329901666,
+      "preheat_temp_c": 95.2559985355474
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 226.51,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.86,
+      "s25_phosphorus_ppm": 3.47,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 55.27
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.4111871812493,
+        "FT2523": 10.0308522582054,
+        "FT2520": 218.519990950823,
+        "FT2522": 934.453277587891,
+        "FT2513": 1713.0
+      },
+      "std": {
+        "FT2500": 0.0904044662852281,
+        "FT2523": 0.16348768704575814,
+        "FT2520": 0.15441503281854743,
+        "FT2522": 25.611920335420976,
+        "FT2513": 4.690297313485456
+      },
+      "feed_max_t_h": 34.7850235998631
+    }
+  },
+  {
+    "date": "2026-08-11 08:00",
+    "lab_row": 227,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 16322,
+      "last_row": 16381,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.99653638113911,
+      "ffa_pct": 1.71,
+      "phosphorus_ppm": 143,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 57.87580940871266
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.19950504292113,
+      "lye_stock_kg_h": 261.1056087723157,
+      "dilution_water_kg_h": 1163.8552797794339,
+      "wash_water_kg_h": 1725.2,
+      "acid_temp_c": 76.87732814264794,
+      "separator_temp_c": 92.66916515296325,
+      "wash_temp_c": 90.96097671645984,
+      "preheat_temp_c": 95.16235118570816
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 243.42,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.24,
+      "s25_phosphorus_ppm": 4.02,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 51.64
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.8611164987087,
+        "FT2523": 10.868665844202,
+        "FT2520": 260.52622628212,
+        "FT2522": 1128.22514343262,
+        "FT2513": 1716.0
+      },
+      "std": {
+        "FT2500": 0.05149990691408338,
+        "FT2523": 0.1547432746411491,
+        "FT2520": 0.2226387825182626,
+        "FT2522": 17.759323204585847,
+        "FT2513": 4.836665518033404
+      },
+      "feed_max_t_h": 35.1197423674166
+    }
+  },
+  {
+    "date": "2026-08-12 08:00",
+    "lab_row": 251,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 17762,
+      "last_row": 17821,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.499204209043334,
+      "ffa_pct": 1.92,
+      "phosphorus_ppm": 137,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 58.91806740347529
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.032058234109227,
+      "lye_stock_kg_h": 261.8109585226823,
+      "dilution_water_kg_h": 1076.2268587032954,
+      "wash_water_kg_h": 1748.3666666666666,
+      "acid_temp_c": 77.91201018593273,
+      "separator_temp_c": 90.71822527487141,
+      "wash_temp_c": 89.55821611577703,
+      "preheat_temp_c": 95.28429577363033
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 237.81,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 28.13,
+      "s25_phosphorus_ppm": 4.01,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 35.63
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.2997647076845,
+        "FT2523": 10.7542953789234,
+        "FT2520": 260.592233382165,
+        "FT2522": 754.084701538086,
+        "FT2513": 1705.0
+      },
+      "std": {
+        "FT2500": 0.0649779677330478,
+        "FT2523": 0.1652260129864401,
+        "FT2520": 0.7489147006132755,
+        "FT2522": 94.65137810185782,
+        "FT2513": 185.08943483864465
+      },
+      "feed_max_t_h": 34.6458817869425
+    }
+  },
+  {
+    "date": "2026-08-13 08:00",
+    "lab_row": 275,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 19202,
+      "last_row": 19261,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.46144547679772,
+      "ffa_pct": 1.92,
+      "phosphorus_ppm": 132,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 55.74225394509655
+    },
+    "operation": {
+      "acid_solution_kg_h": 10.719130927650252,
+      "lye_stock_kg_h": 287.11676977840256,
+      "dilution_water_kg_h": 970.6870353023209,
+      "wash_water_kg_h": 1657.15,
+      "acid_temp_c": 76.28104618085393,
+      "separator_temp_c": 88.57682418752229,
+      "wash_temp_c": 87.68625474102251,
+      "preheat_temp_c": 95.13335398212075
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 189.41,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 29.63,
+      "s25_phosphorus_ppm": 3.23,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 21.16
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 32.8740741014481,
+        "FT2523": 10.2282922565937,
+        "FT2520": 268.990800023079,
+        "FT2522": 579.770614624023,
+        "FT2513": 1623.0
+      },
+      "std": {
+        "FT2500": 0.5084541429972215,
+        "FT2523": 0.24717158541549003,
+        "FT2520": 6.891932840451458,
+        "FT2522": 192.82304752290145,
+        "FT2513": 20.107067579999494
+      },
+      "feed_max_t_h": 34.7223313748837
+    }
+  },
+  {
+    "date": "2026-08-14 08:00",
+    "lab_row": 300,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 20642,
+      "last_row": 20701,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 33.56170956262698,
+      "ffa_pct": 1.92,
+      "phosphorus_ppm": 159,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 57.431910491288484
+    },
+    "operation": {
+      "acid_solution_kg_h": 10.765914901439105,
+      "lye_stock_kg_h": 273.0297424733949,
+      "dilution_water_kg_h": 1217.6870565970735,
+      "wash_water_kg_h": 1675.7666666666667,
+      "acid_temp_c": 77.29463141897382,
+      "separator_temp_c": 91.05710466223924,
+      "wash_temp_c": 89.72644802788369,
+      "preheat_temp_c": 95.25724713852009
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 195.74,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 31.53,
+      "s25_phosphorus_ppm": 3.92,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 50.99
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.3477410376072,
+        "FT2523": 10.3864376097918,
+        "FT2520": 272.344310455024,
+        "FT2522": 1155.89493179321,
+        "FT2513": 1664.0
+      },
+      "std": {
+        "FT2500": 0.20378421469490723,
+        "FT2523": 0.16155857298841902,
+        "FT2520": 0.2931598821522932,
+        "FT2522": 23.723589338459785,
+        "FT2513": 5.106749346589168
+      },
+      "feed_max_t_h": 34.0990540534258
+    }
+  },
+  {
+    "date": "2026-08-15 08:00",
+    "lab_row": 324,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet2",
+      "first_row": 22082,
+      "last_row": 22141,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 32.204684496313945,
+      "ffa_pct": 1.9,
+      "phosphorus_ppm": 150,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 55.01739468772624
+    },
+    "operation": {
+      "acid_solution_kg_h": 10.288252152626708,
+      "lye_stock_kg_h": 261.8634404516159,
+      "dilution_water_kg_h": 1014.3344890435532,
+      "wash_water_kg_h": 1601.25,
+      "acid_temp_c": 75.08887561478963,
+      "separator_temp_c": 90.7111009909461,
+      "wash_temp_c": 90.34693626884061,
+      "preheat_temp_c": 95.27679503473142
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 242.87,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 29.08,
+      "s25_phosphorus_ppm": 3.39,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 47.72
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 31.9585632830858,
+        "FT2523": 9.91833181679249,
+        "FT2520": 261.387199640274,
+        "FT2522": 988.853181838989,
+        "FT2513": 1585.0
+      },
+      "std": {
+        "FT2500": 0.09026010580136253,
+        "FT2523": 0.1683114878252653,
+        "FT2520": 0.22947033752810483,
+        "FT2522": 15.80486607704407,
+        "FT2513": 7.47356452214515
+      },
+      "feed_max_t_h": 32.4530871361494
+    }
+  },
+  {
+    "date": "2026-08-16 08:00",
+    "lab_row": 348,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 484,
+      "last_row": 543,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 28.68529050295863,
+      "ffa_pct": 1.9,
+      "phosphorus_ppm": 135,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 52.442631057223
+    },
+    "operation": {
+      "acid_solution_kg_h": 9.477645539864895,
+      "lye_stock_kg_h": 237.31920895123233,
+      "dilution_water_kg_h": 898.7247530783219,
+      "wash_water_kg_h": 1439.6166666666666,
+      "acid_temp_c": 76.24534124274118,
+      "separator_temp_c": 90.78885351114441,
+      "wash_temp_c": 90.11855137870104,
+      "preheat_temp_c": 95.2872699307433
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 162.5,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 29.25,
+      "s25_phosphorus_ppm": 3.42,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 43.7
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 24.1426988840103,
+        "FT2523": 7.62212388217449,
+        "FT2520": 1.74783217906952,
+        "FT2522": 5.00848415493965,
+        "FT2513": -59.0
+      },
+      "std": {
+        "FT2500": 3.7330425606272355,
+        "FT2523": 1.4501221450040973,
+        "FT2520": 68.5830558546402,
+        "FT2522": 295.16267401624305,
+        "FT2513": 487.7588574854951
+      },
+      "feed_max_t_h": 32.9097403585911
+    }
+  },
+  {
+    "date": "2026-08-17 08:00",
+    "lab_row": 372,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 1924,
+      "last_row": 1983,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 33.50050499159842,
+      "ffa_pct": 1.88,
+      "phosphorus_ppm": 163,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 48.11093817032524
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.717103173676875,
+      "lye_stock_kg_h": 268.8448157979331,
+      "dilution_water_kg_h": 909.4444283783437,
+      "wash_water_kg_h": 1657.4166666666667,
+      "acid_temp_c": 69.42739506706906,
+      "separator_temp_c": 88.50524844382889,
+      "wash_temp_c": 87.01647275202849,
+      "preheat_temp_c": 95.0188954565674
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 284.68,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.48,
+      "s25_phosphorus_ppm": 3.92,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": null
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.3326542600989,
+        "FT2523": 11.3516216278076,
+        "FT2520": 268.160545244813,
+        "FT2522": 862.677059173584,
+        "FT2513": 1638.0
+      },
+      "std": {
+        "FT2500": 0.07918176813377603,
+        "FT2523": 0.1601757269725607,
+        "FT2520": 0.2846655475369867,
+        "FT2522": 17.004029616733558,
+        "FT2513": 10.151012538439481
+      },
+      "feed_max_t_h": 33.7296456694603
+    }
+  },
+  {
+    "date": "2026-08-18 08:00",
+    "lab_row": 397,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 3364,
+      "last_row": 3423,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.00546952951699,
+      "ffa_pct": 1.91,
+      "phosphorus_ppm": 146,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 53.54601337043569
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.936219877097756,
+      "lye_stock_kg_h": 284.1917668251631,
+      "dilution_water_kg_h": 942.9390575091044,
+      "wash_water_kg_h": 1673.8333333333333,
+      "acid_temp_c": 72.84183663512425,
+      "separator_temp_c": 87.73416493474507,
+      "wash_temp_c": 87.64403547141022,
+      "preheat_temp_c": 95.0758106687339
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 282.23,
+      "s25_ffa_pct": 0.04,
+      "s25_soap_ppm": 30.07,
+      "s25_phosphorus_ppm": 4.03,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 43.93
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.7380840480328,
+        "FT2523": 11.6261979714036,
+        "FT2520": 282.132264383137,
+        "FT2522": 824.072071075439,
+        "FT2513": 1636.0
+      },
+      "std": {
+        "FT2500": 0.11132935376874752,
+        "FT2523": 0.15156555495160606,
+        "FT2520": 1.7355956183665253,
+        "FT2522": 47.792969894001104,
+        "FT2513": 19.099883652932434
+      },
+      "feed_max_t_h": 34.2632188349962
+    }
+  },
+  {
+    "date": "2026-08-19 08:00",
+    "lab_row": 421,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 4804,
+      "last_row": 4863,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.51605151165277,
+      "ffa_pct": 1.91,
+      "phosphorus_ppm": 139,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 52.03674647077762
+    },
+    "operation": {
+      "acid_solution_kg_h": 12.10003963286678,
+      "lye_stock_kg_h": 288.738070267532,
+      "dilution_water_kg_h": 977.086958503723,
+      "wash_water_kg_h": 1885.1166666666666,
+      "acid_temp_c": 72.8922812486145,
+      "separator_temp_c": 86.27097661314765,
+      "wash_temp_c": 85.42534849177949,
+      "preheat_temp_c": 94.97538407946705
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 208.69,
+      "s25_ffa_pct": 0.03,
+      "s25_soap_ppm": 29.29,
+      "s25_phosphorus_ppm": 2.87,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 46.7
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.3213066160679,
+        "FT2523": 11.9009325057268,
+        "FT2520": 288.038754820824,
+        "FT2522": 809.178321838379,
+        "FT2513": 1845.0
+      },
+      "std": {
+        "FT2500": 0.08679606056492833,
+        "FT2523": 0.14733800176647813,
+        "FT2520": 0.3058164251277791,
+        "FT2522": 29.80830947224823,
+        "FT2513": 22.235925635981268
+      },
+      "feed_max_t_h": 34.6858357787132
+    }
+  },
+  {
+    "date": "2026-08-20 08:00",
+    "lab_row": 445,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 6244,
+      "last_row": 6303,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.00201089875773,
+      "ffa_pct": 1.92,
+      "phosphorus_ppm": 150,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 49.85472766039117
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.901537276804445,
+      "lye_stock_kg_h": 292.88069787891584,
+      "dilution_water_kg_h": 990.3042860428492,
+      "wash_water_kg_h": 2094.883333333333,
+      "acid_temp_c": 72.88655276608188,
+      "separator_temp_c": 86.66796859151994,
+      "wash_temp_c": 86.885762467538,
+      "preheat_temp_c": 94.97348585620833
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 276.57,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 25.56,
+      "s25_phosphorus_ppm": 4.77,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 41.49
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.8288183510303,
+        "FT2523": 11.506401091814,
+        "FT2520": 292.09106694907,
+        "FT2522": 961.960931777954,
+        "FT2513": 2057.0
+      },
+      "std": {
+        "FT2500": 0.06757651051798796,
+        "FT2523": 0.18181661070420937,
+        "FT2520": 0.3166722259768125,
+        "FT2522": 15.031174308163788,
+        "FT2513": 19.9015005017768
+      },
+      "feed_max_t_h": 34.1582697927952
+    }
+  },
+  {
+    "date": "2026-08-21 08:00",
+    "lab_row": 470,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 7684,
+      "last_row": 7743,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 32.9584360839799,
+      "ffa_pct": 2.51,
+      "phosphorus_ppm": 146,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 50.96952814026736
+    },
+    "operation": {
+      "acid_solution_kg_h": 11.56412936661703,
+      "lye_stock_kg_h": 380.11048886909464,
+      "dilution_water_kg_h": 1312.1635037600997,
+      "wash_water_kg_h": 1903.4833333333333,
+      "acid_temp_c": 76.42984435840044,
+      "separator_temp_c": 85.0216023137172,
+      "wash_temp_c": 84.83104476435498,
+      "preheat_temp_c": 95.02648704606885
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 290.92,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 31.9,
+      "s25_phosphorus_ppm": 3.97,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 56.55
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 31.8269299715757,
+        "FT2523": 10.9098547697067,
+        "FT2520": 323.062043190002,
+        "FT2522": 1016.44507598877,
+        "FT2513": 1670.0
+      },
+      "std": {
+        "FT2500": 0.7698398372831037,
+        "FT2523": 0.32993688086912787,
+        "FT2520": 21.227968757356113,
+        "FT2522": 120.83010741124923,
+        "FT2513": 88.71950023654452
+      },
+      "feed_max_t_h": 34.3239414095879
+    }
+  },
+  {
+    "date": "2026-08-22 08:00",
+    "lab_row": 494,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 9124,
+      "last_row": 9183,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 32.01306177483251,
+      "ffa_pct": 2.52,
+      "phosphorus_ppm": 151,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 50.62857710606186
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.415154339900866,
+      "lye_stock_kg_h": 397.40490199603755,
+      "dilution_water_kg_h": 751.1800526857377,
+      "wash_water_kg_h": 1919.6833333333334,
+      "acid_temp_c": 74.77604877682558,
+      "separator_temp_c": 86.74483392477657,
+      "wash_temp_c": 83.95508967606293,
+      "preheat_temp_c": 94.99199980550135
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 518.09,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 32.8,
+      "s25_phosphorus_ppm": 3.53,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.79
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 31.8010900467634,
+        "FT2523": 13.83738976717,
+        "FT2520": 396.759687695652,
+        "FT2522": 712.25394821167,
+        "FT2513": 1868.0
+      },
+      "std": {
+        "FT2500": 0.09954412823534638,
+        "FT2523": 0.18512586926241764,
+        "FT2520": 0.22873131237464486,
+        "FT2522": 18.115821323247985,
+        "FT2513": 20.07775856237167
+      },
+      "feed_max_t_h": 32.2756207287312
+    }
+  },
+  {
+    "date": "2026-08-23 08:00",
+    "lab_row": 518,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 10564,
+      "last_row": 10623,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.288037615983434,
+      "ffa_pct": 2.53,
+      "phosphorus_ppm": 155,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 49.30028709935917
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.416087185265502,
+      "lye_stock_kg_h": 422.26038858575436,
+      "dilution_water_kg_h": 798.7146764596305,
+      "wash_water_kg_h": 2038.7166666666667,
+      "acid_temp_c": 73.42074151219178,
+      "separator_temp_c": 86.36506894590954,
+      "wash_temp_c": 83.95245309542031,
+      "preheat_temp_c": 95.01435417444445
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 539.12,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 43.64,
+      "s25_phosphorus_ppm": 4.3,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.51
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.0473437309265,
+        "FT2523": 14.5815896391869,
+        "FT2520": 421.54874689877,
+        "FT2522": 761.96484375,
+        "FT2513": 1984.0
+      },
+      "std": {
+        "FT2500": 0.10097910781086566,
+        "FT2523": 0.20764641079028834,
+        "FT2520": 0.2511229144708876,
+        "FT2522": 15.471594982884584,
+        "FT2513": 17.205708032187715
+      },
+      "feed_max_t_h": 34.4782828986645
+    }
+  },
+  {
+    "date": "2026-08-24 08:00",
+    "lab_row": 542,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 12004,
+      "last_row": 12063,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 33.98420081071867,
+      "ffa_pct": 2.52,
+      "phosphorus_ppm": 159,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 46.82823831926022
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.309366926923392,
+      "lye_stock_kg_h": 422.2589816920459,
+      "dilution_water_kg_h": 800.6934154748917,
+      "wash_water_kg_h": 2032.7666666666667,
+      "acid_temp_c": 76.38067561280138,
+      "separator_temp_c": 87.61188911961702,
+      "wash_temp_c": 84.99589515928722,
+      "preheat_temp_c": 95.00084386202506
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 587.23,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 45.1,
+      "s25_phosphorus_ppm": 2.98,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": null
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.7949609309435,
+        "FT2523": 14.4804348945618,
+        "FT2520": 420.668238699436,
+        "FT2522": 772.58203125,
+        "FT2513": 1989.0
+      },
+      "std": {
+        "FT2500": 0.09008676832216989,
+        "FT2523": 0.22894235915229152,
+        "FT2520": 0.380733205967132,
+        "FT2522": 17.635409635557515,
+        "FT2513": 17.536976807749834
+      },
+      "feed_max_t_h": 34.2464292682707
+    }
+  },
+  {
+    "date": "2026-08-25 08:00",
+    "lab_row": 566,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 13444,
+      "last_row": 13503,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.09954294084261,
+      "ffa_pct": 1.96,
+      "phosphorus_ppm": 130,
+      "moisture_pct": 0.14,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 51.10322161609656
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.334786582489812,
+      "lye_stock_kg_h": 314.2481447774917,
+      "dilution_water_kg_h": 533.8597079197566,
+      "wash_water_kg_h": 2008.9333333333334,
+      "acid_temp_c": 79.56901064797614,
+      "separator_temp_c": 89.78246966321798,
+      "wash_temp_c": 87.18375744791702,
+      "preheat_temp_c": 95.00677167982795
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 470.26,
+      "s25_ffa_pct": 0.05,
+      "s25_soap_ppm": 33.92,
+      "s25_phosphorus_ppm": 3.4,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 26.57
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 33.8929686099291,
+        "FT2523": 14.8444662094116,
+        "FT2520": 311.702069282532,
+        "FT2522": 501.727956771851,
+        "FT2513": 1945.0
+      },
+      "std": {
+        "FT2500": 0.07647306027435957,
+        "FT2523": 0.2083545063539026,
+        "FT2520": 1.807794058905629,
+        "FT2522": 16.415220094106335,
+        "FT2513": 21.7737354525023
+      },
+      "feed_max_t_h": 34.2841630894691
+    }
+  },
+  {
+    "date": "2026-08-26 08:00",
+    "lab_row": 590,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 14884,
+      "last_row": 14943,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 34.99168617057924,
+      "ffa_pct": 1.96,
+      "phosphorus_ppm": 147,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 47.31727214391576
+    },
+    "operation": {
+      "acid_solution_kg_h": 15.717907190850628,
+      "lye_stock_kg_h": 320.99145184361066,
+      "dilution_water_kg_h": 544.5730839729308,
+      "wash_water_kg_h": 2092.733333333333,
+      "acid_temp_c": 78.56893507195636,
+      "separator_temp_c": 89.52301281472513,
+      "wash_temp_c": 87.43418039985507,
+      "preheat_temp_c": 94.9687077628138
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 553.68,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 36.94,
+      "s25_phosphorus_ppm": 4.29,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.81
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.9095530454069,
+        "FT2523": 14.8839982151985,
+        "FT2520": 317.137627050281,
+        "FT2522": 497.010524749756,
+        "FT2513": 1996.0
+      },
+      "std": {
+        "FT2500": 0.04198936211181874,
+        "FT2523": 0.26317879180983,
+        "FT2520": 2.0409234521472635,
+        "FT2522": 15.38163412399751,
+        "FT2513": 21.347807589747685
+      },
+      "feed_max_t_h": 35.0958317443728
+    }
+  },
+  {
+    "date": "2026-08-27 08:00",
+    "lab_row": 615,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 16324,
+      "last_row": 16383,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.00297852922231,
+      "ffa_pct": 2.23,
+      "phosphorus_ppm": 141,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 52.19560097842671
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.960851179560033,
+      "lye_stock_kg_h": 354.92030553581816,
+      "dilution_water_kg_h": 671.8301810344061,
+      "wash_water_kg_h": 2086.7,
+      "acid_temp_c": 75.88552073263564,
+      "separator_temp_c": 86.73379990925315,
+      "wash_temp_c": 84.76730157351024,
+      "preheat_temp_c": 94.99404032817887
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 519.82,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 39.04,
+      "s25_phosphorus_ppm": 4.06,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.24
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.7746874988079,
+        "FT2523": 13.5531547367573,
+        "FT2520": 354.10340283066,
+        "FT2522": 647.490261077881,
+        "FT2513": 2029.0
+      },
+      "std": {
+        "FT2500": 0.09233876488707168,
+        "FT2523": 0.16972747580631778,
+        "FT2520": 0.3098908892777735,
+        "FT2522": 14.632497874678686,
+        "FT2513": 18.36237094349928
+      },
+      "feed_max_t_h": 35.1760078519583
+    }
+  },
+  {
+    "date": "2026-08-28 08:00",
+    "lab_row": 639,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 17764,
+      "last_row": 17823,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.00261516422034,
+      "ffa_pct": 2.23,
+      "phosphorus_ppm": 122,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 50.26731133944122
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.946560909009229,
+      "lye_stock_kg_h": 354.9190946675217,
+      "dilution_water_kg_h": 673.6752565085889,
+      "wash_water_kg_h": 2092.5666666666666,
+      "acid_temp_c": 77.7080030529527,
+      "separator_temp_c": 85.75407027063581,
+      "wash_temp_c": 83.89805973080583,
+      "preheat_temp_c": 94.95694174421175
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 551.27,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 46.62,
+      "s25_phosphorus_ppm": 3.72,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 38.52
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.7554838657379,
+        "FT2523": 13.5953110307455,
+        "FT2520": 353.915738224983,
+        "FT2522": 640.022438049316,
+        "FT2513": 2036.0
+      },
+      "std": {
+        "FT2500": 0.09609749070786146,
+        "FT2523": 0.14611628246646838,
+        "FT2520": 0.38689657819020684,
+        "FT2522": 15.406028641357848,
+        "FT2513": 21.34351319618107
+      },
+      "feed_max_t_h": 35.2859201729298
+    }
+  },
+  {
+    "date": "2026-08-29 08:00",
+    "lab_row": 663,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 19204,
+      "last_row": 19263,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.34589499558012,
+      "ffa_pct": 2.24,
+      "phosphorus_ppm": 152,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.09,
+      "feed_temp_c": 47.478850336642545
+    },
+    "operation": {
+      "acid_solution_kg_h": 14.19947181027383,
+      "lye_stock_kg_h": 368.14849011811117,
+      "dilution_water_kg_h": 777.8921147227287,
+      "wash_water_kg_h": 2072.7,
+      "acid_temp_c": 74.85845126524413,
+      "separator_temp_c": 86.82361072144316,
+      "wash_temp_c": 84.80278245381098,
+      "preheat_temp_c": 94.9946771525545
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 562.29,
+      "s25_ffa_pct": 0.06,
+      "s25_soap_ppm": 33.74,
+      "s25_phosphorus_ppm": 4.24,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 37.66
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.3543052971363,
+        "FT2523": 13.6571395918727,
+        "FT2520": 367.074801757932,
+        "FT2522": 743.670064926147,
+        "FT2513": 2041.0
+      },
+      "std": {
+        "FT2500": 0.7281659694143893,
+        "FT2523": 0.32113297822470865,
+        "FT2520": 0.46098063022479185,
+        "FT2522": 15.737831226673173,
+        "FT2513": 12.807940245540394
+      },
+      "feed_max_t_h": 36.1906089782715
+    }
+  },
+  {
+    "date": "2026-08-30 08:00",
+    "lab_row": 688,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet3",
+      "first_row": 20644,
+      "last_row": 20703,
+      "timestamp_column": "E"
+    },
+    "feed": {
+      "feed_t_h": 35.005609927947326,
+      "ffa_pct": 2.23,
+      "phosphorus_ppm": 128,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 52.97602269081399
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.991452927608044,
+      "lye_stock_kg_h": 375.9511051060943,
+      "dilution_water_kg_h": 710.2496295015018,
+      "wash_water_kg_h": 2085.3,
+      "acid_temp_c": 76.42783294688755,
+      "separator_temp_c": 87.11109180126417,
+      "wash_temp_c": 84.34288318685236,
+      "preheat_temp_c": 94.98748407233506
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 593.83,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 45.74,
+      "s25_phosphorus_ppm": 3.42,
+      "s25_moisture_pct": 0.05,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.25
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.7681640535593,
+        "FT2523": 13.5136668086052,
+        "FT2520": 374.701207771897,
+        "FT2522": 680.383805274963,
+        "FT2513": 2031.0
+      },
+      "std": {
+        "FT2500": 0.0890901577559916,
+        "FT2523": 0.15537885535646168,
+        "FT2520": 4.189943484869306,
+        "FT2522": 13.384069181498019,
+        "FT2513": 21.290295128688722
+      },
+      "feed_max_t_h": 35.1599804461002
+    }
+  },
+  {
+    "date": "2026-08-31 08:00",
+    "lab_row": 712,
+    "dcs": {
+      "file": "DATA107.15-9.30.xlsx",
+      "sheet": "Sheet4",
+      "first_row": 482,
+      "last_row": 541,
+      "timestamp_column": "D"
+    },
+    "feed": {
+      "feed_t_h": 34.99497188248982,
+      "ffa_pct": 2.24,
+      "phosphorus_ppm": 124,
+      "moisture_pct": 0.15,
+      "impurities_pct": 0.08,
+      "feed_temp_c": 51.46846460346521
+    },
+    "operation": {
+      "acid_solution_kg_h": 13.991238314254824,
+      "lye_stock_kg_h": 375.26213370435863,
+      "dilution_water_kg_h": 712.6575357317924,
+      "wash_water_kg_h": 2076.3166666666666,
+      "acid_temp_c": 75.9293101048873,
+      "separator_temp_c": 86.13570137860177,
+      "wash_temp_c": 83.34657380630281,
+      "preheat_temp_c": 94.96720655821264
+    },
+    "observed": {
+      "s14_ffa_pct": 0.02,
+      "s14_soap_ppm": 667.83,
+      "s25_ffa_pct": 0.07,
+      "s25_soap_ppm": 52.96,
+      "s25_phosphorus_ppm": 3.34,
+      "s25_moisture_pct": 0.06,
+      "s25_impurities_pct": 0.04,
+      "s15_moisture_pct": 36.61
+    },
+    "quality": {
+      "min_valid_points": 60,
+      "minimum": {
+        "FT2500": 34.7816618084908,
+        "FT2523": 13.7360678911209,
+        "FT2520": 374.311873018742,
+        "FT2522": 688.184844970703,
+        "FT2513": 1983.0
+      },
+      "std": {
+        "FT2500": 0.08453043473280333,
+        "FT2523": 0.12085831517727455,
+        "FT2520": 0.4195002393055522,
+        "FT2522": 14.614736285724002,
+        "FT2513": 21.032111691939594
+      },
+      "feed_max_t_h": 35.2965523600578
+    }
+  }
+]

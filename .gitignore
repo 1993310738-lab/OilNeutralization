@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# PyCharm
+.idea/
+
+# 密钥
+.env

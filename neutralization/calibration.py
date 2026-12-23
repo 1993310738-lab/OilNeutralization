@@ -1,0 +1,225 @@
+"""阶段 5.7 的现场数据反演和按月验证。只在 5–7 月实投窗口估计两个参数。"""
+
+from datetime import datetime
+from math import fsum, isfinite, sqrt
+from statistics import median
+
+from .model import simulate
+
+
+# 入口、操作和出口分开列举，确保任何实测出口都不能进入前向计算。
+FEED = ("feed_t_h", "ffa_pct", "phosphorus_ppm", "moisture_pct",
+        "impurities_pct", "feed_temp_c")
+DOSING = (("FT2523", "acid_solution_kg_h"), ("FT2520", "lye_stock_kg_h"),
+          ("FT2522", "dilution_water_kg_h"), ("FT2513", "wash_water_kg_h"))
+OPERATION = tuple(key for _, key in DOSING) + (
+    "acid_temp_c", "separator_temp_c", "wash_temp_c", "preheat_temp_c")
+METRICS = ("s14_ffa_pct", "s14_soap_ppm", "s25_ffa_pct", "s25_soap_ppm",
+           "s25_phosphorus_ppm", "s25_moisture_pct", "s25_impurities_pct",
+           "s15_moisture_pct")
+ROUTES = ("original", "calibrated", "feed_only_original", "feed_only_calibrated")
+PRODUCT_SOAP = "s25_soap_ppm"
+
+
+def _reason(row):
+    """式 5-47。返回首个不满足的运行条件，任何出口化验都不参与筛选。"""
+    q = row["quality"]
+    if q["min_valid_points"] != 60:
+        return "incomplete"
+    minimum, std = q["minimum"], q["std"]
+    feed = row["feed"]["feed_t_h"]
+    if not (25 <= minimum["FT2500"] <= feed <= q["feed_max_t_h"] <= 40
+            and 0 <= std["FT2500"] / feed <= 0.02):
+        return "FT2500"
+    op = row["operation"]
+    for tag, key in DOSING:
+        if not (0 < minimum[tag] <= op[key] and 0 <= std[tag] / op[key] <= 0.10):
+            return tag
+    if not 80 <= op["separator_temp_c"] <= 92:
+        return "TT2512"
+    return None
+
+
+def _screen(rows):
+    """按品管时间分组，每个化验窗口只计一次。"""
+    selected = {"training": [], "holdout": []}
+    excluded = {"training": [], "holdout": []}
+    complete_holdout = []
+    seen = set()
+    for row in rows:
+        stamp = datetime.strptime(row["date"], "%Y-%m-%d %H:%M")
+        if stamp in seen:
+            raise ValueError("重复化验时标 " + row["date"])
+        seen.add(stamp)
+        if not 5 <= stamp.month <= 8:
+            raise ValueError("仅支持同一年 5–8 月的窗口")
+        group = "holdout" if stamp.month == 8 else "training"
+        reason = _reason(row)
+        if group == "holdout" and reason and reason != "incomplete":
+            complete_holdout.append(row)
+        if reason:
+            excluded[group].append(dict(date=row["date"], lab_row=row["lab_row"],
+                                        reason=reason))
+        else:
+            selected[group].append(row)
+    if len({stamp.year for stamp in seen}) > 1:
+        raise ValueError("训练和留出窗口应来自同一年")
+    if not selected["training"]:
+        raise ValueError("5–7 月无满足条件的训练窗口")
+    return selected, excluded, complete_holdout
+
+
+def _case(row, feed_only=False):
+    case = {key: row["feed"][key] for key in FEED}
+    if not feed_only:
+        case.update({key: row["operation"][key] for key in OPERATION})
+    return case
+
+
+def _efficiency(result, measured_ppm):
+    """式 5-48、5-49。S14 质量随皂脚带走的干物质和油量共同变化。"""
+    primary = result["primary"]
+    feed = result["streams"]["S13"]
+    soap = feed["components_kg_h"]["NaA"]               # S，kg/h
+    load = primary["load_factor"]                         # Λ，无量纲
+    c = 1 / (1 - result["inputs"]["foots_oil_pct"] / 100)
+    h = measured_ppm * 1e-6
+    if not (soap > 0 and load > 0 and 0 <= h < 1 and abs(1 - h * c) > 1e-12):
+        raise ValueError("脱皂反演缺少正皂量、正负荷或有效的 S14 浓度")
+    dry = primary["dry_non_oil_kg_h"] - soap * primary["soap_efficiency"]
+    base = feed["mass_kg_h"] - primary["moisture_kg_h"] - c * dry
+    actual = (soap - h * base) / (soap * (1 - h * c))
+    if not 0 <= actual <= 1:
+        raise ValueError("S14 化验对应的实际皂重相分率超出 0–1")
+    return 1 - (1 - actual) ** (1 / load)
+
+
+def _partition(result, measured_ppm):
+    """式 5-50、5-51。以重新计算的 S18 皂量和 S25 无皂质量反求有效 K。"""
+    streams = result["streams"]
+    soap = streams["S18"]["components_kg_h"]["NaA"]         # H，kg/h
+    product = streams["S25"]
+    nonsoap = product["mass_kg_h"] - product["components_kg_h"]["NaA"]  # J
+    wash = result["wash"]
+    oil, water = wash["oil_carrier_kg_h"], wash["water_carrier_kg_h"]
+    retain = 1 - result["inputs"]["wash_oil_loss"]
+    delta = retain - wash["water_carry"]
+    h = measured_ppm * 1e-6
+    if not (min(soap, nonsoap, oil, water) > 0 and 0 <= h < 1 and abs(delta) > 1e-12):
+        raise ValueError("水洗反演缺少正载体、正皂量、有效的分流差或 S25 浓度")
+    ratio = h * nonsoap / ((1 - h) * soap)
+    fraction = (retain - ratio) / delta
+    if not (0 <= ratio <= 1 and 0 <= fraction < 1):
+        raise ValueError("S25 化验对应的水相分率不可用于有限非负 K 的反演")
+    return oil * fraction / (water * (1 - fraction))
+
+
+def _invert(row):
+    case = _case(row)
+    observed = row["observed"]
+    try:
+        efficiency = _efficiency(simulate(case), observed["s14_soap_ppm"])
+        case["soap_efficiency"] = efficiency
+        partition = _partition(simulate(case), observed[PRODUCT_SOAP])
+    except (ValueError, TypeError, KeyError) as err:
+        raise ValueError("{} 反演失败，{}".format(row["date"], err)) from err
+    return dict(date=row["date"], lab_row=row["lab_row"],
+                soap_efficiency=efficiency, soap_partition=partition)
+
+
+def _project(result):
+    """输出浓度为 % 或 ppm，各键按物流号与分析指标拼接。"""
+    values = {}
+    for key in METRICS:
+        stream, field = key.split("_", 1)
+        values[key] = result["streams"][stream.upper()][field]
+    return values
+
+
+def _predict(row, parameters):
+    case = _case(row)
+    corrected = simulate(dict(case, **parameters))
+    feed = _case(row, feed_only=True)
+    return dict(
+        date=row["date"], lab_row=row["lab_row"], feed_ffa_pct=feed["ffa_pct"],
+        observed={key: row["observed"][key] for key in METRICS},
+        original=_project(simulate(case)), calibrated=_project(corrected),
+        feed_only_original=_project(simulate(feed)),
+        feed_only_calibrated=_project(simulate(dict(feed, **parameters))),
+        actual_excess_pct=corrected["lye"]["actual_excess_pct"],
+        ffa_limited=corrected["reaction"]["ffa_limited"],
+    )
+
+
+def _score(predictions, route, metric):
+    """式 5-52。误差取预测减实测。各指标分别剔除缺测项，空组不报告零误差。"""
+    differences = [r[route][metric] - r["observed"][metric] for r in predictions
+                   if r["observed"][metric] is not None]
+    n = len(differences)
+    unit = "ppm" if metric.endswith("_ppm") else "pp"
+    if not all(isfinite(x) for x in differences):
+        raise ValueError(metric + " 出现非有限误差")
+    return dict(n=n, unit=unit, mae=fsum(map(abs, differences)) / n if n else None,
+                bias=fsum(differences) / n if n else None,
+                rmse=sqrt(fsum(x * x for x in differences) / n) if n else None)
+
+
+def _evaluate(rows, excluded, parameters):
+    predictions = [_predict(row, parameters) for row in rows]
+    report = {route: {key: _score(predictions, route, key) for key in METRICS}
+              for route in ROUTES}
+    initial = len(rows) + len(excluded)
+    ffa = [row["feed"]["ffa_pct"] for row in rows]
+    report.update(
+        initial=initial, selected=len(rows), excluded=excluded,
+        complete=initial - sum(r["reason"] == "incomplete" for r in excluded),
+        feed_ffa_range_pct=[min(ffa), max(ffa)] if ffa else None,
+        above_90_c=sum(r["operation"]["separator_temp_c"] > 90 for r in rows),
+        predictions=predictions,
+    )
+    return report
+
+
+def _diagnostics(training, holdout, extra, parameters):
+    """仅描述留出集，进料分界值由训练集确定。"""
+    cutoff = training["feed_ffa_range_pct"][1]
+    rows = holdout["predictions"]
+    comparable = [r for r in rows if r["observed"][PRODUCT_SOAP] is not None]
+    high = [r for r in rows if r["feed_ffa_pct"] > cutoff]
+    other = [r for r in rows if r["feed_ffa_pct"] <= cutoff]
+    # 另对 8 月有齐全 PV、但未通过运行筛选的窗口做实投回放，训练组不扩充。
+    complete = list(rows)
+    for row in extra:
+        case = _case(row)
+        complete.append(dict(observed=row["observed"], original=_project(simulate(case)),
+                             calibrated=_project(simulate(dict(case, **parameters)))))
+    return dict(
+        all_complete={route: _score(complete, route, PRODUCT_SOAP)
+                      for route in ("original", "calibrated")},
+        training_ffa_max_pct=cutoff,
+        above_training_ffa=_score(high, "calibrated", PRODUCT_SOAP),
+        at_or_below_training_ffa=_score(other, "calibrated", PRODUCT_SOAP),
+        soap_comparison_n=len(comparable),
+        above_80_ppm={route: sum(r[route][PRODUCT_SOAP] > 80 for r in comparable)
+                      for route in ("observed", "original", "calibrated")},
+        overestimated={route: sum(r[route][PRODUCT_SOAP] > r["observed"][PRODUCT_SOAP]
+                                  for r in comparable) for route in ("original", "calibrated")},
+        negative_excess=sum(r["actual_excess_pct"] < 0 for r in rows),
+        ffa_limited=sum(r["ffa_limited"] for r in rows),
+    )
+
+
+def calibrate(rows):
+    """读取 windows.json 解码后的记录列表，返回可序列化的参数、预测与误差报告。
+
+    遇到物理不可行的反演时报出时刻，不按化验误差删除训练行。
+    训练与留出集的前向计算仅使用训练集两项中位数或模型原值。
+    """
+    selected, excluded, extra = _screen(rows)
+    inversions = [_invert(row) for row in selected["training"]]
+    parameters = {key: median(r[key] for r in inversions)
+                  for key in ("soap_efficiency", "soap_partition")}
+    training = _evaluate(selected["training"], excluded["training"], parameters)
+    holdout = _evaluate(selected["holdout"], excluded["holdout"], parameters)
+    return dict(parameters=parameters, training=training, holdout=holdout,
+                inversions=inversions, diagnostics=_diagnostics(training, holdout, extra, parameters))

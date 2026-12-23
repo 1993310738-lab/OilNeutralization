@@ -2,7 +2,7 @@
 
 from .model import simulate
 
-DISTURBANCES = {"feed_t_h", "feed_temp_c", "ffa_pct", "phosphorus_ppm",
+DISTURBANCES = {"feed_t_h", "feed_temp_c", "ffa_pct", "phosphorus_ppm", "nano_current_a",
                 "moisture_pct", "impurities_pct"}
 CONTROLS = {"acid_excess_pct", "excess_naoh_pct", "working_pct", "reaction_temp_c",
             "separator_temp_c", "wash_water_pct", "citric_kg_t", "preheat_temp_c"}
@@ -33,7 +33,9 @@ def evaluate_plan(base: dict, scenarios: list) -> list:
         r = simulate(case)
         product = r["streams"]["S25"]
         y = {k: product[k] for k in ("ffa_pct", "soap_ppm", "phosphorus_ppm", "moisture_pct")}
-        y.update(yield_pct=r["summary"]["yield_pct"], pure_naoh_kg_h=r["lye"]["pure_naoh_kg_h"],
+        y.update(ffa_conversion=r["reaction"]["ffa_conversion"],
+                 mixing_factor=(r["reaction"]["cstr"] or {}).get("mixing_factor"),
+                 yield_pct=r["summary"]["yield_pct"], pure_naoh_kg_h=r["lye"]["pure_naoh_kg_h"],
                  steam_2516_kg_h=r["drying"]["steam_kg_h"])
         results.append({"u": dict(u), "d": dict(d), "y": y, "warnings": r["warnings"],
                         "ffa_limited": r["reaction"]["ffa_limited"],

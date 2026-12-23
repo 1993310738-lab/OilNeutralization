@@ -2,7 +2,21 @@
 
 从加酸前 S1 进油算到 S25 中和油。计入 S15 湿皂脚、S23 净废水和 S26 蒸出水，洗涤酸用柠檬酸，无回用。项目可以离线运行。Python 3.6.5、3.12.14 已测试，运行与测试仅用标准库。
 
-**先读结果边界**　主例按干基中性油 39.64%、5% 无水基柠檬酸液 1.50 kg/t 的情景计算。两套分离参数对残皂的预测有明显差异。8 月 19 个窗口修正后残皂平均绝对误差仍为 45.68 ppm，跨罐存量尚未核实。请用于离线研究，不可直接作为现场投药指令或验收依据。项目含本地运行与化验摘要，外发前请核对数据授权。
+**0.2.0 更新**　[中和工段 FFA 机理模型更新说明](docs/中和工段FFA机理模型更新说明.docx) 介绍了新版单罐 CSTR、综合混合强度、算例及留出验证。运行 `python read_model.py --history` 查看耗碱顺序、模型结果和历史对照。旧阶段报告仍对应 0.1.0。
+
+**先读结果边界**　主例按干基中性油 39.64%、5% 无水基柠檬酸液 1.50 kg/t 的情景计算。混合指数及余碱响应尚未独立标定。8 月全月 19 个窗口包含路线不确定的工况，两项分离参数修正后 S25 残皂平均绝对误差为 47.68 ppm。跨罐存量尚未核实。请用于离线研究，不可直接作为现场投药指令或验收依据。项目含本地运行与化验摘要，外发前请核对数据授权。
+
+## 先找到输入和输出
+
+| 用途 | 修改或读取的输入 | 运行入口 | 中文结果 |
+|---|---|---|---|
+| 只给脱胶油性质和产量，按默认配方试算 | [进料算例](examples/feed.json) | [run_example.py](run_example.py) | [仅进料预测](results/中文/仅进料预测.json) |
+| 按现场投料量复算并查看分步耗碱 | [实投算例](examples/replay.json) | [read_model.py](read_model.py) | [实际投料回放](results/中文/实际投料回放.json) |
+| 批量生成三种场景和历史验证 | [实投算例](examples/replay.json)、[进料算例](examples/feed.json)、[历史时段](data/windows.json) | [reproduce.py](reproduce.py) | [物流与组分表](results/中文/各股物流与组分.csv)、[历史验证](results/中文/历史工况验证.csv)、[单因素敏感性](results/中文/单因素敏感性.csv) |
+
+上面两个单次入口会覆盖对应的中文结果。汇总表在运行批量入口时刷新。控制台和 [中文结果目录](results/中文) 使用实际物料名称，代码内部仍以物流编号计算。中文 JSON 中标注“分率”的值乘 100 后才是百分数。每次输入只改算例，数值字段和单位在 [parameters.py](neutralization/parameters.py) 中统一定义。
+
+[反应基准配置](neutralization/ffa_reference.json) 固定保存一组标定参考条件，与当前算例独立。5 月 4 日的进油量和电流来自点位，其余物料量来自计算，97% 是待标定的参考假设。用该组条件反算的综合传质系数约为 650.584 min⁻¹。日常更换投料不用改基准，换基准时须成组更新并重启程序。直接输入传质系数将跳过反算。
 
 ## 从一个例子开始
 
@@ -13,7 +27,7 @@ Set-Location -LiteralPath 'F:\模拟软件建模\OilNeutralization'
 python run_example.py
 ```
 
-这个例子只给进料，按默认配方预测得率 97.82791%。要复核阶段 5 的实投主例，用 [replay.json](examples/replay.json)，对应得率 97.82137%。二者给液量和温度不同。
+这个例子只给进料，按默认配方预测得率 97.82993%。要复核阶段 5 的实投主例，用 [replay.json](examples/replay.json)，对应得率 97.82137%。二者给液量和温度不同。
 
 ```powershell
 python -m neutralization run examples/replay.json -o results/local/my_run.json
@@ -23,7 +37,7 @@ python -m neutralization parameters -o results/local/fields.json
 python -m unittest discover -s tests -v
 ```
 
-命令中的 `-o` 可省略，此时打印 JSON。给出路径时会覆盖该输出文件。使用 [reproduce.py](reproduce.py) 重建 results 中的基准文件及 docs/parameters.json。自定义试验放在 results/local 或另外的目录。重跑不会覆盖原始 Excel、输入示例或阶段报告。
+命令中的 `-o` 可省略，此时打印 JSON。默认以中文显示，加 `--raw` 导出原始程序字段。Python 字典接口 `simulate(case)` 保持兼容，可用 `from neutralization.display import chinese` 后调用 `chinese(simulate(case))` 取得中文副本。给出路径时会覆盖该输出文件。使用 [reproduce.py](reproduce.py) 重建 results 中的中文结果和原始基准文件及 docs/parameters.json。自定义试验放在 results/local 或另外的目录。重跑不会覆盖原始 Excel、输入示例或阶段报告。
 
 ## 直接调用字典接口
 
@@ -44,6 +58,28 @@ print(r["streams"]["S15"]["components_kg_h"]["TAG"])
 print(r["balance"]["relative_error_pct"], r["warnings"])
 ```
 
+### 如何读新版 FFA 反应
+
+默认 `ffa_model="cstr"`。在 S11 扣除磷酸第一步和磷脂酸的耗碱，`solve_ffa_cstr()` 用余碱、碱油体积比和混合倍率求转化率，`consume()` 只结算一次。`reaction.ffa_conversion` 是本次结果，`reaction.cstr` 内含求解过程。稳态工况之间不继承状态。
+
+```python
+from read_model import read_json
+from neutralization import simulate
+
+case = read_json("examples/replay.json")
+for current in (95, 118.31384699046615, 135):
+    rx = simulate(dict(case, nano_current_a=current))["reaction"]
+    print(current, rx["cstr"]["mixing_factor"], rx["ffa_conversion"])
+case.pop("nano_current_a")
+print(simulate(dict(case, mixing_factor=1.0))["reaction"]["cstr"])
+print(simulate(dict(case, ffa_model="legacy"))["reaction"]["ffa_conversion"])
+```
+
+- `nano_current_a` 是 MX2506A 正常投运的正电流，按单位进油量相对 2026 年 5 月 4 日主例归一。固定罐搅拌并入基准。电流指数 `mixing_exponent` 暂取 0.30。单点压力不参与计算。直接给正的 `mixing_factor` 可试算等效强度，不能同时给电流。两项都缺时倍率取 1。关闭纳米中和、切换双罐不在此模型范围内。
+- 旧输入 `ffa_conversion` 在新版只用于反算参考传质系数。也可直接指定 `ffa_k_mix_ref_min`，这时请省略参考转化率。改变 `ffa_kb_kmol_m3` 不会同时重算参考系数。默认值 0.05 kmol/m³ 待标定。旧算法需指定 `ffa_model="legacy"`，这时 `reaction.cstr` 为 null。
+- `ffa_limited` 表示可用碱低于饱和供碱极限需要的量，零碱且有接触和 FFA 时也为真。该指标为假时，余碱浓度仍会影响实际转化率。饱和极限不等于 100%。
+- [主线对照](results/ffa_comparison.json) 只用 8 月 17 日前有电流的 60 个入选时段。按旧版、固定混合倍率、新版电流估计三条路径比较，均使用原始分离参数。8 月 6 个留出时段的 S14 FFA 平均绝对误差依次为 0.06088、0.06850、0.06928 个百分点。电流估计尚未表现出独立精度收益。
+
 ### 修改工况
 
 - `feed_t_h` 是实际设备进油负荷。先按实际负荷运行，再从 `summary.consumption_kg_t` 取每吨单耗。填成 1 t/h 会改变离心分离效率和乳液负荷。历史筛选区间为 25–40 t/h。
@@ -61,11 +97,11 @@ print(r["balance"]["relative_error_pct"], r["warnings"])
 
 | 入口 | 内容 |
 |---|---|
-| [阶段 6 报告](docs/阶段6_敏感性与模型扩展.html) | 原参数与候选参数的五因素扫描、校准方法和适用限制 |
+| [阶段 6 报告](docs/阶段6_敏感性与模型扩展.html) | 旧版五因素扫描、校准方法和适用限制 |
 | [仅进料](examples/feed.json) · [实投](examples/replay.json) · [候选](examples/candidate.json) | 候选示例使用训练中位数，不替换全局初值 |
 | [主例 JSON](results/replay.json) | 反应、分离、干燥、每股物流、总量与告警 |
 | [物流表](results/streams.csv) | 三个场景各 29 股，组分列为 kg/h，零流量浓度留空 |
-| [敏感性表](results/sensitivity.csv) | 两版参数各 5 个因素，每个取 5 点，另含固定投碱 FFA 对照 |
+| [敏感性表](results/sensitivity.csv) | 两套分离参数各 6 个因素，每个取 5 点，含混合倍率扫描及额外的固定投碱 FFA 对照 |
 | [验证表](results/validation.csv) · [反演详情](results/calibration.json) | 每个入选窗口的化验和四条预测路径，含 5–7 月和 8 月分组 |
 | [数据说明](data/README.md) | 历史数据来源、时标、筛选与字段含义 |
 
@@ -80,6 +116,7 @@ print(r["balance"]["relative_error_pct"], r["warnings"])
 | 参数、单位、互斥关系 | [parameters.py](neutralization/parameters.py) | FIELDS 和 resolve，同步生成参数索引 |
 | 分子式与化学计量 | [chemistry.py](neutralization/chemistry.py) | COUNTS、原子量、酰基守恒和新物种分相 |
 | 进料、酸解、配碱、反应 | [reaction.py](neutralization/reaction.py) | 分步耗碱、TAG 与磷脂皂化、水和钠 |
+| 单罐 FFA 中和 | [cstr.py](neutralization/cstr.py) | 余碱、综合混合倍率、计量上限及二分残差 |
 | 脱皂、夹油、柠檬酸洗 | [separation.py](neutralization/separation.py) | 分率边界、湿基干基换算、反求水分 |
 | 干燥与热量 | [drying.py](neutralization/drying.py) | 物性基准、有效焓差、供热与散热 |
 | 编排、守恒、得率 | [model.py](neutralization/model.py) · [balance.py](neutralization/balance.py) | 边界股及各单元、湿基与 TAG 分母 |

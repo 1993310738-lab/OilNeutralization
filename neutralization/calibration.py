@@ -69,10 +69,15 @@ def _screen(rows):
     return selected, excluded, complete_holdout
 
 
-def _case(row, feed_only=False):
+def _case(row, feed_only=False, ffa_model="cstr"):
     case = {key: row["feed"][key] for key in FEED}
+    case["ffa_model"] = ffa_model
     if not feed_only:
         case.update({key: row["operation"][key] for key in OPERATION})
+        # 纳米中和设备稳态电流，A，缺测时使用参考混合倍率
+        current = row["operation"].get("nano_current_a")
+        if current is not None and ffa_model == "cstr":
+            case["nano_current_a"] = current
     return case
 
 
@@ -82,13 +87,14 @@ def _efficiency(result, measured_ppm):
     feed = result["streams"]["S13"]
     soap = feed["components_kg_h"]["NaA"]               # S，kg/h
     load = primary["load_factor"]                         # Λ，无量纲
-    c = 1 / (1 - result["inputs"]["foots_oil_pct"] / 100)
-    h = measured_ppm * 1e-6
+    c = 1 / (1 - result["inputs"]["foots_oil_pct"] / 100)  # 按干基含油率估算的干物质放大倍数
+    h = measured_ppm * 1e-6  # 实测脱皂油残皂质量分数
     if not (soap > 0 and load > 0 and 0 <= h < 1 and abs(1 - h * c) > 1e-12):
         raise ValueError("脱皂反演缺少正皂量、正负荷或有效的 S14 浓度")
+    # 扣除皂后的非油干物质量，kg/h
     dry = primary["dry_non_oil_kg_h"] - soap * primary["soap_efficiency"]
     base = feed["mass_kg_h"] - primary["moisture_kg_h"] - c * dry
-    actual = (soap - h * base) / (soap * (1 - h * c))
+    actual = (soap - h * base) / (soap * (1 - h * c))  # 反演出的实际皂重相分率
     if not 0 <= actual <= 1:
         raise ValueError("S14 化验对应的实际皂重相分率超出 0–1")
     return 1 - (1 - actual) ** (1 / load)
@@ -104,18 +110,18 @@ def _partition(result, measured_ppm):
     oil, water = wash["oil_carrier_kg_h"], wash["water_carrier_kg_h"]
     retain = 1 - result["inputs"]["wash_oil_loss"]
     delta = retain - wash["water_carry"]
-    h = measured_ppm * 1e-6
+    h = measured_ppm * 1e-6  # 实测中和油残皂质量分数
     if not (min(soap, nonsoap, oil, water) > 0 and 0 <= h < 1 and abs(delta) > 1e-12):
         raise ValueError("水洗反演缺少正载体、正皂量、有效的分流差或 S25 浓度")
     ratio = h * nonsoap / ((1 - h) * soap)
-    fraction = (retain - ratio) / delta
+    fraction = (retain - ratio) / delta  # 夹带前的皂水相分率
     if not (0 <= ratio <= 1 and 0 <= fraction < 1):
         raise ValueError("S25 化验对应的水相分率不可用于有限非负 K 的反演")
     return oil * fraction / (water * (1 - fraction))
 
 
-def _invert(row):
-    case = _case(row)
+def _invert(row, ffa_model):
+    case = _case(row, ffa_model=ffa_model)
     observed = row["observed"]
     try:
         efficiency = _efficiency(simulate(case), observed["s14_soap_ppm"])
@@ -136,10 +142,11 @@ def _project(result):
     return values
 
 
-def _predict(row, parameters):
-    case = _case(row)
+def _predict(row, parameters, ffa_model):
+    case = _case(row, ffa_model=ffa_model)
     corrected = simulate(dict(case, **parameters))
-    feed = _case(row, feed_only=True)
+    feed = _case(row, feed_only=True, ffa_model=ffa_model)
+    cstr = corrected["reaction"]["cstr"] or {}
     return dict(
         date=row["date"], lab_row=row["lab_row"], feed_ffa_pct=feed["ffa_pct"],
         observed={key: row["observed"][key] for key in METRICS},
@@ -147,6 +154,9 @@ def _predict(row, parameters):
         feed_only_original=_project(simulate(feed)),
         feed_only_calibrated=_project(simulate(dict(feed, **parameters))),
         actual_excess_pct=corrected["lye"]["actual_excess_pct"],
+        nano_current_a=case.get("nano_current_a"),
+        mixing_source=cstr.get("mixing_source"), mixing_factor=cstr.get("mixing_factor"),
+        ffa_conversion=corrected["reaction"]["ffa_conversion"],
         ffa_limited=corrected["reaction"]["ffa_limited"],
     )
 
@@ -164,8 +174,8 @@ def _score(predictions, route, metric):
                 rmse=sqrt(fsum(x * x for x in differences) / n) if n else None)
 
 
-def _evaluate(rows, excluded, parameters):
-    predictions = [_predict(row, parameters) for row in rows]
+def _evaluate(rows, excluded, parameters, ffa_model):
+    predictions = [_predict(row, parameters, ffa_model) for row in rows]
     report = {route: {key: _score(predictions, route, key) for key in METRICS}
               for route in ROUTES}
     initial = len(rows) + len(excluded)
@@ -180,7 +190,7 @@ def _evaluate(rows, excluded, parameters):
     return report
 
 
-def _diagnostics(training, holdout, extra, parameters):
+def _diagnostics(training, holdout, extra, parameters, ffa_model):
     """仅描述留出集，进料分界值由训练集确定。"""
     cutoff = training["feed_ffa_range_pct"][1]
     rows = holdout["predictions"]
@@ -190,7 +200,7 @@ def _diagnostics(training, holdout, extra, parameters):
     # 另对 8 月有齐全 PV、但未通过运行筛选的窗口做实投回放，训练组不扩充。
     complete = list(rows)
     for row in extra:
-        case = _case(row)
+        case = _case(row, ffa_model=ffa_model)
         complete.append(dict(observed=row["observed"], original=_project(simulate(case)),
                              calibrated=_project(simulate(dict(case, **parameters)))))
     return dict(
@@ -209,17 +219,58 @@ def _diagnostics(training, holdout, extra, parameters):
     )
 
 
-def calibrate(rows):
+def calibrate(rows, ffa_model="cstr"):
     """读取 windows.json 解码后的记录列表，返回可序列化的参数、预测与误差报告。
 
     遇到物理不可行的反演时报出时刻，不按化验误差删除训练行。
     训练与留出集的前向计算仅使用训练集两项中位数或模型原值。
     """
     selected, excluded, extra = _screen(rows)
-    inversions = [_invert(row) for row in selected["training"]]
+    inversions = [_invert(row, ffa_model) for row in selected["training"]]
     parameters = {key: median(r[key] for r in inversions)
                   for key in ("soap_efficiency", "soap_partition")}
-    training = _evaluate(selected["training"], excluded["training"], parameters)
-    holdout = _evaluate(selected["holdout"], excluded["holdout"], parameters)
-    return dict(parameters=parameters, training=training, holdout=holdout,
-                inversions=inversions, diagnostics=_diagnostics(training, holdout, extra, parameters))
+    training = _evaluate(selected["training"], excluded["training"], parameters, ffa_model)
+    holdout = _evaluate(selected["holdout"], excluded["holdout"], parameters, ffa_model)
+    return dict(ffa_model=ffa_model, parameters=parameters, training=training, holdout=holdout,
+                inversions=inversions,
+                diagnostics=_diagnostics(training, holdout, extra, parameters, ffa_model))
+
+
+def compare_ffa(rows):
+    """只比有主线电流的同一批实投窗口。三条路径固定同一套原始分离参数。
+
+    出口化验只在预测完成后参与误差统计，不反演反应或分离参数。
+    """
+    selected, _, _ = _screen(rows)
+    samples = []
+    metrics = ("s14_ffa_pct", "s14_soap_ppm", "s25_soap_ppm")
+    for group, items in selected.items():
+        for row in items:
+            case = _case(row)
+            if "nano_current_a" not in case:
+                continue
+            r = simulate(case)
+            c = r["reaction"]["cstr"]
+            fixed = dict(case)
+            del fixed["nano_current_a"]
+            previous = simulate(dict(fixed, ffa_model="legacy"))
+            # 同一剂量与顺序下，移除动力学限制。只用作化学计量对照。
+            upper = simulate(dict(fixed, ffa_model="legacy", ffa_conversion=1.0))
+            samples.append(dict(
+                date=row["date"], group=group, nano_current_a=case["nano_current_a"],
+                mixing_factor=c["mixing_factor"], working_pct=r["lye"]["working_pct"],
+                ffa_conversion=r["reaction"]["ffa_conversion"],
+                stoich_ceiling=c["stoich_ceiling"],
+                stoich_s14_ffa_pct=upper["streams"]["S14"]["ffa_pct"],
+                cstr_residual=c["residual"],
+                legacy_conversion=previous["reaction"]["ffa_conversion"],
+                mass_error_pct=r["balance"]["relative_error_pct"],
+                observed={key: row["observed"][key] for key in metrics},
+                legacy=_project(previous), fixed_mixing=_project(simulate(fixed)), cstr=_project(r)))
+    summary = {}
+    for group in ("training", "holdout", "all"):
+        subset = [s for s in samples if group == "all" or s["group"] == group]
+        summary[group] = {
+            route: {metric: _score(subset, route, metric) for metric in metrics}
+            for route in ("legacy", "fixed_mixing", "cstr")}
+    return dict(summary=summary, samples=samples)

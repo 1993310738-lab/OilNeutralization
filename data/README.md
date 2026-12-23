@@ -17,7 +17,7 @@ print(report["parameters"])
 print(report["holdout"]["calibrated"]["s25_soap_ppm"])
 ```
 
-输出的两项候选参数应约为 0.97975009 和 51.28563。8 月入选窗口的实投回放中，成品残皂 MAE 应约为 45.68 ppm。单元测试同时覆盖原参数、仅进料路径、反演可行性、留出集隔离和缺测处理。
+用 [当前版本回放结果](../results/calibration.json) 核对两项候选参数和 8 月留出误差。单元测试同时覆盖原参数、仅进料路径、反演可行性、留出集隔离和缺测处理。
 
 ## 数据来源和配对
 
@@ -25,7 +25,7 @@ print(report["holdout"]["calibrated"]["s25_soap_ppm"])
 
 - `date` 为现场采样时刻，`lab_row` 为当月品管工作表的 Excel 行号。
 - `dcs` 记录 DCS 文件名、工作表、起止行号和时间列。文件为《DATA5.1-7.15.xlsx》和《DATA107.15-9.30.xlsx》。从化验时刻起取连续 60 分钟，含起点及其后 59 个时标。逐分钟核对位号，采用 `.INTSCL` 实测值。空白、错误及 `Bad` 不计，不使用设定值，不插补。
-- `feed` 和 `operation` 分别提供进料与操作条件。测点给出窗口内有效读数的算术平均数。每个化验窗口只占一个样本。
+- `feed` 和 `operation` 分别提供进料与操作条件。除纳米中和电流采用中位数外，测点给出窗口内有效读数的算术平均数。每个化验窗口只占一个样本。
 - `observed` 保存下游现场对照。IM 表示杂质，M&V 暂按水分解释。产品化验暂与干燥后 S25 对照，采样位置和物料时延尚未核实。
 - `quality` 保留筛选所需的统计量。`min_valid_points` 是 25 个测点各自有效点数中的最小值。`minimum` 和 `std` 分别保存五个流量测点的最小值和总体标准差，单位同原测点。`feed_max_t_h` 是进油最大值，单位 t/h。
 
@@ -40,12 +40,25 @@ print(report["holdout"]["calibrated"]["s25_soap_ppm"])
 | operation | dilution_water_kg_h、wash_water_kg_h | FT2522、FT2513 | kg/h |
 | operation | acid_temp_c、separator_temp_c | TT2503、TT2512 | °C |
 | operation | wash_temp_c、preheat_temp_c | TT2514、TT2516 | °C |
+| operation | nano_current_a（选填） | AMX2506A 实测电流的小时中位数 | A |
 | observed | s14_ffa_pct、s14_soap_ppm | 品管 AK、AL | 油酸计 %、ppm |
 | observed | s15_moisture_pct | 品管 AM | % |
 | observed | s25_moisture_pct、s25_impurities_pct | 品管 AT、AU | % |
 | observed | s25_ffa_pct、s25_phosphorus_ppm、s25_soap_ppm | 品管 AX、AY、AZ | 油酸计 %、mg P/kg、ppm |
 
-上述 10 个测点之外，另检查 LT2505、FT2505、PT2515、SOAP2515、TT2519、FT2515、LT2514、FT2514、PT2512、PT2517A、TT2517B、LT2517A、LT2517B、FT2602 和 FT2524 的有效点数。数据集只保留重做筛选和验证所需的汇总值。核查单个分钟读数仍需回查原工作簿。
+除电流外，上述 10 个 DCS 测点与 LT2505、FT2505、PT2515、SOAP2515、TT2519、FT2515、LT2514、FT2514、PT2512、PT2517A、TT2517B、LT2517A、LT2517B、FT2602 和 FT2524 共同参与 25 点位完整性检查。数据集只保留重做筛选和验证所需的汇总值。核查单个分钟读数仍需回查原工作簿。
+
+### 纳米中和电流的来源与重建
+
+先按下节规则筛选 93 个时段，再对 73 个入选时段中早于 2026 年 8 月 17 日的 60 个主路线候选时段配对电流，包含训练组 54 个和留出组 6 个。8 月 17 日起的 13 个入选时段因设备路线不确定而保留原记录，不填电流。候选日期只用于划定比较范围，不能证明当时的阀位。缺少此字段不等于设备电流为零。
+
+来源为《纳米中和点位_处理后.xlsx》的 Sheet2，按 A 列 Timestamp 精确配对 B 列 `YKO-GO-OT147CD.AMX2506A.INTSCL`。每小时从化验时刻起连续 60 个唯一分钟值均应为正且有限，排除负值缺测标记。当前 60 个候选小时均配齐，小时中位数为 81.25–140.24 A。电流只表示相对负荷，不具有功率单位。C 列压力未参与计算。
+
+如需从现场原表核查配对，可在装有 openpyxl 的环境中，从项目根目录运行以下命令。默认只报告差异，加 `--write` 才会更新候选时段的 `operation.nano_current_a`。缺测、重复时标或位号不符时工具停止，不写回文件。日常仿真和验证无需这个依赖。
+
+```powershell
+python tools/attach_nano_current.py 'E:\3研二\益海嘉里\3数据分析\纳米中和\纳米中和点位_处理后.xlsx'
+```
 
 ## 运行筛选
 

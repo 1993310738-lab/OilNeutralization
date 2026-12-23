@@ -1,9 +1,17 @@
 """统一管理输入名称、单位、模型初值和边界。前端、CLI 与标定共用。"""
 
+import json
+from pathlib import Path
 from math import isfinite
 from collections import namedtuple
 
 from .chemistry import AV_TO_FFA
+
+# 基准与本次操作输入分开。只在导入时读取一次，单次 simulate 可覆盖各基准字段。
+_REFERENCE = json.loads(Path(__file__).with_name("ffa_reference.json").read_text(encoding="utf-8-sig"))
+_OBS = _REFERENCE["实测"]
+_BAL = _REFERENCE["由参考工况物料衡算得到"]
+_ASSUMED = _REFERENCE["工程假设待标定"]
 
 Field = namedtuple("Field", "default unit label low high")
 
@@ -54,7 +62,24 @@ FIELDS = {
     "alkali_inlet_c": temp(76, "加碱前油温 S6"),
     "reaction_temp_c": temp(76, "有效反应温度，不使用离心前 TT2512"),
     "reaction_time_min": field(5, "min", "碱反应有效接触时间"),
-    "ffa_conversion": fraction(0.97, "5 min 参考 FFA 目标转化率"),
+    "ffa_model": field("cstr", "枚举", "cstr 单罐传质中和，legacy 旧时间模型"),
+    # 下面是固定的标定基准。修改当次进料、投碱量或电流时不应改动这组数据。
+    "ref_feed_t_h": field(_OBS["脱胶油进料量（t/h）"], "t/h", "参考进油量"),
+    "ref_current_a": field(_OBS["纳米中和电流中位数（A）"], "A", "参考纳米中和电流"),
+    "ref_oil_m3_h": field(_BAL["酸调理油体积流量（m³/h）"], "m³/h", "参考酸调理油体积流量"),
+    "ref_lye_m3_h": field(_BAL["工作碱液体积流量（m³/h）"], "m³/h", "参考碱液体积流量"),
+    "ref_ffa_kmol_h": field(_BAL["入口游离脂肪酸（kmol/h）"], "kmol/h", "参考入口游离脂肪酸"),
+    "ref_base_kmol_h": field(_BAL["前两步后可用氢氧化钠（kmol/h）"], "kmol/h", "参考可用氢氧化钠"),
+    "ref_time_min": field(_ASSUMED["参考接触时间（min）"], "min", "反算传质系数的参考接触时间"),
+    "ref_kb_kmol_m3": field(_ASSUMED["参考余碱半饱和浓度（kmol/m³）"], "kmol/m³", "反算用余碱半饱和浓度"),
+    "ffa_conversion": fraction(_ASSUMED["参考中和转化率（分率）"], "参考中和转化率，单罐模型仅用于反算传质系数"),
+    # 本次工况可以单独改变传质系数、供碱响应或混合条件。
+    "ffa_k_mix_ref_min": field(None, "min⁻¹", "参考综合传质系数，省略则由参考转化率反算"),
+    "ffa_kb_kmol_m3": field(_ASSUMED["参考余碱半饱和浓度（kmol/m³）"], "kmol/m³", "余碱半饱和浓度，默认-待标定"),
+    "oil_density_kg_m3": field(880, "kg/m³", "S6 油相参考密度，默认-待标定"),
+    "nano_current_a": field(None, "A", "正常投运 MX2506A 的电流，中位数或稳态值"),
+    "mixing_factor": field(None, "1", "直接给综合混合倍率，和电流二选一，均缺时取 1"),
+    "mixing_exponent": field(0.30, "1", "单位进油负荷的相对电流指数，默认-待标定"),
     "ester_conversion": fraction(0.01, "可及磷脂酯键目标转化率"),
     "tag_conversion": fraction(0.0001, "参考状态的 TAG 转化率"),
     "tag_temp_factor_k": field(2500, "K", "副皂化经验温度系数"),
@@ -106,7 +131,10 @@ FIELDS = {
 }
 
 REQUIRED = ("feed_t_h", "phosphorus_ppm", "moisture_pct", "impurities_pct")
-POSITIVE = ("feed_t_h", "acid_pct", "stock_pct", "working_pct", "lye_density_kg_m3",
+POSITIVE = ("ref_feed_t_h", "ref_current_a", "ref_oil_m3_h", "ref_lye_m3_h",
+            "ref_ffa_kmol_h", "ref_base_kmol_h", "ref_time_min", "ref_kb_kmol_m3",
+            "feed_t_h", "acid_pct", "stock_pct", "working_pct", "lye_density_kg_m3",
+            "oil_density_kg_m3", "ffa_kb_kmol_m3", "mixing_factor", "nano_current_a",
             "dryer_pressure_kpa", "vapor_enthalpy_kj_kg", "dry_cp", "water_cp",
             "steam_delta_h_kj_kg", "heating_efficiency")
 
@@ -130,7 +158,10 @@ def resolve(case: dict) -> dict:
     p = {}
     for key, spec in FIELDS.items():
         x = case.get(key, spec.default)
-        if key == "foots_basis":
+        if key == "ffa_model":
+            if x not in ("cstr", "legacy"):
+                raise ValueError("ffa_model 仅支持 cstr / legacy")
+        elif key == "foots_basis":
             if x not in ("dry", "wet", "entrainment"):
                 raise ValueError("foots_basis 仅支持 dry / wet / entrainment")
         elif x is None:
@@ -140,6 +171,13 @@ def resolve(case: dict) -> dict:
             _check_number(key, x, spec)
         p[key] = x
 
+    if p["ffa_model"] == "cstr":
+        if p["ffa_conversion"] == 1:
+            raise ValueError("有限传质不能以 100% 为参考，计量上限检查请使用 legacy")
+        if p["ffa_k_mix_ref_min"] is not None and "ffa_conversion" in case:
+            raise ValueError("直接给传质系数与给参考转化率只能选一项")
+        if p["nano_current_a"] is not None and p["mixing_factor"] is not None:
+            raise ValueError("nano_current_a 与 mixing_factor 不可同时指定")
     if p["acid_value"] is not None:
         av = p["acid_value"] - p["other_acid_value"]
         if av < 0:

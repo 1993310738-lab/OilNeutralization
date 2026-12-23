@@ -16,7 +16,7 @@ def simulate(case: dict) -> dict:
     # 参数补全、单位及合理性检查
     # p:完整的输入参数集合	反应温度、碱浓度、参考转化率
     p = resolve(case)
-    warnings = []
+    warnings = []  # 本工况的缺省条件、外推与约束提示
     if not 25 <= p["feed_t_h"] <= 40:
         warnings.append("进料超出历史筛选区间 25–40 t/h，脱皂负荷修正属于外推。"
                         "每吨指标请按实际负荷求解后折算。")
@@ -57,6 +57,7 @@ def simulate(case: dict) -> dict:
         18: p["wash_temp_c"], 19: p["wash_temp_c"], 24: p["preheat_temp_c"],
         25: drying["outlet_temp_c"],
     }
+    # 以物流编号索引完整组分和化验指标，中文名称见 display.py
     streams = {"S" + str(i): describe(s[i], temperatures.get(i)) for i in range(1, 30)}
 
     # result

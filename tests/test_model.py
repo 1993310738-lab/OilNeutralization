@@ -41,8 +41,11 @@ class ModelTest(unittest.TestCase):
 
     def test_feed_only_and_independent_state(self):
         result = simulate(self.feed)
-        self.assertAlmostEqual(result["summary"]["yield_pct"], 97.8279135, places=6)
-        self.assertAlmostEqual(result["streams"]["S25"]["soap_ppm"], 23.105825, places=5)
+        old = simulate(dict(self.feed, ffa_model="legacy"))
+        self.assertAlmostEqual(old["summary"]["yield_pct"], 97.8279135, places=6)
+        self.assertAlmostEqual(old["streams"]["S25"]["soap_ppm"], 23.105825, places=5)
+        self.assertAlmostEqual(result["summary"]["yield_pct"], 97.82993343, places=6)
+        self.assertAlmostEqual(result["streams"]["S25"]["soap_ppm"], 23.195284, places=5)
         result["streams"]["S1"]["components_kg_h"]["W"] = 0
         self.assertGreater(result["streams"]["S2"]["components_kg_h"]["W"], 0)
         self.assertEqual(self.feed, example("feed"))
@@ -176,8 +179,13 @@ class SensitivityTest(unittest.TestCase):
                 self.assertAlmostEqual(curve["points"][2]["outputs"][name], value)
         self.assertGreater(scan["scans"]["ffa_pct"]["local_slope"]["soap_ppm"], 0)
         self.assertLess(scan["fixed_dose_ffa"]["local_slope"]["soap_ppm"], 0)
-        self.assertAlmostEqual(scan["fixed_dose_ffa"]["points"][4]["outputs"]["soap_ppm"],
+        old = sensitivity(dict(example("replay"), ffa_model="legacy"))
+        self.assertAlmostEqual(old["fixed_dose_ffa"]["points"][4]["outputs"]["soap_ppm"],
                                20.78441, places=4)
+        self.assertAlmostEqual(scan["fixed_dose_ffa"]["points"][4]["outputs"]["soap_ppm"],
+                               21.742265, places=4)
+        self.assertGreater(scan["scans"]["mixing_factor"]["local_slope"]["ffa_conversion"], 0)
+        self.assertLess(scan["scans"]["working_pct"]["local_slope"]["ffa_conversion"], 0)
 
     def test_candidate_changes_wash_limit(self):
         for case, expected in [("replay", "acid"), ("candidate", "soap")]:
@@ -199,7 +207,9 @@ class SensitivityTest(unittest.TestCase):
         case = example("replay")
         limits = sensitivity(case)["limits"]
         x = limits["fixed_dose_ffa_limit_pct"]
-        self.assertAlmostEqual(x, 0.96192436, places=7)
+        old = sensitivity(dict(case, ffa_model="legacy"))
+        self.assertAlmostEqual(old["limits"]["fixed_dose_ffa_limit_pct"], 0.96192436, places=7)
+        self.assertAlmostEqual(x, 0.95726615, places=7)
         self.assertFalse(simulate(dict(case, ffa_pct=x - 0.0001))["reaction"]["ffa_limited"])
         self.assertTrue(simulate(dict(case, ffa_pct=x + 0.0001))["reaction"]["ffa_limited"])
         threshold = limits["soap_efficiency_switch"]

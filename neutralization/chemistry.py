@@ -4,7 +4,7 @@ from math import fsum
 from typing import Dict
 
 Stream = Dict[str, float]
-""""
+"""
 TAG	中性油	三油酸甘油酯
 HA	游离脂肪酸	油酸
 NaA	钠皂	油酸钠

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .calibration import calibrate
 from .model import simulate
+from .display import chinese
 from .parameters import FIELDS
 from .sensitivity import sensitivity
 
@@ -21,6 +22,7 @@ def main():
     parser.add_argument("action", choices=("run", "sensitivity", "calibrate", "parameters"))
     parser.add_argument("input", nargs="?", type=Path, help="算例 JSON 或验证窗口 JSON")
     parser.add_argument("-o", "--output", type=Path, help="输出 JSON 文件，省略则打印")
+    parser.add_argument("--raw", action="store_true", help="保留程序接口原始字段，供脚本读取")
     args = parser.parse_args()
     if args.action != "parameters" and args.input is None:
         parser.error("必须指定输入 JSON")
@@ -32,11 +34,17 @@ def main():
         else:
             action = {"run": simulate, "sensitivity": sensitivity, "calibrate": calibrate}
             result = action[args.action](_read(args.input))
+        if not args.raw:
+            result = chinese(result, "fields" if args.action == "parameters" else "")
         text = json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(text, encoding="utf-8")
-            print("Saved " + str(args.output))
+            saved = "已保存至 " + str(args.output) + "\n"
+            if not sys.stdout.isatty() and hasattr(sys.stdout, "buffer"):
+                sys.stdout.buffer.write(saved.encode("utf-8"))
+            else:
+                sys.stdout.write(saved)
         else:
             if sys.stdout.isatty() or not hasattr(sys.stdout, "buffer"):
                 sys.stdout.write(text)

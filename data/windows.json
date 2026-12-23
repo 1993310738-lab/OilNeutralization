@@ -25,7 +25,8 @@
       "acid_temp_c": 77.14313694188992,
       "separator_temp_c": 85.18370782296793,
       "wash_temp_c": 84.03110627813246,
-      "preheat_temp_c": 94.97370043438083
+      "preheat_temp_c": 94.97370043438083,
+      "nano_current_a": 92.99711054936051
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -82,7 +83,8 @@
       "acid_temp_c": 75.87181127081469,
       "separator_temp_c": 84.95125579791201,
       "wash_temp_c": 86.9191728528453,
-      "preheat_temp_c": 94.9919917101351
+      "preheat_temp_c": 94.9919917101351,
+      "nano_current_a": 118.31384699046615
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -139,7 +141,8 @@
       "acid_temp_c": 77.48002785210653,
       "separator_temp_c": 86.11550038633189,
       "wash_temp_c": 85.34939558858193,
-      "preheat_temp_c": 94.98694165327275
+      "preheat_temp_c": 94.98694165327275,
+      "nano_current_a": 116.10617989394814
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -247,7 +250,8 @@
       "acid_temp_c": 76.96716887455744,
       "separator_temp_c": 86.17897000049511,
       "wash_temp_c": 84.42903516833175,
-      "preheat_temp_c": 94.9836348009063
+      "preheat_temp_c": 94.9836348009063,
+      "nano_current_a": 121.9624656296801
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -304,7 +308,8 @@
       "acid_temp_c": 76.15000988124521,
       "separator_temp_c": 86.0023711911946,
       "wash_temp_c": 86.28973886587386,
-      "preheat_temp_c": 94.99698995136035
+      "preheat_temp_c": 94.99698995136035,
+      "nano_current_a": 115.3042082428001
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -361,7 +366,8 @@
       "acid_temp_c": 67.47264666801397,
       "separator_temp_c": 85.22603474824572,
       "wash_temp_c": 83.83510891424376,
-      "preheat_temp_c": 95.0000095733907
+      "preheat_temp_c": 95.0000095733907,
+      "nano_current_a": 138.23726814985275
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -418,7 +424,8 @@
       "acid_temp_c": 67.26474407514712,
       "separator_temp_c": 85.09932207156477,
       "wash_temp_c": 85.35496213279839,
-      "preheat_temp_c": 94.99866346721538
+      "preheat_temp_c": 94.99866346721538,
+      "nano_current_a": 134.68106096889824
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -475,7 +482,8 @@
       "acid_temp_c": 68.57627703314454,
       "separator_temp_c": 81.60558686677057,
       "wash_temp_c": 83.58471198556168,
-      "preheat_temp_c": 94.9334130320077
+      "preheat_temp_c": 94.9334130320077,
+      "nano_current_a": 138.05085937306285
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -532,7 +540,8 @@
       "acid_temp_c": 67.62214559867473,
       "separator_temp_c": 84.65465492603447,
       "wash_temp_c": 85.3695758774663,
-      "preheat_temp_c": 94.96702060375053
+      "preheat_temp_c": 94.96702060375053,
+      "nano_current_a": 140.2407078500837
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -589,7 +598,8 @@
       "acid_temp_c": 73.71613367566606,
       "separator_temp_c": 84.51606997236182,
       "wash_temp_c": 84.34732739898803,
-      "preheat_temp_c": 94.97972786893757
+      "preheat_temp_c": 94.97972786893757,
+      "nano_current_a": 132.94873242080212
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -646,7 +656,8 @@
       "acid_temp_c": 73.8013627270547,
       "separator_temp_c": 83.0219801150922,
       "wash_temp_c": 82.141176712707,
-      "preheat_temp_c": 94.99075346686101
+      "preheat_temp_c": 94.99075346686101,
+      "nano_current_a": 132.88968439400196
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -703,7 +714,8 @@
       "acid_temp_c": 73.06607012483292,
       "separator_temp_c": 82.95850350079127,
       "wash_temp_c": 80.95375498998425,
-      "preheat_temp_c": 94.98819710869962
+      "preheat_temp_c": 94.98819710869962,
+      "nano_current_a": 132.75311701884496
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -811,7 +823,8 @@
       "acid_temp_c": 74.056455680272,
       "separator_temp_c": 84.95695476169446,
       "wash_temp_c": 83.84545901789582,
-      "preheat_temp_c": 97.9752542865773
+      "preheat_temp_c": 97.9752542865773,
+      "nano_current_a": 133.73930621473113
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -868,7 +881,8 @@
       "acid_temp_c": 71.86256154617294,
       "separator_temp_c": 84.79602391856703,
       "wash_temp_c": 83.76124182073593,
-      "preheat_temp_c": 97.9912655587541
+      "preheat_temp_c": 97.9912655587541,
+      "nano_current_a": 137.8499153451994
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -925,7 +939,8 @@
       "acid_temp_c": 73.5597770295067,
       "separator_temp_c": 84.93204890683992,
       "wash_temp_c": 83.61966076271104,
-      "preheat_temp_c": 97.97970880237408
+      "preheat_temp_c": 97.97970880237408,
+      "nano_current_a": 116.265881722793
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -1039,7 +1054,8 @@
       "acid_temp_c": 72.56095255032803,
       "separator_temp_c": 83.981614352526,
       "wash_temp_c": 82.2710398662896,
-      "preheat_temp_c": 97.99030578578046
+      "preheat_temp_c": 97.99030578578046,
+      "nano_current_a": 116.78783467039466
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -1096,7 +1112,8 @@
       "acid_temp_c": 72.38906582379714,
       "separator_temp_c": 84.01624929127865,
       "wash_temp_c": 83.27882994149695,
-      "preheat_temp_c": 97.99410797983097
+      "preheat_temp_c": 97.99410797983097,
+      "nano_current_a": 117.03309545712546
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -1153,7 +1170,8 @@
       "acid_temp_c": 75.69660160219064,
       "separator_temp_c": 85.03050151166585,
       "wash_temp_c": 83.58175120037049,
-      "preheat_temp_c": 97.96135974475183
+      "preheat_temp_c": 97.96135974475183,
+      "nano_current_a": 117.30508846603334
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -1210,7 +1228,8 @@
       "acid_temp_c": 74.00776513715779,
       "separator_temp_c": 84.9720357644488,
       "wash_temp_c": 84.8314409364752,
-      "preheat_temp_c": 97.9435694336115
+      "preheat_temp_c": 97.9435694336115,
+      "nano_current_a": 117.81779201707104
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -1267,7 +1286,8 @@
       "acid_temp_c": 74.80865072793482,
       "separator_temp_c": 84.99087271767591,
       "wash_temp_c": 85.06715570796125,
-      "preheat_temp_c": 97.96012674295343
+      "preheat_temp_c": 97.96012674295343,
+      "nano_current_a": 119.3807584682945
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -1324,7 +1344,8 @@
       "acid_temp_c": 72.19543953643878,
       "separator_temp_c": 83.74865248447556,
       "wash_temp_c": 83.8767875163166,
-      "preheat_temp_c": 97.98085826139432
+      "preheat_temp_c": 97.98085826139432,
+      "nano_current_a": 120.11341613554396
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -1381,7 +1402,8 @@
       "acid_temp_c": 73.29124562983246,
       "separator_temp_c": 83.89717501191771,
       "wash_temp_c": 84.5352081302078,
-      "preheat_temp_c": 97.94835482882335
+      "preheat_temp_c": 97.94835482882335,
+      "nano_current_a": 119.54410617798564
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -1438,7 +1460,8 @@
       "acid_temp_c": 74.45562058266562,
       "separator_temp_c": 83.98919407558083,
       "wash_temp_c": 82.94359208656435,
-      "preheat_temp_c": 98.03976052186917
+      "preheat_temp_c": 98.03976052186917,
+      "nano_current_a": 119.61518416181204
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -1495,7 +1518,8 @@
       "acid_temp_c": 82.81003949192818,
       "separator_temp_c": 87.77570238541811,
       "wash_temp_c": 86.06814212126095,
-      "preheat_temp_c": 97.97871442086374
+      "preheat_temp_c": 97.97871442086374,
+      "nano_current_a": 119.773116633296
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -1552,7 +1576,8 @@
       "acid_temp_c": 82.2727250531471,
       "separator_temp_c": 87.59118117575755,
       "wash_temp_c": 85.84565714695927,
-      "preheat_temp_c": 97.9569057899372
+      "preheat_temp_c": 97.9569057899372,
+      "nano_current_a": 119.7554110419005
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -1660,7 +1685,8 @@
       "acid_temp_c": 79.01995904576809,
       "separator_temp_c": 87.9219297341692,
       "wash_temp_c": 87.52637475696974,
-      "preheat_temp_c": 91.55887988444495
+      "preheat_temp_c": 91.55887988444495,
+      "nano_current_a": 114.92953775753264
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -1717,7 +1743,8 @@
       "acid_temp_c": 77.22453205855176,
       "separator_temp_c": 88.03413958497889,
       "wash_temp_c": 87.30190548747875,
-      "preheat_temp_c": 97.98169463001346
+      "preheat_temp_c": 97.98169463001346,
+      "nano_current_a": 117.07136080879715
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -1774,7 +1801,8 @@
       "acid_temp_c": 76.52006281025243,
       "separator_temp_c": 87.98473365528044,
       "wash_temp_c": 88.11134645881734,
-      "preheat_temp_c": 97.9961419840809
+      "preheat_temp_c": 97.9961419840809,
+      "nano_current_a": 118.48816001554951
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -1831,7 +1859,8 @@
       "acid_temp_c": 74.56260828293549,
       "separator_temp_c": 84.41788963106616,
       "wash_temp_c": 85.60644216511767,
-      "preheat_temp_c": 97.99278004056153
+      "preheat_temp_c": 97.99278004056153,
+      "nano_current_a": 117.3443863764405
     },
     "observed": {
       "s14_ffa_pct": 0.04,
@@ -1888,7 +1917,8 @@
       "acid_temp_c": 77.41891125522088,
       "separator_temp_c": 86.48807016463446,
       "wash_temp_c": 85.67399388400567,
-      "preheat_temp_c": 97.97308461267191
+      "preheat_temp_c": 97.97308461267191,
+      "nano_current_a": 116.3638530112803
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -1945,7 +1975,8 @@
       "acid_temp_c": 75.87262909974669,
       "separator_temp_c": 84.9143406985832,
       "wash_temp_c": 85.02950649265355,
-      "preheat_temp_c": 98.0015996701084
+      "preheat_temp_c": 98.0015996701084,
+      "nano_current_a": 115.27226192690435
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -2053,7 +2084,8 @@
       "acid_temp_c": 72.97795595530576,
       "separator_temp_c": 82.72890416832912,
       "wash_temp_c": 82.68633733578123,
-      "preheat_temp_c": 97.99887658810864
+      "preheat_temp_c": 97.99887658810864,
+      "nano_current_a": 116.91073799226436
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -2167,7 +2199,8 @@
       "acid_temp_c": 77.29184028561383,
       "separator_temp_c": 85.8782531926001,
       "wash_temp_c": 84.6065529401938,
-      "preheat_temp_c": 97.99826438054443
+      "preheat_temp_c": 97.99826438054443,
+      "nano_current_a": 117.49160588905215
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -2224,7 +2257,8 @@
       "acid_temp_c": 76.25708510432936,
       "separator_temp_c": 84.46576799905354,
       "wash_temp_c": 83.91338517771219,
-      "preheat_temp_c": 97.99746429068037
+      "preheat_temp_c": 97.99746429068037,
+      "nano_current_a": 118.21760091092435
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -2281,7 +2315,8 @@
       "acid_temp_c": 73.90312326765464,
       "separator_temp_c": 84.05858216795508,
       "wash_temp_c": 83.31422796200302,
-      "preheat_temp_c": 97.9817512690788
+      "preheat_temp_c": 97.9817512690788,
+      "nano_current_a": 117.90623371861875
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -2338,7 +2373,8 @@
       "acid_temp_c": 75.97730732824033,
       "separator_temp_c": 85.0663361252402,
       "wash_temp_c": 84.8047632678339,
-      "preheat_temp_c": 97.99019936950256
+      "preheat_temp_c": 97.99019936950256,
+      "nano_current_a": 117.24357610568404
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -2452,7 +2488,8 @@
       "acid_temp_c": 76.38597232240718,
       "separator_temp_c": 84.78577706815364,
       "wash_temp_c": 84.48676727747758,
-      "preheat_temp_c": 97.9839165461948
+      "preheat_temp_c": 97.9839165461948,
+      "nano_current_a": 119.54842053353785
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -2509,7 +2546,8 @@
       "acid_temp_c": 80.24554914873248,
       "separator_temp_c": 87.45147268037933,
       "wash_temp_c": 86.5334655744111,
-      "preheat_temp_c": 97.99966857583883
+      "preheat_temp_c": 97.99966857583883,
+      "nano_current_a": 118.20522055216135
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -2566,7 +2604,8 @@
       "acid_temp_c": 79.82968507801803,
       "separator_temp_c": 86.92595941964731,
       "wash_temp_c": 85.87042480317469,
-      "preheat_temp_c": 97.99578023923483
+      "preheat_temp_c": 97.99578023923483,
+      "nano_current_a": 116.07240943412765
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -2623,7 +2662,8 @@
       "acid_temp_c": 78.87479057295712,
       "separator_temp_c": 86.58178470435863,
       "wash_temp_c": 86.5824899167191,
-      "preheat_temp_c": 98.01954334171023
+      "preheat_temp_c": 98.01954334171023,
+      "nano_current_a": 137.5186905527953
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -2680,7 +2720,8 @@
       "acid_temp_c": 77.93908496481987,
       "separator_temp_c": 85.70207106431093,
       "wash_temp_c": 86.05433023595154,
-      "preheat_temp_c": 98.00838962356404
+      "preheat_temp_c": 98.00838962356404,
+      "nano_current_a": 138.04780433792627
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -2737,7 +2778,8 @@
       "acid_temp_c": 75.86658441517501,
       "separator_temp_c": 83.891035182159,
       "wash_temp_c": 83.48641449328134,
-      "preheat_temp_c": 97.99606847358324
+      "preheat_temp_c": 97.99606847358324,
+      "nano_current_a": 137.89609758462763
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -2851,7 +2893,8 @@
       "acid_temp_c": 70.21200394239276,
       "separator_temp_c": 89.67219497205224,
       "wash_temp_c": 89.34823379070633,
-      "preheat_temp_c": 95.29947016833661
+      "preheat_temp_c": 95.29947016833661,
+      "nano_current_a": 117.03299801051615
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -2965,7 +3008,8 @@
       "acid_temp_c": 72.0895634965195,
       "separator_temp_c": 90.70040608431833,
       "wash_temp_c": 90.76419496094556,
-      "preheat_temp_c": 95.21502745471274
+      "preheat_temp_c": 95.21502745471274,
+      "nano_current_a": 119.85310292895885
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -3022,7 +3066,8 @@
       "acid_temp_c": 73.77569755244379,
       "separator_temp_c": 91.13151429689023,
       "wash_temp_c": 91.05142706892026,
-      "preheat_temp_c": 95.20042306556522
+      "preheat_temp_c": 95.20042306556522,
+      "nano_current_a": 117.36318403109905
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -3136,7 +3181,8 @@
       "acid_temp_c": 74.80932983416133,
       "separator_temp_c": 90.93483701752655,
       "wash_temp_c": 91.21542707890913,
-      "preheat_temp_c": 95.42165808887997
+      "preheat_temp_c": 95.42165808887997,
+      "nano_current_a": 118.54996357858184
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -3193,7 +3239,8 @@
       "acid_temp_c": 74.52903952986622,
       "separator_temp_c": 90.4874905985392,
       "wash_temp_c": 89.50112731861107,
-      "preheat_temp_c": 95.23768564414544
+      "preheat_temp_c": 95.23768564414544,
+      "nano_current_a": 105.263515832019
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -3250,7 +3297,8 @@
       "acid_temp_c": 74.30890482987742,
       "separator_temp_c": 91.26184035529538,
       "wash_temp_c": 91.08716167075764,
-      "preheat_temp_c": 95.18401997400602
+      "preheat_temp_c": 95.18401997400602,
+      "nano_current_a": 105.09499297034924
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -3307,7 +3355,8 @@
       "acid_temp_c": 73.62659785362581,
       "separator_temp_c": 90.25952702426197,
       "wash_temp_c": 90.5545157515051,
-      "preheat_temp_c": 94.60758537650108
+      "preheat_temp_c": 94.60758537650108,
+      "nano_current_a": 106.3795414575725
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -3364,7 +3413,8 @@
       "acid_temp_c": 73.00814275521164,
       "separator_temp_c": 91.00907014949092,
       "wash_temp_c": 91.4324969958029,
-      "preheat_temp_c": 95.50521030017407
+      "preheat_temp_c": 95.50521030017407,
+      "nano_current_a": 106.72133089601991
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -3421,7 +3471,8 @@
       "acid_temp_c": 70.49876368161834,
       "separator_temp_c": 87.83659652747835,
       "wash_temp_c": 88.57955550901049,
-      "preheat_temp_c": 92.74066519499756
+      "preheat_temp_c": 92.74066519499756,
+      "nano_current_a": 106.9846682851203
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -3478,7 +3529,8 @@
       "acid_temp_c": 73.42140718520774,
       "separator_temp_c": 90.22965853064865,
       "wash_temp_c": 90.7765012919927,
-      "preheat_temp_c": 94.97100926676454
+      "preheat_temp_c": 94.97100926676454,
+      "nano_current_a": 108.2927216812968
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -3535,7 +3587,8 @@
       "acid_temp_c": 72.46647541260657,
       "separator_temp_c": 88.76099552407783,
       "wash_temp_c": 89.29606939179163,
-      "preheat_temp_c": 93.47973970042075
+      "preheat_temp_c": 93.47973970042075,
+      "nano_current_a": 104.6278520044871
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -3592,7 +3645,8 @@
       "acid_temp_c": 73.7676731842958,
       "separator_temp_c": 90.49860848732447,
       "wash_temp_c": 90.37344731971875,
-      "preheat_temp_c": 94.29311436330899
+      "preheat_temp_c": 94.29311436330899,
+      "nano_current_a": 104.19778199796565
     },
     "observed": {
       "s14_ffa_pct": 0.03,
@@ -3649,7 +3703,8 @@
       "acid_temp_c": 73.11802462756944,
       "separator_temp_c": 90.01371702935236,
       "wash_temp_c": 88.87561177653066,
-      "preheat_temp_c": 95.21064474643208
+      "preheat_temp_c": 95.21064474643208,
+      "nano_current_a": 105.335975956521
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -3763,7 +3818,8 @@
       "acid_temp_c": 77.00851691635324,
       "separator_temp_c": 91.00729599393283,
       "wash_temp_c": 88.68363915605005,
-      "preheat_temp_c": 95.23053835385168
+      "preheat_temp_c": 95.23053835385168,
+      "nano_current_a": 105.92315048072484
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -3820,7 +3876,8 @@
       "acid_temp_c": 75.4293750418583,
       "separator_temp_c": 89.64635048174532,
       "wash_temp_c": 88.15096343318,
-      "preheat_temp_c": 95.10833046966776
+      "preheat_temp_c": 95.10833046966776,
+      "nano_current_a": 106.2042600699933
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -4048,7 +4105,8 @@
       "acid_temp_c": 74.70028861823181,
       "separator_temp_c": 91.96802226948397,
       "wash_temp_c": 90.17983329901666,
-      "preheat_temp_c": 95.2559985355474
+      "preheat_temp_c": 95.2559985355474,
+      "nano_current_a": 107.96738332509995
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -4276,7 +4334,8 @@
       "acid_temp_c": 77.29463141897382,
       "separator_temp_c": 91.05710466223924,
       "wash_temp_c": 89.72644802788369,
-      "preheat_temp_c": 95.25724713852009
+      "preheat_temp_c": 95.25724713852009,
+      "nano_current_a": 91.85535039007664
     },
     "observed": {
       "s14_ffa_pct": 0.02,
@@ -4333,7 +4392,8 @@
       "acid_temp_c": 75.08887561478963,
       "separator_temp_c": 90.7111009909461,
       "wash_temp_c": 90.34693626884061,
-      "preheat_temp_c": 95.27679503473142
+      "preheat_temp_c": 95.27679503473142,
+      "nano_current_a": 81.251671365113
     },
     "observed": {
       "s14_ffa_pct": 0.02,

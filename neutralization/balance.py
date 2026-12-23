@@ -42,8 +42,8 @@ def audit(s, reaction):
         for component, value in stream.items():
             if not isfinite(value) or value < -1e-9:
                 raise ArithmeticError("S{} 组分 {} 出现无效流量 {}".format(i, component, value))
-    elements = tuple(ATOMIC) + ("acyl",)
-    unit_errors = {}
+    elements = tuple(ATOMIC) + ("acyl",)  # 需要闭合的元素及脂肪酰基
+    unit_errors = {}  # 各单元进出质量差，kg/h
     for name, (inputs, outputs, reactive) in UNITS.items():
         a, b = _totals(s, inputs), _totals(s, outputs)
         unit_errors[name] = _check(name, flow(a), flow(b))
@@ -56,7 +56,8 @@ def audit(s, reaction):
                 _check(name + "." + j, a[j], b[j])
 
     inc, out = _totals(s, INLETS), _totals(s, OUTLETS)
-    mass_error = _check("总质量", flow(inc), flow(out))
+    mass_error = _check("总质量", flow(inc), flow(out))  # 全段质量差，kg/h
+    # 元素及酰基的摩尔流量差，kmol/h
     element_errors = {e: _check(e, amount(inc, e), amount(out, e)) for e in elements}
     tag_error = _check("TAG 损失", s[1]["TAG"] - s[25]["TAG"],
                        reaction["tag_loss_kg_h"] + s[15]["TAG"] + s[23]["TAG"])
@@ -77,14 +78,16 @@ def empirical_loss(tl):
 def summarize(s, streams, p, lye, drying):
     """模型按 S25 湿基计得率，另列中性油回收。沉淀差暂取零。"""
     feed, product = streams["S1"], streams["S25"]
-    mass = feed["mass_kg_h"]
-    y = 100 * product["mass_kg_h"] / mass
+    mass = feed["mass_kg_h"]  # 脱胶油湿基进料量，kg/h
+    y = 100 * product["mass_kg_h"] / mass  # 中和油湿基得率，%
+    # 按工厂经验口径折算的理论炼耗，%
     tl = (feed["ffa_pct"] - product["ffa_pct"]
           + 0.0025 * (feed["phosphorus_ppm"] - product["phosphorus_ppm"])
           + feed["moisture_pct"] - product["moisture_pct"]
           + feed["impurities_pct"] - product["impurities_pct"] + 0.30)
     # 式 3-94 的 CL02 历史中位数，用于指标交叉核对，不用于估参。
     ffa_reference = empirical_loss(feed["ffa_pct"] + 0.7907875)
+    # 按每吨进料油统计的消耗与排放，kg/t
     per_tonne = {
         "phosphoric_acid": s[3]["A"], "naoh": lye["pure_naoh_kg_h"],
         "citric_acid": s[17]["C0"], "wash_water": flow(s[16]),

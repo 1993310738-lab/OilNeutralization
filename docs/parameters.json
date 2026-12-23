@@ -195,12 +195,117 @@
     "low": 0,
     "high": null
   },
+  "ffa_model": {
+    "default": "cstr",
+    "unit": "枚举",
+    "label": "cstr 单罐传质中和，legacy 旧时间模型",
+    "low": 0,
+    "high": null
+  },
+  "ref_feed_t_h": {
+    "default": 33.108177534490814,
+    "unit": "t/h",
+    "label": "参考进油量",
+    "low": 0,
+    "high": null
+  },
+  "ref_current_a": {
+    "default": 118.31384699046615,
+    "unit": "A",
+    "label": "参考纳米中和电流",
+    "low": 0,
+    "high": null
+  },
+  "ref_oil_m3_h": {
+    "default": 37.63798526005981,
+    "unit": "m³/h",
+    "label": "参考酸调理油体积流量",
+    "low": 0,
+    "high": null
+  },
+  "ref_lye_m3_h": {
+    "default": 0.4461274126044455,
+    "unit": "m³/h",
+    "label": "参考碱液体积流量",
+    "low": 0,
+    "high": null
+  },
+  "ref_ffa_kmol_h": {
+    "default": 1.0080091436786502,
+    "unit": "kmol/h",
+    "label": "参考入口游离脂肪酸",
+    "low": 0,
+    "high": null
+  },
+  "ref_base_kmol_h": {
+    "default": 1.09365081101881,
+    "unit": "kmol/h",
+    "label": "参考可用氢氧化钠",
+    "low": 0,
+    "high": null
+  },
+  "ref_time_min": {
+    "default": 5,
+    "unit": "min",
+    "label": "反算传质系数的参考接触时间",
+    "low": 0,
+    "high": null
+  },
+  "ref_kb_kmol_m3": {
+    "default": 0.05,
+    "unit": "kmol/m³",
+    "label": "反算用余碱半饱和浓度",
+    "low": 0,
+    "high": null
+  },
   "ffa_conversion": {
     "default": 0.97,
     "unit": "0–1",
-    "label": "5 min 参考 FFA 目标转化率",
+    "label": "参考中和转化率，单罐模型仅用于反算传质系数",
     "low": 0,
     "high": 1
+  },
+  "ffa_k_mix_ref_min": {
+    "default": null,
+    "unit": "min⁻¹",
+    "label": "参考综合传质系数，省略则由参考转化率反算",
+    "low": 0,
+    "high": null
+  },
+  "ffa_kb_kmol_m3": {
+    "default": 0.05,
+    "unit": "kmol/m³",
+    "label": "余碱半饱和浓度，默认-待标定",
+    "low": 0,
+    "high": null
+  },
+  "oil_density_kg_m3": {
+    "default": 880,
+    "unit": "kg/m³",
+    "label": "S6 油相参考密度，默认-待标定",
+    "low": 0,
+    "high": null
+  },
+  "nano_current_a": {
+    "default": null,
+    "unit": "A",
+    "label": "正常投运 MX2506A 的电流，中位数或稳态值",
+    "low": 0,
+    "high": null
+  },
+  "mixing_factor": {
+    "default": null,
+    "unit": "1",
+    "label": "直接给综合混合倍率，和电流二选一，均缺时取 1",
+    "low": 0,
+    "high": null
+  },
+  "mixing_exponent": {
+    "default": 0.3,
+    "unit": "1",
+    "label": "单位进油负荷的相对电流指数，默认-待标定",
+    "low": 0,
+    "high": null
   },
   "ester_conversion": {
     "default": 0.01,

@@ -8,12 +8,13 @@
   "acid_solution_kg_h": 13.249494361815357,
   "acid_temp_c": 75.87181127081469,
   "lye_stock_kg_h": 145.99089624239133,
+  "nano_current_a": 118.31384699046615,
   "dilution_water_kg_h": 346.0876398603121,
   "separator_temp_c": 84.95125579791201,
   "wash_water_kg_h": 1815.2333333333333,
   "wash_temp_c": 86.9191728528453,
   "preheat_temp_c": 94.9919917101351,
   "dryer_observed_temp_c": 91.84168477072186,
-  "soap_efficiency": 0.979750094124939,
-  "soap_partition": 51.285628161713056
+  "soap_efficiency": 0.9797783533487928,
+  "soap_partition": 47.692852810370354
 }

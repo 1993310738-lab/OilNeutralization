@@ -5,7 +5,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from neutralization.calibration import calibrate
+from neutralization.calibration import calibrate, compare_ffa, _case
 
 
 DATA = Path(__file__).resolve().parents[1] / "data" / "windows.json"
@@ -16,7 +16,8 @@ class CalibrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.rows = json.loads(DATA.read_text(encoding="utf-8"))
-        cls.report = calibrate(cls.rows)
+        # 原阶段 5 的数值基线永久保留。新版另测反应机理、配对与留出边界。
+        cls.report = calibrate(cls.rows, ffa_model="legacy")
 
     def test_window_screening(self):
         train, hold = self.report["training"], self.report["holdout"]
@@ -89,6 +90,40 @@ class CalibrationTests(unittest.TestCase):
         self.assertNotEqual(before["holdout"]["calibrated"], after["holdout"]["calibrated"])
         for key in ("s14_soap_ppm", "s25_soap_ppm"):
             self.assertLess(before["training"]["calibrated"][key]["mae"], 1e-7)
+
+    def test_cstr_window_matching_and_baselines(self):
+        report = compare_ffa(self.rows)
+        self.assertEqual(len(report["samples"]), 60)
+        self.assertTrue(all(r["date"] < "2026-08-17" for r in report["samples"]))
+        self.assertLess(max(r["mass_error_pct"] for r in report["samples"]), 1e-9)
+        for row in report["samples"]:
+            self.assertLessEqual(row["ffa_conversion"], row["stoich_ceiling"] + 1e-12)
+            self.assertLess(abs(row["cstr_residual"]), 1e-10)
+        self.assertGreater(len(set(round(r["ffa_conversion"], 5) for r in report["samples"])), 40)
+        for group, n in (("training", 54), ("holdout", 6)):
+            for mode in ("legacy", "fixed_mixing", "cstr"):
+                self.assertEqual(report["summary"][group][mode]["s14_ffa_pct"]["n"], n)
+        overall = report["summary"]["all"]
+        self.assertAlmostEqual(overall["legacy"]["s14_ffa_pct"]["mae"], 0.01890931)
+        self.assertAlmostEqual(overall["cstr"]["s14_ffa_pct"]["mae"], 0.01626288)
+
+    def test_current_is_optional_and_not_a_feed_property(self):
+        row = deepcopy(self.rows[0])
+        self.assertIn("nano_current_a", _case(row))
+        self.assertNotIn("nano_current_a", _case(row, feed_only=True))
+        row["operation"].pop("nano_current_a")
+        report = calibrate([row])
+        self.assertEqual(report["training"]["predictions"][0]["mixing_source"], "reference")
+        self.assertIsNone(compare_ffa([row])["summary"]["all"]["cstr"]["s14_ffa_pct"]["mae"])
+
+    def test_candidate_matches_cstr_training_only(self):
+        report = calibrate(self.rows)
+        candidate = DATA.parents[1] / "examples" / "candidate.json"
+        sample = json.loads(candidate.read_text(encoding="utf-8"))
+        for key, value in report["parameters"].items():
+            self.assertAlmostEqual(sample[key], value, places=9)
+        self.assertEqual(sum(r["mixing_source"] == "reference"
+                             for r in report["holdout"]["predictions"]), 13)
 
     def test_missing_holdout_soap_is_not_a_zero_measurement(self):
         aug = deepcopy(next(r for r in self.rows if r["date"] == "2026-08-03 08:00"))

@@ -4,7 +4,7 @@ from datetime import datetime
 from math import fsum, isfinite, sqrt
 from statistics import median
 
-from .model import simulate
+from ..工艺流程 import simulate
 
 
 # 入口、操作和出口分开列举，确保任何实测出口都不能进入前向计算。
@@ -22,7 +22,12 @@ PRODUCT_SOAP = "s25_soap_ppm"
 
 
 def _reason(row):
-    """式 5-47。返回首个不满足的运行条件，任何出口化验都不参与筛选。"""
+    """功能　检查历史窗口的采样完整性、运行稳定性与负荷范围。
+    输入　row 为单个时段的历史记录。
+    输出　返回首个排除原因代码，通过时返回 None。
+
+    式 5-47。返回首个不满足的运行条件，任何出口化验都不参与筛选。
+    """
     q = row["quality"]
     if q["min_valid_points"] != 60:
         return "incomplete"
@@ -41,7 +46,10 @@ def _reason(row):
 
 
 def _screen(rows):
-    """按品管时间分组，每个化验窗口只计一次。"""
+    """功能　按运行条件筛选窗口并隔离训练与留出月份。
+    输入　rows 为历史记录序列。
+    输出　返回入选组、排除记录及额外的完整留出窗口。
+    """
     selected = {"training": [], "holdout": []}
     excluded = {"training": [], "holdout": []}
     complete_holdout = []
@@ -70,6 +78,10 @@ def _screen(rows):
 
 
 def _case(row, feed_only=False, ffa_model="cstr"):
+    """功能　把现场记录转换成求解器工况，不传入出口化验。
+    输入　row 为窗口记录，feed_only 控制是否只用进料，ffa_model 选择中和模型。
+    输出　返回可直接传给 simulate 的字典。
+    """
     case = {key: row["feed"][key] for key in FEED}
     case["ffa_model"] = ffa_model
     if not feed_only:
@@ -82,7 +94,12 @@ def _case(row, feed_only=False, ffa_model="cstr"):
 
 
 def _efficiency(result, measured_ppm):
-    """式 5-48、5-49。S14 质量随皂脚带走的干物质和油量共同变化。"""
+    """功能　由脱皂油实测残皂反推参考重相分率，考虑夹油随干物质变化。
+    输入　result 为模拟结果，measured_ppm 为 S14 实测残皂 ppm。
+    输出　返回参考一次离心脱皂分率，无可行解时报错。
+
+    式 5-48、5-49。S14 质量随皂脚带走的干物质和油量共同变化。
+    """
     primary = result["primary"]
     feed = result["streams"]["S13"]
     soap = feed["components_kg_h"]["NaA"]               # S，kg/h
@@ -101,7 +118,12 @@ def _efficiency(result, measured_ppm):
 
 
 def _partition(result, measured_ppm):
-    """式 5-50、5-51。以重新计算的 S18 皂量和 S25 无皂质量反求有效 K。"""
+    """功能　用重算后的水洗进料和成品残皂反求有效分配系数。
+    输入　result 为更新一次离心后的模拟结果，measured_ppm 为 S25 残皂 ppm。
+    输出　返回水洗皂分配系数，无可行解时报错。
+
+    式 5-50、5-51。以重新计算的 S18 皂量和 S25 无皂质量反求有效 K。
+    """
     streams = result["streams"]
     soap = streams["S18"]["components_kg_h"]["NaA"]         # H，kg/h
     product = streams["S25"]
@@ -121,6 +143,10 @@ def _partition(result, measured_ppm):
 
 
 def _invert(row, ffa_model):
+    """功能　先反演一次离心脱皂率，再重算并反演水洗分配系数。
+    输入　row 为训练窗口，ffa_model 为中和模型。
+    输出　返回含时标、化验行号和两个候选参数的记录。
+    """
     case = _case(row, ffa_model=ffa_model)
     observed = row["observed"]
     try:
@@ -134,7 +160,10 @@ def _invert(row, ffa_model):
 
 
 def _project(result):
-    """输出浓度为 % 或 ppm，各键按物流号与分析指标拼接。"""
+    """功能　提取与化验项目同口径的预测值。
+    输入　result 为完整模拟结果。
+    输出　返回按物流号和化验项索引的指标字典。
+    """
     values = {}
     for key in METRICS:
         stream, field = key.split("_", 1)
@@ -143,6 +172,10 @@ def _project(result):
 
 
 def _predict(row, parameters, ffa_model):
+    """功能　按实投与配方两种路径分别复算原参数及候选参数。
+    输入　row 为历史窗口，parameters 为候选参数，ffa_model 为中和模型。
+    输出　返回化验对照、四组预测及反应诊断。
+    """
     case = _case(row, ffa_model=ffa_model)
     corrected = simulate(dict(case, **parameters))
     feed = _case(row, feed_only=True, ffa_model=ffa_model)
@@ -162,7 +195,12 @@ def _predict(row, parameters, ffa_model):
 
 
 def _score(predictions, route, metric):
-    """式 5-52。误差取预测减实测。各指标分别剔除缺测项，空组不报告零误差。"""
+    """功能　只对有化验值的样本计算预测误差。
+    输入　predictions 为逐窗结果，route 为预测路径，metric 为指标名。
+    输出　返回样本数、单位、平均绝对误差、偏差和均方根误差。
+
+    误差按预测减实测计算，缺测不补零。
+    """
     differences = [r[route][metric] - r["observed"][metric] for r in predictions
                    if r["observed"][metric] is not None]
     n = len(differences)
@@ -175,6 +213,10 @@ def _score(predictions, route, metric):
 
 
 def _evaluate(rows, excluded, parameters, ffa_model):
+    """功能　汇总一个月份组的模拟及各路径误差。
+    输入　rows 和 excluded 为入选与排除窗口，parameters 为候选参数，ffa_model 为中和模型。
+    输出　返回窗口数、逐窗预测、排除原因与误差统计。
+    """
     predictions = [_predict(row, parameters, ffa_model) for row in rows]
     report = {route: {key: _score(predictions, route, key) for key in METRICS}
               for route in ROUTES}
@@ -191,7 +233,10 @@ def _evaluate(rows, excluded, parameters, ffa_model):
 
 
 def _diagnostics(training, holdout, extra, parameters, ffa_model):
-    """仅描述留出集，进料分界值由训练集确定。"""
+    """功能　按训练组最高酸度划分留出窗口并核查残皂偏差。
+    输入　training、holdout 为两组评估，extra 为额外完整窗口，parameters 为候选参数，ffa_model 为中和模型。
+    输出　返回分组误差、超阈值次数、负超量与受限次数。
+    """
     cutoff = training["feed_ffa_range_pct"][1]
     rows = holdout["predictions"]
     comparable = [r for r in rows if r["observed"][PRODUCT_SOAP] is not None]
@@ -220,7 +265,9 @@ def _diagnostics(training, holdout, extra, parameters, ffa_model):
 
 
 def calibrate(rows, ffa_model="cstr"):
-    """读取历史窗口记录列表，返回可序列化的参数、预测与误差报告。
+    """功能　只用训练月份估计两个分离参数，并用独立月份验证。
+    输入　rows 为历史记录，ffa_model 选择中和模型。
+    输出　返回候选参数、逐窗反演、训练与留出统计和诊断。
 
     遇到物理不可行的反演时报出时刻，不按化验误差删除训练行。
     训练与留出集的前向计算仅使用训练集两项中位数或模型原值。
@@ -237,7 +284,9 @@ def calibrate(rows, ffa_model="cstr"):
 
 
 def compare_ffa(rows):
-    """只比有主线电流的同一批实投窗口。三条路径固定同一套原始分离参数。
+    """功能　用相同的有电流窗口比较旧模型、固定混合与电流修正模型。
+    输入　rows 为历史窗口序列。
+    输出　返回逐窗明细和按时段汇总的误差统计。
 
     出口化验只在预测完成后参与误差统计，不反演反应或分离参数。
     """

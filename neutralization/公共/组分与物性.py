@@ -57,28 +57,47 @@ M["IM"] = 1.0  # 惰性杂质单独按 kg 记账，不将其折算为任何元�
 AV_TO_FFA = M["HA"] / (10 * 56.105)  # mg KOH/g -> 油酸当量质量百分数
 
 
+PL_PREFIXES = ("PC", "H2PA", "NaPA")  # 含对应的单、双脱酰产物
+
+
 def add(*streams: Stream) -> Stream:
-    """逐组分相加。无参数得到独立的全零物流。"""
+    """功能　按组分合并多股物料，未给出的组分按零计。
+    输入　streams 为任意数量的组分质量流量字典，单位 kg/h。
+    输出　返回全新的物流字典，空输入得到全零物流。
+    """
     return {j: fsum(s.get(j, 0.0) for s in streams) for j in M}
 
 
 def flow(stream: Stream) -> float:
+    """功能　对单股物流的所有组分质量流量求和。
+    输入　stream 为组分质量流量字典。
+    输出　总质量流量，kg/h。
+    """
     return fsum(stream.values())
 
 
 def capacity(stream: Stream, p: dict) -> float:
-    """热容流率 kJ/(h K)，采用水和非水物质的两项定比热。"""
+    """功能　按水和非水组分分别计算热容流率。
+    输入　stream 为物流，p 提供液水和干物质比热。
+    输出　热容流率，kJ/(h·K)。
+    """
     return ((flow(stream) - stream["W"]) * p["dry_cp"]
             + stream["W"] * p["water_cp"])
 
 
 def amount(stream: Stream, element: str) -> float:
-    """元素或酰基流率 kmol/h。"""
+    """功能　由各组分摩尔质量及所含原子数核算元素或酰基。
+    输入　stream 为物流，element 为元素符号或 acyl。
+    输出　该元素或酰基的摩尔流率，kmol/h。
+    """
     return fsum(mass / M[j] * COUNTS[j].get(element, 0) for j, mass in stream.items())
 
 
 def react(stream: Stream, stoich: dict, extent_kmol_h: float) -> None:
-    """按带符号的化学计量数原位更新反应物流。只清理数值舍入尾差。"""
+    """功能　按化学计量扣除反应物、加入产物，消除微小舍入尾差。
+    输入　stream 为待更新物流，stoich 为带正负号的计量数，extent_kmol_h 为反应进度。
+    输出　原地更新 stream，不返回数值，反应物不足时报错。
+    """
     if extent_kmol_h < -1e-12:
         raise ValueError("反应进度为负")
     for j, nu in stoich.items():
@@ -89,10 +108,17 @@ def react(stream: Stream, stoich: dict, extent_kmol_h: float) -> None:
 
 
 def describe(stream: Stream, temperature_c=None) -> dict:
-    """分析投影。零流量时不定义浓度，酸价仅代表 HA 的贡献。"""
+    """功能　计算流量、化验指标及磷脂代表组分含量。
+    输入　stream 为组分质量流量，temperature_c 为可选温度 °C。
+    输出　返回含组分副本的单股物流明细，零流量的浓度为 None。
+    """
     total = flow(stream)
 
     def fraction(key, scale):
+        """功能　将单组分质量占比换为百分数或 ppm。
+        输入　key 为组分代码，scale 为换算倍数，读取外层 stream 和 total。
+        输出　返回换算后的浓度，零流量返回 None。
+        """
         return scale * stream[key] / total if total else None
 
     return {

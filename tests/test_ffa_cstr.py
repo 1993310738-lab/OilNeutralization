@@ -6,15 +6,23 @@ from math import sqrt
 from tests.cases import example
 
 from neutralization import simulate
-from neutralization.chemistry import M
+from neutralization.公共.组分与物性 import M
 
 
 class FfaCstrTest(unittest.TestCase):
     def setUp(self):
+        """功能　建立当前测试独立使用的样本。
+        输入　self 为本次测试实例。
+        输出　将本项所需的工况或临时路径保存到实例，无返回值。
+        """
         self.case = example("replay")
         self.case.pop("nano_current_a", None)
 
     def test_independent_quadratic_and_single_naoh_debit(self):
+        """功能　用独立二次方程核对转化率和单次扣碱。
+        输入　单罐实投基准与本项设置的扰动。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         # 交叉相乘后得到二次方程，取较小的物理解，独立复核迭代结果。
         for stock in (120, 146, 165):
             with self.subTest(stock=stock):
@@ -45,6 +53,10 @@ class FfaCstrTest(unittest.TestCase):
                 self.assertLess(r["balance"]["relative_error_pct"], 1e-9)
 
     def test_water_and_dose_are_distinct(self):
+        """功能　区分稀释水和投碱量的影响。
+        输入　单罐实投基准与本项设置的扰动。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         ref = simulate(self.case)
         dilute = simulate(dict(self.case, dilution_water_kg_h=438))
         a, b = ref["reaction"]["cstr"], dilute["reaction"]["cstr"]
@@ -61,6 +73,10 @@ class FfaCstrTest(unittest.TestCase):
         self.assertLess(low["reaction"]["ffa_conversion"], ref["reaction"]["ffa_conversion"])
 
     def test_mixing_sources_and_load(self):
+        """功能　核对混合来源及处理量修正。
+        输入　单罐实投基准与本项设置的扰动。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         ref = simulate(self.case)["reaction"]
         self.assertEqual(ref["cstr"]["mixing_source"], "reference")
         self.assertEqual(ref["cstr"]["mixing_factor"], 1)
@@ -77,6 +93,10 @@ class FfaCstrTest(unittest.TestCase):
         self.assertLess(loaded["cstr"]["mixing_factor"], g)
 
     def test_reference_transfer_stays_fixed_when_kb_changes(self):
+        """功能　检查改变供碱参数时参考传质系数保持固定。
+        输入　单罐实投基准与本项设置的扰动。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         ref = simulate(self.case)["reaction"]
         alt = simulate(dict(self.case, ffa_kb_kmol_m3=0.1))["reaction"]
         self.assertAlmostEqual(ref["ffa_conversion"], 0.97)
@@ -84,6 +104,10 @@ class FfaCstrTest(unittest.TestCase):
         self.assertLess(alt["ffa_conversion"], ref["ffa_conversion"])
 
     def test_zero_limits(self):
+        """功能　检查零时间、零碱、零酸度边界。
+        输入　单罐实投基准与本项设置的扰动。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         for change in (dict(reaction_time_min=0), dict(lye_stock_kg_h=0),
                        dict(lye_stock_kg_h=0, dilution_water_kg_h=0), dict(ffa_pct=0)):
             with self.subTest(change=change):
@@ -94,6 +118,10 @@ class FfaCstrTest(unittest.TestCase):
                 json.dumps(result, allow_nan=False)
 
     def test_invalid_mixing_and_kinetics(self):
+        """功能　检查混合参数互斥及动力学边界。
+        输入　单罐实投基准与本项设置的扰动。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         for change in (dict(nano_current_a=100, mixing_factor=1), dict(nano_current_a=0),
                        dict(nano_current_a=-999.9), dict(mixing_factor=0),
                        dict(ffa_kb_kmol_m3=0), dict(ffa_model="unknown"),
@@ -102,6 +130,10 @@ class FfaCstrTest(unittest.TestCase):
                 simulate(dict(self.case, **change))
 
     def test_legacy_comparison_at_fixed_time(self):
+        """功能　对比固定接触时间下两种中和模型。
+        输入　单罐实投基准与本项设置的扰动。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         diluted = dict(self.case, dilution_water_kg_h=438)
         old = simulate(dict(diluted, ffa_model="legacy"))
         new = simulate(diluted)

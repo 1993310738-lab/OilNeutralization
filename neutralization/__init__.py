@@ -1,6 +1,6 @@
 """脱胶豆油化学精炼中和工段稳态模型。"""
 
-from .model import simulate
+from .工艺流程 import simulate
 
 __all__ = ["simulate"]
-__version__ = "0.4.0"
+__version__ = "0.5.0"

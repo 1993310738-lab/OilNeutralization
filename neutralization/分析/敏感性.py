@@ -2,9 +2,9 @@
 
 from math import isclose, isfinite
 
-from .chemistry import M
-from .model import simulate
-from .reaction import conversion
+from ..公共.组分与物性 import M
+from ..工艺流程 import simulate
+from ..工序04_碱反应.副皂化 import conversion
 
 # 两端相对中心的偏移量，非工厂允许操作范围。效率使用 0–1 分率。
 OFFSETS = {
@@ -18,7 +18,10 @@ LEVELS = (-1.0, -0.5, 0.0, 0.5, 1.0)
 
 
 def outputs(result):
-    """便于比较的输出，完整诊断仍保留在 simulate 返回值中。"""
+    """功能　提取各次敏感性试算使用的共同指标。
+    输入　result 为完整模拟结果。
+    输出　返回得率、质量指标、投碱、损失与能耗的扁平字典。
+    """
     product = result["streams"]["S25"]
     return {
         "yield_pct": result["summary"]["yield_pct"],
@@ -39,6 +42,10 @@ def outputs(result):
 
 
 def _point(case, key, value):
+    """功能　只改变一个输入并核查水洗酸化限制与供碱限制。
+    输入　case 为基准工况，key 与 value 为试算字段及其数值。
+    输出　返回本点输出、限制因素、守恒误差与提示。
+    """
     result = simulate(dict(case, **{key: value}))
     wash = result["wash"]
     soap = result["streams"]["S14"]["components_kg_h"]["NaA"] / M["NaA"]
@@ -55,7 +62,10 @@ def _point(case, key, value):
 
 
 def _scan(case, key, center, offset):
-    """中心斜率由中间两侧点计算。两端点用于判断有限变化与非线性。"""
+    """功能　围绕中心值计算五个试算点，用相邻点估算局部斜率。
+    输入　case 为基准工况，key 为参数名，center 为中心值，offset 为扫描半幅。
+    输出　返回各点和输出对该参数的局部斜率。
+    """
     if not isfinite(offset) or offset <= 0:
         raise ValueError("扫描半幅必须为正数")
     points = []
@@ -73,7 +83,10 @@ def _scan(case, key, center, offset):
 
 
 def _limits(result):
-    """固定投药和其他参数时的两处计量分支交点，非现场操作限值。"""
+    """功能　定位固定投碱的酸度计量交点及水洗酸化限制切换点。
+    输入　result 为中心工况的模拟结果。
+    输出　返回酸度百分数与参考脱皂分率的诊断交点，不可定义时为 None。
+    """
     p = result["inputs"]
     rx = result["reaction"]
     # CSTR 的实际解连续变化。这里仅标出计量上限与饱和供碱极限的交点。
@@ -98,7 +111,10 @@ def _limits(result):
 
 
 def acid_dose_response(case, factors=(0.8, 1.0, 1.2)):
-    """只在基准点估计进料，再固定该批油做投酸比较。倍率是试算条件。"""
+    """功能　从基准点确定进料组成，固定该批油后改变磷酸投加量。
+    输入　case 为基准工况，factors 为相对投酸倍率序列。
+    输出　按倍率顺序返回投酸、固定磷分型、酸解转化率、余酸与成品总磷。
+    """
     base = simulate(case)
     fixed = dict(case, nhp_p_ppm=base["feed"]["nhp_p_ppm"])
     fixed.pop("nhp_fraction", None)
@@ -119,7 +135,9 @@ def acid_dose_response(case, factors=(0.8, 1.0, 1.2)):
 
 
 def sensitivity(case, offsets=None):
-    """以原工况为中心，按相同超量和浓度重算 S7、S8，另给固定投料的 FFA 扫描。
+    """功能　还原配方中心后逐项扫描，另算固定投碱时的进料酸度响应。
+    输入　case 为中心工况，offsets 可选择性覆盖各因素扫描半幅。
+    输出　返回基准、等效配方、各组试算点、斜率及切换条件。
 
     offsets 为各因素半幅的局部覆盖，单位同输入。S10 独立投料及无碱工况
     不能唯一还原为单股配方，因此这类工况请直接调用 simulate 逐点比较。

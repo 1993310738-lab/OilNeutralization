@@ -6,11 +6,16 @@
 
 from math import isfinite
 
-from .chemistry import add, flow, capacity
+from ..公共.组分与物性 import add, flow, capacity
 
 
 def _evaporate(s, p, warnings):
-    """式 3-76 至 3-80。S24 仅升温，S26 只带走水，其他组分全进 S25。"""
+    """功能　按预设蒸发分率或成品水分目标计算除水量。
+    输入　s 提供 S19 湿油，p 为干燥参数，warnings 接收目标不可达提示。
+    输出　写入 S24 至 S26，返回蒸发量 kg/h 和蒸发分率，无水时分率为 None。
+
+    式 3-76 至 3-80。S24 仅升温，S26 只带走水，其他组分全进 S25。
+    """
     s[24] = add(s[19])
     water = s[24]["W"]  # 干燥前水量，kg/h
     dry = flow(s[24]) - water  # 非水组分质量流量，kg/h
@@ -35,7 +40,9 @@ def _evaporate(s, p, warnings):
 
 
 def run_drying(s, p, warnings):
-    """读取 S19 和校验后的参数，写 S24 至 S26，返回干燥诊断量。
+    """功能　完成预热、蒸发、热回收及干燥能量核算。
+    输入　s 提供 S19 湿油，p 为温压、物性与供热参数，warnings 收集适用性提示。
+    输出　更新 S24 至 S26，返回成品温度、蒸发量、热负荷、等效蒸汽和能量差。
 
     实测罐温仅作热量核对。steam_kg_h 只含预热器等效蒸汽。罐内外供热
     的热源未指定，另列全部由同条件蒸汽提供时的折算量，均不计入物料。
@@ -61,6 +68,10 @@ def run_drying(s, p, warnings):
 
     # 式 3-82、3-83、3-85 和 4-07、4-08。罐内蒸发热优先由湿油降温承担。
     def net_heat(temp):
+        """功能　计算给定出口温度对应的干燥器净热负荷。
+        输入　temp 为出口温度 °C，读取外层热容、入口温度、蒸发量及焓。
+        输出　返回净热负荷 kW，正值表示需要供热。
+        """
         return (c_in * (temp - t_in) + vapor * (hv - cw * temp)) / 3600
 
     if c_out <= 0:

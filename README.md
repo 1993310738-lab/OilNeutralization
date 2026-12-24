@@ -25,13 +25,13 @@
 
 1. 先把 [进料] 中的“非水化磷脂磷独立估计值”留空，输入进料总磷和同期磷酸溶液实投量。运行后，在报告第 02 节读取“非水化磷脂磷采用值”。单位是 mg P/kg 油。
 2. 把该值填回 [进料] 的独立估计栏，再改 [实测工况] 的磷酸溶液流量。该批油的组成就会保持不变。换批次时清空独立估计栏或换用新值。
-3. 也可在下方 Python 示例的基础上调用 `from neutralization.sensitivity import acid_dose_response` 和 `acid_dose_response(case)`，在内存中自动固定进料并比较基准投酸量的 80%、100%、120%。这些倍率仅供灵敏度试算。
+3. 也可在下方 Python 示例的基础上调用 `from neutralization.分析.敏感性 import acid_dose_response` 和 `acid_dose_response(case)`，在内存中自动固定进料并比较基准投酸量的 80%、100%、120%。这些倍率仅供灵敏度试算。
 
 **进料磷的分型**　独立估计优先。留空且有正的实投量时，将磷酸溶液折百，按 98 kg/kmol 和等摩尔假设反算，再按进油量换成元素磷浓度。若超过总磷会报警并封顶。反算结果含现场投酸策略的影响，同一实投量无法再用于独立判断投酸超量，报告中相应项留空。无实投记录或实投为零时用现场系数 1.7 估算组成。零投酸仍按无酸反应计算。没有实投记录时，默认磷酸超量从 20% 改为 0%，避免在现场经验配方上重复加量。
 
 **平均磷脂**　按 26.31 kg 磷脂当量/kg 有机磷折算进料，按水化和非水化两类分开。折算平均摩尔质量为 814.92594 kg/kmol。由当量换回摩尔数时折算系数相消，反应计量取决于有机磷摩尔数。物流按磷脂酰胆碱及磷脂酸钙、镁核算，报告单列两种口径的差值，不把差额作为实际物流。加酸后的总磷含有无机磷，不能全部折成磷脂。
 
-**酸反应**　[平推流模型](neutralization/pfr.py) 以加酸预热温度作为沿程恒温，默认停留 60 min。按每千克进料油的剩余非水化磷脂和磷酸浓度乘积计算表观反应速率。两者等摩尔消耗，沿停留时间解析积分。未引入温度修正或独立传质项。计算各批次的稳态出口，不包含开停车和批次切换的时间响应。
+**酸反应**　[平推流模型](neutralization/工序02_磷酸反应/平推流.py) 以加酸预热温度作为沿程恒温，默认停留 60 min。按每千克进料油的剩余非水化磷脂和磷酸浓度乘积计算表观反应速率。两者等摩尔消耗，沿停留时间解析积分。未引入温度修正或独立传质项。计算各批次的稳态出口，不包含开停车和批次切换的时间响应。
 
 速率常数初值沿用旧版“45 min 转化 90%”的工程假设，并假定在主例折百酸对应的等摩尔负荷下成立。该值尚待标定。建议采集同批次进料与酸反应出口的非水化磷脂磷，按停留时间配对，结合实投酸和流量拟合表观速率常数。将拟合值填入 [模型参数] 的酸解表观速率常数即可覆盖初值。
 
@@ -43,33 +43,43 @@
 
 每次成功运行都替换同一份报告，已打开的页面需刷新。输入或计算失败时保留上次成功结果，请核对报告时间。质量闭合只检验守恒，现场预测误差需用独立化验数据评估。
 
-## 开发时从哪里读
+## 顺着一股油读代码
 
-日常入口只管读写和调度。工艺求解器接受一个字典并返回一个字典，既不访问文件，也不改动传入数据。按下面顺序读代码即可跟踪一股油。
+从 [工艺流程.py](neutralization/工艺流程.py) 的 `simulate()` 开始。它取代了旧版 `model.py`。在 PyCharm 里给 `feed = prepare_feed(...)` 加断点，再按 F7 进入进料计算。按 F8 可以沿主流程依次查看七个工序的结果。
 
-| 代码位置 | 职责 |
-|---|---|
-| [main.py](main.py) | `run()` 依次读取、求解、生成报告、保存。路径以入口文件所在目录为准。 |
-| [case_io.py](input/case_io.py) | `read_case()` 处理中文分组、开关和空值。`save_report()` 在写入成功后替换报告。 |
-| [parameters.py](neutralization/parameters.py) | `FIELDS` 统一定义单位、默认值、上下限和参考工况。`resolve()` 检查必填、互斥和适用范围。 |
-| [model.py](neutralization/model.py) | `simulate()` 是工艺总流程。调试时在这里打断点，跟踪进料、反应、分离、干燥与衡算。 |
-| [chemistry.py](neutralization/chemistry.py) | 组分、摩尔质量、化学计量、流股相加与化验指标换算。 |
-| [pfr.py](neutralization/pfr.py) | `estimate_feed()` 估计进料组成，`solve_acid_pfr()` 计算等温平推流反应进度。 |
-| [reaction.py](neutralization/reaction.py) 与 [cstr.py](neutralization/cstr.py) | 依次计算进料、磷酸调理、配碱和碱炼。单罐求解考虑有效供碱、混合强度和接触时间。 |
-| [separation.py](neutralization/separation.py) 与 [drying.py](neutralization/drying.py) | 一次离心、柠檬酸水洗、二次离心、真空干燥和热负荷。 |
-| [balance.py](neutralization/balance.py) | `audit()` 校验守恒，`summarize()` 汇总得率、炼耗和单耗。 |
-| [display.py](neutralization/display.py) 与 [report.py](CSS/report.py) | 参数名、物流名和单位的中文映射，以及报告排版。样式在 `report.css`。改中文输入名时同步更新 `输入.ini`。 |
+- `s` 是所有工序共用的物流表。进入下一步时，每个组分仍按 kg/h 记。比如 `s[14]["NaA"]` 表示一次离心脱皂油中的钠皂质量流量。
+- `p` 是这次运行的完整参数，`warnings` 汇总计算中的提示。工序函数把出口写入 `s`，返回的字典保存转化率、余碱、夹油量等计算明细。
+- 函数开头的中文说明列出功能、输入、输出。遇到“原地更新”，可在调用前后查看同一份物流表。
 
-0.4 版更新了进料磷分型与酸反应。碱炼单罐模型沿用原有参数。参考中和转化率用于反算综合传质系数，实际值见报告“碱炼反应”。历史工况的基准参数与本次工况分开维护。
+| 工序与代码 | 主要物流 | 重点函数 |
+|---|---|---|
+| 01 [进料换算](neutralization/工序01_进料/进料换算.py) | S1 脱胶油 → S2 预热油 | `estimate_feed` 磷分型，`prepare_feed` 建立组分账 |
+| 02 [磷酸调理](neutralization/工序02_磷酸反应/磷酸调理.py) | S2 与 S3 磷酸 → S4 混合物 → S5 反应罐出油 → S6 调理油 | `acid_treatment` 按[平推流](neutralization/工序02_磷酸反应/平推流.py)求解值扣酸 |
+| 03 [配碱计量](neutralization/工序03_配碱/配碱计量.py) | S7 原碱与 S8 配水 → S9 工作液，与 S6 和可选 S10 混成 S11 | `prepare_lye` 算理论碱、实际碱量和浓度 |
+| 04 [碱炼反应](neutralization/工序04_碱反应/碱炼反应.py) | S11 初混物 → S12 反应罐出料 → S13 待脱皂油 | `neutralize` 串联 [FFA 中和](neutralization/工序04_碱反应/FFA中和.py)和[副皂化](neutralization/工序04_碱反应/副皂化.py) |
+| 05 [离心脱皂](neutralization/工序05_离心脱皂/离心脱皂.py) | S13 与 S27 接触水 → S14 脱皂油、S15 湿皂脚 | `run_primary` 求分相与机械夹油 |
+| 06 [柠檬酸水洗](neutralization/工序06_水洗离心/柠檬酸水洗.py) | S14 与 S16 洗水、S17 柠檬酸 → S18，加入 S28 后分出 S19 湿油、S20 废水 | `run_wash` 做酸化和分配，S20 与 S29 汇为 S23，S21、S22 预留 |
+| 07 [真空干燥](neutralization/工序07_真空干燥/真空干燥.py) | S19 → S24 预热湿油 → S25 成品油、S26 蒸出水 | `run_drying` 核算水分、出口温度和热耗 |
 
-### 接入新的分析程序
+### 参数与配套代码
+
+旧版 `parameters.py` 已按工序拆分。在该工序的 `参数.py` 中查看默认值、单位和取值边界，例如[碱反应参数](neutralization/工序04_碱反应/参数.py)。跨工序使用同一个参数时只定义一次。配碱量的估算和副皂化共用工序 04 的酯键参数。日常试算继续用 [输入.ini](input/输入.ini) 覆盖，避免修改全局初值。
+
+- [公共参数校验](neutralization/公共/参数校验.py) 汇总各组字段，检查重名、缺项、单位范围和互斥输入。[组分与物性](neutralization/公共/组分与物性.py) 提供摩尔质量、反应计量、流股合并与分析指标换算。
+- [物料衡算](neutralization/核算/物料衡算.py) 核对单元及总边界的质量、元素和酰基。[得率与单耗](neutralization/核算/得率与单耗.py) 汇总产品与损失。两者每次运行都会执行。
+- [工况读写](neutralization/接口/工况读写.py)、[中文字段](neutralization/接口/中文字段.py)、[计算报告](neutralization/接口/计算报告.py) 负责文件、标签和页面。修改输入字段名称时同步更新工况文件。样式在同目录的 `report.css`。
+- [副皂化机理方案](docs/副皂化机理方案.md) 说明当前算法和下一步拟引入的动力学。0.5 版只调整组织方式和说明，未启用新动力学。
+
+### 使用 Python 接口
+
+`from neutralization import simulate` 继续有效。直接导入旧内部文件的脚本需要改用下列路径。
 
 下列调用直接在内存中获得完整数值，不写第二份报告。
 
 ```python
 from pathlib import Path
 from neutralization import simulate
-from input.case_io import read_case
+from neutralization.接口.工况读写 import read_case
 
 case, _ = read_case(Path("input/输入.ini"))
 result = simulate(case)
@@ -77,7 +87,7 @@ print(result["summary"]["yield_pct"])
 print(result["reaction"]["ffa_conversion"])
 ```
 
-- [sensitivity.py](neutralization/sensitivity.py) 的 `sensitivity(case)` 做单因素扫描。[prediction.py](neutralization/prediction.py) 的 `evaluate_plan()` 逐点评估候选方案。
-- [calibration.py](neutralization/calibration.py) 的 `calibrate(rows)` 和 `compare_ffa(rows)` 执行历史验证。唯一保留的 JSON 是 [validation/windows.json](validation/windows.json)，存放 93 个历史窗口。来源、筛选口径和电流核对工具见 [验证说明](validation/README.md)。日常计算不读取这个文件。
+- [敏感性.py](neutralization/分析/敏感性.py) 的 `sensitivity(case)` 做单因素扫描。[工况预测.py](neutralization/分析/工况预测.py) 的 `evaluate_plan()` 逐点评估候选方案。
+- [历史标定.py](neutralization/分析/历史标定.py) 的 `calibrate(rows)` 和 `compare_ffa(rows)` 执行历史验证。唯一保留的 JSON 是 [validation/windows.json](validation/windows.json)，存放 93 个历史窗口。来源、筛选口径和电流核对工具见 [验证说明](validation/README.md)。日常计算不读取这个文件。
 - `docs/` 保存此前汇报和推导资料，其中的旧版运行命令仅作历史记录。当前项目使用本页的入口，旧的多份 JSON、CSV 批量导出已移除。
 - `tests/` 使用独立回归样本。改动后在项目根目录运行 `python -B -m unittest discover -s tests`。日常更换输入不会改变测试基准。

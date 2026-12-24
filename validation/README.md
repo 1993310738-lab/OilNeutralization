@@ -9,7 +9,7 @@
 ```python
 import json
 from pathlib import Path
-from neutralization.calibration import calibrate
+from neutralization.分析.历史标定 import calibrate
 
 rows = json.loads(Path("validation/windows.json").read_text(encoding="utf-8"))
 report = calibrate(rows)
@@ -78,7 +78,7 @@ python validation/attach_nano_current.py 'E:\3研二\益海嘉里\3数据分析\
 
 ## 参数与结果
 
-实现见 [calibration.py](../neutralization/calibration.py)。按阶段 5 式（5-48）至（5-51）先用 S14 皂反推参考皂重相分率，再重算轻相和柠檬酸酸化，用 S25 皂反推有效分配系数。每项取 54 个训练结果的中位数，统一用于训练回放和 8 月留出验证。固定的皂脚干基含油率 39.64% 采用阶段 5 的历史初值，原统计口径为 5–7 月另外筛得的 65 个有皂脚水分和含油的样本。该初值不在此数据集内重新估计。
+实现见 [历史标定.py](../neutralization/分析/历史标定.py)。按阶段 5 式（5-48）至（5-51）先用 S14 皂反推参考皂重相分率，再重算轻相和柠檬酸酸化，用 S25 皂反推有效分配系数。每项取 54 个训练结果的中位数，统一用于训练回放和 8 月留出验证。固定的皂脚干基含油率 39.64% 采用阶段 5 的历史初值，原统计口径为 5–7 月另外筛得的 65 个有皂脚水分和含油的样本。该初值不在此数据集内重新估计。
 
 - `parameters` 为两项候选值。`inversions` 记录各训练窗口的反演结果，不能作为同窗预测的已知参数。
 - `training`、`holdout` 分别给出 5–7 月与 8 月的筛选数、排除原因、误差和逐窗预测。`original` 与 `calibrated` 使用实投流量和温度，`feed_only_original` 与 `feed_only_calibrated` 只使用进料信息和模型配方。柠檬酸液用量与浓度在两条路径下均采用假设值。

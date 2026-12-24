@@ -4,17 +4,25 @@ import re
 import unittest
 
 from neutralization import simulate
-from neutralization.display import chinese, STREAMS, COMPONENTS
-from neutralization.parameters import FIELDS
-from CSS.report import render_report
+from neutralization.接口.中文字段 import chinese, STREAMS, COMPONENTS
+from neutralization.公共.参数校验 import FIELDS
+from neutralization.接口.计算报告 import render_report
 from tests.cases import example
 
 
 class OutputTests(unittest.TestCase):
     def setUp(self):
+        """功能　建立当前测试独立使用的样本。
+        输入　self 为本次测试实例。
+        输出　将本项所需的工况或临时路径保存到实例，无返回值。
+        """
         self.case = example("replay")
 
     def test_all_streams_preserve_components_and_units(self):
+        """功能　核对全部物流组成、数值和中文单位。
+        输入　主例结果及指定的参数变化。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         raw = simulate(self.case)
         result = chinese(raw)
         self.assertEqual(len(result["各股物流"]), 29)
@@ -31,6 +39,10 @@ class OutputTests(unittest.TestCase):
                          raw["balance"]["element_residuals_kmol_h"]["Ca"])
 
     def test_reference_is_independent(self):
+        """功能　验证本次投料不改变参考传质系数。
+        输入　主例结果及指定的参数变化。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         a = simulate(self.case)["reaction"]
         b = simulate(dict(self.case, nano_current_a=95, dilution_water_kg_h=420))["reaction"]
         self.assertAlmostEqual(a["cstr"]["k_mix_ref_min"], 650.584156522, places=7)
@@ -42,6 +54,10 @@ class OutputTests(unittest.TestCase):
             simulate(dict(self.case, ref_base_kmol_h=0.01))
 
     def test_explicit_transfer_bypasses_reference(self):
+        """功能　检查直接指定传质系数时跳过参考反算。
+        输入　主例结果及指定的参数变化。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         r = simulate(dict(self.case, ref_base_kmol_h=0.01, ffa_k_mix_ref_min=470))
         self.assertEqual(r["reaction"]["cstr"]["k_mix_ref_min"], 470)
         html = render_report(r, True)
@@ -49,6 +65,10 @@ class OutputTests(unittest.TestCase):
         self.assertNotIn("97.00%", html)
 
     def test_output_labels_and_empty_streams(self):
+        """功能　检查中文展示及零流量标签。
+        输入　主例结果及指定的参数变化。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         for case in [self.case, dict(self.case, ffa_pct=0)]:
             html = render_report(simulate(case), True)
             for word in ("预热脱胶油", "磷酸溶液", "供碱因子", "中性油皂化", "按电流和处理量估计"):

@@ -1,6 +1,6 @@
 """离线稳态工况比较接口。暂不传播状态，不与 DCS 通信。"""
 
-from .model import simulate
+from ..工艺流程 import simulate
 
 DISTURBANCES = {"feed_t_h", "feed_temp_c", "ffa_pct", "phosphorus_ppm", "nano_current_a",
                 "moisture_pct", "impurities_pct", "nhp_p_ppm"}
@@ -9,7 +9,9 @@ CONTROLS = {"acid_excess_pct", "excess_naoh_pct", "working_pct", "reaction_temp_
 
 
 def evaluate_plan(base: dict, scenarios: list) -> list:
-    """逐行评估相互独立的候选稳态点，base 采用配方路径，工况之间不继承输入。
+    """功能　独立求解一组稳态操作方案，不跨时刻传递库存。
+    输入　base 为配方工况，scenarios 中每行可含操纵量 u 与扰动量 d。
+    输出　按输入顺序返回各方案输出、提示、限量标记及质量误差。
 
     每行如 {"u": {"working_pct": 9.5}, "d": {"ffa_pct": 1.2}}。
     输出保留模型风险和操作输入，不将分离效率当作可直接操纵的控制量。

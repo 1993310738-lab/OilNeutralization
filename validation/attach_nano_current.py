@@ -10,7 +10,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from neutralization.calibration import _screen
+from neutralization.分析.历史标定 import _screen
 
 
 TAG = "YKO-GO-OT147CD.AMX2506A.INTSCL"
@@ -19,7 +19,10 @@ KEY = "nano_current_a"
 
 
 def hourly_current(sheet, starts):
-    """每个入选时刻配对起点起的 60 个一分钟时标。缺测、冲突均不插补。"""
+    """功能　核对采样时标及电流有效性，按小时取中位数。
+    输入　sheet 为现场工作表，starts 为候选小时的起始时刻。
+    输出　返回起始时刻到电流中位数 A 的映射，缺测或重复时报错。
+    """
     rows = sheet.iter_rows(values_only=True, max_col=2)
     if next(rows, None) != ("Timestamp", TAG):
         raise ValueError("请检查 Sheet2 的 A、B 列时间和实测电流位号")
@@ -42,6 +45,10 @@ def hourly_current(sheet, starts):
 
 
 def main():
+    """功能　将现场电流与验证窗口比对，仅在显式要求时回写。
+    输入　无函数参数，从命令行读取工作簿路径和可选写回开关。
+    输出　打印差异统计，指定 --write 时更新历史窗口文件，无返回值。
+    """
     from openpyxl import load_workbook
 
     parser = argparse.ArgumentParser(description=__doc__)

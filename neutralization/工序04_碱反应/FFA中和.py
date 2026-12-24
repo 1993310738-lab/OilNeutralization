@@ -1,18 +1,21 @@
 """MX2506A 与一台 2509 罐的等效稳态 FFA 中和。流量按小时，接触时间按分钟。
 
-求解只读反应物库存。物种的消耗、生成仍由 reaction.neutralize 中的 consume 完成。
+求解只读反应物库存。物种的消耗、生成仍由 碱炼反应.neutralize 中的 consume 完成。
 """
 
 from math import isfinite
 
 
-# 基准数据由 parameters.py 统一校验和传入。这里只保留数值求解容差与迭代上限。
+# 基准数据由 公共/参数校验.py 统一校验和传入。这里只保留数值求解容差与迭代上限。
 RESIDUAL_TOLERANCE = 1e-13  # 无量纲方程残差容限
 MAX_ITERATIONS = 80         # 二分求解最多步数，与反应时间无关
 
 
 def reference_transfer(p):
-    """在独立参考点反算综合传质系数（min⁻¹），参考转化率仅用于此处。"""
+    """功能　从独立参考点反求单罐综合传质系数。
+    输入　p 中的参考转化率、流量、时间、余碱与半饱和浓度。
+    输出　返回参考传质系数 min⁻¹，参考供碱不足时拒绝反算。
+    """
     x_ref = p["ffa_conversion"]  # 假设的参考转化率，分率
     q_ref = p["ref_lye_m3_h"]   # 参考碱液体积流量，m³/h
     remaining = p["ref_base_kmol_h"] - p["ref_ffa_kmol_h"] * x_ref  # 反应后余碱，kmol/h
@@ -25,7 +28,9 @@ def reference_transfer(p):
 
 
 def mixing_intensity(p):
-    """返回无量纲综合传质修正及来源。罐搅拌固定，随基准一并吸收。
+    """功能　优先取手动倍率，否则按单位进油量电流修正或回退到参考值。
+    输入　p 中的进油量、电流、参考负荷、指数和可选手动倍率。
+    输出　返回混合倍率与来源标记组成的二元组。
 
     电流按湿基进油量归一，仅表示相对负荷，不把 A 当作 kW。
     指数作用一次，不再另乘转速、压力、粒径或功率修正。
@@ -50,7 +55,12 @@ def mixing_intensity(p):
 
 
 def _bisect(ffa, base, q_b, da, kb):
-    """求解 x = Da·f(x)·(1-x)，左增右减，根在化学计量边界以内。"""
+    """功能　在计量上限内二分求解供碱与转化率耦合的稳态方程。
+    输入　ffa、base 为入口脂肪酸及可用碱 kmol/h，q_b 为碱液 m³/h，da 为达姆科勒数，kb 为半饱和浓度 kmol/m³。
+    输出　返回中和转化分率与迭代次数，未收敛时报错。
+
+    约束方程为 x = Da·f(x)·(1−x)。
+    """
     # ffa、base 为入口脂肪酸、可用碱（kmol/h），q_b 为碱液体积流量（m³/h）。
     # da 为供碱充分时的达姆科勒数，kb 为半饱和浓度（kmol/m³）。
     if min(ffa, base, q_b, da) <= 0:
@@ -70,7 +80,10 @@ def _bisect(ffa, base, q_b, da, kb):
 
 
 def solve_ffa_cstr(p, oil_kg_h, lye, ffa_in, available):
-    """输入 FFA、优先反应后可用碱（kmol/h）。返回反应进度及可复核的中间量。"""
+    """功能　结合碱油体积比、混合倍率和有效余碱求单罐反应进度。
+    输入　p 为动力学参数，oil_kg_h 为酸调理油流量，lye 为配碱结果，ffa_in 与 available 分别为脂肪酸和余碱 kmol/h。
+    输出　返回反应进度、计量上限、传质和求解诊断，不在此扣碱。
+    """
     # 1. 计算体积比,为了描述碱液分散到油相后所能形成的接触面积。
     q_o = oil_kg_h / p["oil_density_kg_m3"]  # 酸调理油体积流量，m³/h
     q_b = lye["solution_l_h"] / 1000.0      # 工作碱液体积流量，m³/h（含可选独立预配碱）

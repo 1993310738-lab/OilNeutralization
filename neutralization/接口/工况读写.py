@@ -5,8 +5,8 @@ import os
 import re
 from tempfile import NamedTemporaryFile
 
-from neutralization.display import MODES, input_name, message
-from neutralization.parameters import FIELDS
+from neutralization.接口.中文字段 import MODES, input_name, message
+from neutralization.公共.参数校验 import FIELDS
 
 # 在这里定义哪些值随“使用实测工况”开关启停。新增模型参数自动放入模型参数节。
 SECTIONS = {
@@ -25,10 +25,18 @@ ENUMS = {"ffa_model": ("cstr", "legacy"), "foots_basis": ("dry", "wet", "entrain
 
 
 def section_of(key):
+    """功能　查询参数应写入工况文件的哪个分组。
+    输入　key 为参数内部名称。
+    输出　返回分组名称，未单列的参数归入模型参数。
+    """
     return SECTION_OF.get(key, "模型参数")
 
 
 def _parse_value(key, text):
+    """功能　把单个中文枚举值或数字文本转成模型可用值。
+    输入　key 为字段名，text 为等号右侧非空文本。
+    输出　返回枚举代码或浮点数，无法识别时提示填写要求。
+    """
     if key in ENUMS:
         choices = {MODES[item]: item for item in ENUMS[key]}
         if text not in choices:
@@ -41,7 +49,10 @@ def _parse_value(key, text):
 
 
 def read_case(path):
-    """读取一个工况。空项不传给求解器，保留零值和用户实际指定的参数。"""
+    """功能　读取中文工况，判断实测开关，区分零值与留空。
+    输入　path 为输入文件路径对象。
+    输出　返回工况字典和是否启用实测值的布尔标记，格式错误时报错。
+    """
     cfg = configparser.ConfigParser(interpolation=None, delimiters=("=",), empty_lines_in_values=False)
     cfg.optionxform = str  # 保持单位中 K、P 和 A 等的大小写
     try:
@@ -76,15 +87,25 @@ def read_case(path):
 
 
 def explain_error(exc):
-    """把求解器的内部字段换成用户能在输入文件里找到的名称。"""
+    """功能　把异常文本中的程序参数名转换为中文。
+    输入　exc 为读取或计算异常。
+    输出　返回供控制台显示的中文错误信息。
+    """
     def replace(match):
+        """功能　替换错误消息中的一个字段或枚举值。
+        输入　match 为外层正则表达式的匹配对象。
+        输出　返回匹配到的中文名称或原文。
+        """
         key = match.group()
         return input_name(key) if key in FIELDS else MODES.get(key, key)
     return message(re.sub(r"[a-z][a-z0-9_]*", replace, str(exc)))
 
 
 def save_report(path, html):
-    """写入同一目录的临时文件。计算或写入失败时保留上次成功的报告。"""
+    """功能　将完整报告写入临时文件，成功后原子替换旧报告。
+    输入　path 为目标路径对象，html 为报告字符串。
+    输出　更新目标文件，不返回数值，写入失败时清理临时文件。
+    """
     target = NamedTemporaryFile(mode="w", encoding="utf-8", dir=str(path.parent),
                                 prefix=".中和报告-", suffix=".tmp", delete=False)
     try:

@@ -2,7 +2,7 @@
 
 import re
 
-from .parameters import FIELDS
+from ..公共.参数校验 import FIELDS
 
 # 顺序对应物料衡算中的 S1 至 S29。预留流股始终保留，零流量的浓度无定义。
 STREAMS = {"S" + str(i): name for i, name in enumerate((
@@ -163,7 +163,10 @@ INPUT_NAMES = dict(
 
 
 def message(text):
-    """翻译告警中的简称，设备位号和计量单位原样保留。"""
+    """功能　把告警中的流股编号和组分简称转换成中文。
+    输入　text 为原始提示文本。
+    输出　返回保留设备位号与工程单位的中文提示。
+    """
     text = re.sub(r"\bS\d+", lambda m: STREAMS.get(m.group(), m.group()), text)
     for old, new in (("FFA", "游离脂肪酸"), ("NHP", "非水化磷脂"), ("TAG", "中性油"),
                      ("NaOH", "氢氧化钠"), ("CaPA", "磷脂酸钙"), ("MgPA", "磷脂酸镁"),
@@ -173,7 +176,10 @@ def message(text):
 
 
 def input_name(key):
-    """输入的参考值与输出的实际结果同名时，按所在位置区分。"""
+    """功能　由参数定义和显示别名生成带单位的输入名称。
+    输入　key 为程序内部参数键。
+    输出　返回工况文件及报告共用的中文字段名。
+    """
     field = FIELDS[key]
     name = INPUT_NAMES.get(key, message(field.label.split("，")[0]))
     unit = {"0–1": "分率", "枚举": "", "1": ""}.get(field.unit, field.unit)
@@ -183,6 +189,10 @@ def input_name(key):
 
 
 def label(key, parent=""):
+    """功能　根据层级区分输入、反应结果、物流、元素和化验指标的含义。
+    输入　key 为当前字段，parent 为父级字段名。
+    输出　返回中文标签，未定义的字段会报错。
+    """
     if parent in ("inputs", "specified", "recipe", "scans", "fields", "parameters", "inversions") and key in FIELDS:
         return input_name(key)
     if parent == "pfr" and key == "acid_temp_c":
@@ -216,7 +226,10 @@ def label(key, parent=""):
 
 
 def chinese(value, parent=""):
-    """给字典、试算列表、历史统计和表格行生成中文副本，不改动求解结果。"""
+    """功能　递归转换字段名、布尔值、枚举值和告警文本。
+    输入　value 为原值、列表或字典，parent 为所在层级。
+    输出　返回中文展示副本，原始数值不变。
+    """
     if isinstance(value, dict):
         result = {}
         # 单次工况先给得率、主要产物和反应结果，完整参数留在末尾供追溯。

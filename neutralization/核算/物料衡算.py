@@ -2,7 +2,7 @@
 
 from math import fsum, isfinite
 
-from .chemistry import ATOMIC, M, add, amount, capacity, flow
+from ..公共.组分与物性 import ATOMIC, M, add, amount, flow
 
 INLETS = (1, 3, 7, 8, 10, 16, 17, 27, 28)
 OUTLETS = (15, 23, 25, 26)
@@ -27,17 +27,30 @@ UNITS = {
 
 
 def _check(label, left, right):
+    """功能　按统一容差检查守恒。
+    输入　label 为核算名称，left 和 right 为同单位的入口量与出口量。
+    输出　返回入口减出口之差，超限时抛出带核算位置的异常。
+    """
     if not isfinite(right) or abs(left - right) > 1e-9 * max(1.0, abs(left)):
         raise ArithmeticError("{} 不闭合，入口 {}，出口 {}".format(label, left, right))
     return left - right
 
 
 def _totals(s, indices):
+    """功能　选择指定物流并按组分合并。
+    输入　s 为整段物流，indices 为参与核算的编号序列。
+    输出　返回合计组分流量字典，kg/h。
+    """
     return add(*(s[j] for j in indices))
 
 
 def audit(s, reaction):
-    """式 3-86 至 3-91。先检查单元以定位错误，再独立检查总边界。"""
+    """功能　依次核查单元和全段质量、元素、脂肪酰基、中性油损失及产皂。
+    输入　s 为全部物流，reaction 为反应结果。
+    输出　返回各项衡算残差和总质量相对误差，出现异常直接报错。
+
+    式 3-86 至 3-91。先检查单元以定位错误，再独立检查总边界。
+    """
     for i, stream in s.items():
         for component, value in stream.items():
             if not isfinite(value) or value < -1e-9:
@@ -67,42 +80,4 @@ def audit(s, reaction):
         "residual_kg_h": mass_error, "relative_error_pct": abs(mass_error) / flow(inc) * 100,
         "unit_residuals_kg_h": unit_errors, "element_residuals_kmol_h": element_errors,
         "tag_loss_residual_kg_h": tag_error,
-    }
-
-
-def empirical_loss(tl):
-    """2020 年版二厂表的经验最大炼耗，单位 %。"""
-    return 0.30 + 1.25 * tl if tl < 4 else 1.35 * tl
-
-
-def summarize(s, streams, p, lye, drying):
-    """模型按 S25 湿基计得率，另列中性油回收。沉淀差暂取零。"""
-    feed, product = streams["S1"], streams["S25"]
-    mass = feed["mass_kg_h"]  # 脱胶油湿基进料量，kg/h
-    y = 100 * product["mass_kg_h"] / mass  # 中和油湿基得率，%
-    # 按工厂经验口径折算的理论炼耗，%
-    tl = (feed["ffa_pct"] - product["ffa_pct"]
-          + 0.0025 * (feed["phosphorus_ppm"] - product["phosphorus_ppm"])
-          + feed["moisture_pct"] - product["moisture_pct"]
-          + feed["impurities_pct"] - product["impurities_pct"] + 0.30)
-    # 式 3-94 的 CL02 历史中位数，用于指标交叉核对，不用于估参。
-    ffa_reference = empirical_loss(feed["ffa_pct"] + 0.7907875)
-    # 按每吨进料油统计的消耗与排放，kg/t
-    per_tonne = {
-        "phosphoric_acid": s[3]["A"], "naoh": lye["pure_naoh_kg_h"],
-        "citric_acid": s[17]["C0"], "wash_water": flow(s[16]),
-        "process_water": fsum(flow(s[i]) for i in (8, 16, 27, 28)),
-        "wastewater": flow(s[23]), "steam_2516": drying["steam_kg_h"],
-    }
-    return {
-        "product_kg_h": flow(s[25]), "yield_pct": y, "loss_pct": 100 - y,
-        "tag_recovery_pct": 100 * s[25]["TAG"] / s[1]["TAG"],
-        "foots_pct": 100 * flow(s[15]) / mass, "wastewater_pct": 100 * flow(s[23]) / mass,
-        "foots_kg_h": flow(s[15]), "wastewater_kg_h": flow(s[23]),
-        "vapor_kg_h": flow(s[26]), "tl_pct": tl, "empirical_loss_pct": empirical_loss(tl),
-        "ffa_reference_loss_pct": ffa_reference,
-        "consumption_kg_t": {k: v / p["feed_t_h"] for k, v in per_tonne.items()},
-        "feed_heating_kw": capacity(s[1], p) * (p["acid_temp_c"] - p["feed_temp_c"]) / 3600,
-        "separator_heating_kw": (capacity(s[12], p)
-                                 * (p["separator_temp_c"] - p["reaction_temp_c"]) / 3600),
     }

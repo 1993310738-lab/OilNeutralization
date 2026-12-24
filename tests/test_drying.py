@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from neutralization.model import simulate
+from neutralization.工艺流程 import simulate
 
 
 CASE = dict(feed_t_h=33.108177534490814, ffa_pct=0.86, phosphorus_ppm=145,
@@ -12,7 +12,12 @@ CASE = dict(feed_t_h=33.108177534490814, ffa_pct=0.86, phosphorus_ppm=145,
 
 class DryingTests(unittest.TestCase):
     def test_stage5_reference(self):
-        """式 5-32 至 5-37。回归平推流升级后的计算值，罐温测点仅用于核对。"""
+        """功能　核对主例的干燥温度和热耗。
+        输入　干燥测试工况与对应的水分或热量条件。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+
+        式 5-32 至 5-37。回归平推流升级后的计算值，罐温测点仅用于核对。
+        """
         result = simulate(dict(
             CASE, acid_solution_kg_h=13.249494361815357,
             lye_stock_kg_h=145.99089624239133, dilution_water_kg_h=346.08763986031215,
@@ -29,6 +34,10 @@ class DryingTests(unittest.TestCase):
         json.dumps(d, allow_nan=False)
 
     def test_target_and_dry_matter(self):
+        """功能　验证目标水分与干物质守恒。
+        输入　干燥测试工况与对应的水分或热量条件。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         result = simulate(dict(CASE, product_moisture_target_pct=0.025))
         streams = result["streams"]
         self.assertAlmostEqual(streams["S25"]["moisture_pct"], 0.025)
@@ -43,12 +52,20 @@ class DryingTests(unittest.TestCase):
         self.assertAlmostEqual(result["drying"]["evaporation_fraction"], vapor["W"] / hot["W"])
 
     def test_target_does_not_add_water(self):
+        """功能　检查干燥器不会为达到目标而补水。
+        输入　干燥测试工况与对应的水分或热量条件。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         result = simulate(dict(CASE, product_moisture_target_pct=3))
         self.assertEqual(result["drying"]["evaporation_kg_h"], 0)
         self.assertLess(result["streams"]["S25"]["moisture_pct"], 3)
         self.assertAlmostEqual(result["drying"]["outlet_temp_c"], 95)
 
     def test_no_inlet_water(self):
+        """功能　核对零水分入口时的蒸发量。
+        输入　干燥测试工况与对应的水分或热量条件。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         result = simulate(dict(CASE, wash_water_carry=0, product_moisture_target_pct=0))
         self.assertIsNone(result["drying"]["evaporation_fraction"])
         self.assertEqual(result["drying"]["evaporation_kw"], 0)
@@ -56,6 +73,10 @@ class DryingTests(unittest.TestCase):
         self.assertEqual(result["streams"]["S25"]["moisture_pct"], 0)
 
     def test_measured_temperature_is_diagnostic(self):
+        """功能　验证实测温度仅参与核对。
+        输入　干燥测试工况与对应的水分或热量条件。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         base = simulate(CASE)["drying"]
         self.assertIsNone(base["observed_net_kw"])
         d = simulate(dict(CASE, dryer_observed_temp_c=base["outlet_temp_c"],
@@ -70,12 +91,20 @@ class DryingTests(unittest.TestCase):
                                8 * 3600 / (0.9 * 2133))
 
     def test_recovery_limited_to_preheater(self):
+        """功能　检查回收热只抵扣预热需求。
+        输入　干燥测试工况与对应的水分或热量条件。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         d = simulate(dict(CASE, recovered_heat_kw=500))["drying"]
         self.assertEqual(d["recovered_heat_used_kw"], d["preheat_kw"])
         self.assertEqual(d["steam_kg_h"], 0)
         self.assertGreater(d["evaporation_kw"], 0)
 
     def test_infeasible_heat_balance(self):
+        """功能　验证不可行热平衡被拒绝。
+        输入　干燥测试工况与对应的水分或热量条件。
+        输出　通过时无返回值，失败时由测试框架报告断言差异。
+        """
         with self.assertRaisesRegex(ValueError, "干燥能量不可行"):
             simulate(dict(CASE, dryer_loss_kw=2000))
 

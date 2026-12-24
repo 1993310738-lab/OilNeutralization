@@ -6,9 +6,9 @@ from math import isfinite
 from pathlib import Path
 
 from neutralization import __version__
-from input.case_io import section_of
-from neutralization.display import LABELS, STREAMS, chinese, input_name
-from neutralization.parameters import ALTERNATIVES
+from neutralization.接口.工况读写 import section_of
+from neutralization.接口.中文字段 import LABELS, STREAMS, chinese, input_name
+from neutralization.公共.参数校验 import ALTERNATIVES
 
 # 表内仅列油相主线。辅料、外排、预留支路和全部组分在物流明细中逐股展开。
 OIL_PATH = ("S1", "S5", "S12", "S14", "S19", "S25")
@@ -18,6 +18,10 @@ COLUMNS = (("mass_kg_h", ",.3f"), ("temperature_c", ".2f"), ("ffa_pct", ".5f"),
 
 
 def _value(value, fmt=".8g"):
+    """功能　格式化并转义单个显示值，数值悬停时展示原始精度。
+    输入　value 为数值、文本或空值，fmt 为数字显示格式。
+    输出　返回安全的页面片段，未定义值显示为横线。
+    """
     if value is None:
         return "—"
     if isinstance(value, (int, float)):
@@ -28,6 +32,10 @@ def _value(value, fmt=".8g"):
 
 
 def _table(headings, rows):
+    """功能　生成带表头和横向滚动容器的表格。
+    输入　headings 为列标题，rows 为已经处理的各行单元格片段。
+    输出　返回完整表格的 HTML 字符串。
+    """
     head = "".join("<th>{}</th>".format(escape(name)) for name in headings)
     body = "".join("<tr>" + "".join("<td>{}</td>".format(cell) for cell in row)
                    + "</tr>" for row in rows)
@@ -36,11 +44,18 @@ def _table(headings, rows):
 
 
 def _details(title, content):
+    """功能　将内容包装为可展开的明细区。
+    输入　title 为标题，content 为已渲染页面内容。
+    输出　返回带标题的折叠区域 HTML。
+    """
     return "<details><summary>{}</summary>{}</details>".format(escape(title), content)
 
 
 def _metrics(items):
-    """同级数字放在一张表，反应进度、逐步余碱等子表单独展开。"""
+    """功能　把同级指标整理成表格，子字典递归展开。
+    输入　items 为使用中文键的指标字典。
+    输出　返回表格与嵌套明细的 HTML。
+    """
     rows, groups = [], []
     for name, value in items.items():
         if isinstance(value, dict):
@@ -51,6 +66,10 @@ def _metrics(items):
 
 
 def _streams(streams, tags):
+    """功能　按给定顺序显示物流量、温度及主要化验指标。
+    输入　streams 为原始物流明细，tags 为需要显示的物流编号序列。
+    输出　返回带中文物流名的表格 HTML。
+    """
     headers = ("物流", "流量 kg/h", "温度 °C", "游离脂肪酸 %", "皂 ppm", "磷 ppm", "水分 %")
     rows = [(STREAMS[tag],) + tuple(_value(streams[tag][key], fmt) for key, fmt in COLUMNS)
             for tag in tags]
@@ -58,7 +77,10 @@ def _streams(streams, tags):
 
 
 def _settings(result):
-    """列出参数来源。实投覆盖的配方默认值不可误读为现场工作浓度。"""
+    """功能　标记用户指定、默认、换算和未采用的工况参数。
+    输入　result 为模拟结果，包含输入与来源。
+    输出　返回参数名、分组、来源和数值的表格 HTML。
+    """
     inputs = result["inputs"]
     unused = {key for actual, controls in ALTERNATIVES if inputs[actual] is not None
               for key in controls}
@@ -83,7 +105,10 @@ def _settings(result):
 
 
 def render_report(result, measured):
-    """不依赖网络或外部脚本。所有样式随报告一起保存。"""
+    """功能　汇总一次模拟的全部报告章节并内嵌样式。
+    输入　result 为求解结果，measured 为是否启用实测的标记。
+    输出　返回独立 HTML 文本，不写入磁盘。
+    """
     css = Path(__file__).with_name("report.css").read_text(encoding="utf-8")
     data = {key: chinese(value, key) for key, value in result.items()
             if key not in ("inputs", "default_keys")}

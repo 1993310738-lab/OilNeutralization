@@ -46,9 +46,9 @@ def main():
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("workbook", help="纳米中和点位_处理后.xlsx 的路径")
-    parser.add_argument("--write", action="store_true", help="核对通过后写回 data/windows.json")
+    parser.add_argument("--write", action="store_true", help="核对通过后写回 validation/windows.json")
     args = parser.parse_args()
-    path = ROOT / "data" / "windows.json"
+    path = Path(__file__).with_name("windows.json")
     raw = path.read_bytes()
     rows = json.loads(raw.decode("utf-8"))
     selected, _, _ = _screen(rows)

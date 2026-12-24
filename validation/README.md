@@ -11,13 +11,13 @@ import json
 from pathlib import Path
 from neutralization.calibration import calibrate
 
-rows = json.loads(Path("data/windows.json").read_text(encoding="utf-8"))
+rows = json.loads(Path("validation/windows.json").read_text(encoding="utf-8"))
 report = calibrate(rows)
 print(report["parameters"])
 print(report["holdout"]["calibrated"]["s25_soap_ppm"])
 ```
 
-用 [当前版本回放结果](../results/calibration.json) 核对两项候选参数和 8 月留出误差。单元测试同时覆盖原参数、仅进料路径、反演可行性、留出集隔离和缺测处理。
+用上方代码的输出核对两项候选参数和 8 月留出误差。单元测试同时覆盖原参数、仅进料路径、反演可行性、留出集隔离和缺测处理。
 
 ## 数据来源和配对
 
@@ -57,7 +57,7 @@ print(report["holdout"]["calibrated"]["s25_soap_ppm"])
 如需从现场原表核查配对，可在装有 openpyxl 的环境中，从项目根目录运行以下命令。默认只报告差异，加 `--write` 才会更新候选时段的 `operation.nano_current_a`。缺测、重复时标或位号不符时工具停止，不写回文件。日常仿真和验证无需这个依赖。
 
 ```powershell
-python tools/attach_nano_current.py 'E:\3研二\益海嘉里\3数据分析\纳米中和\纳米中和点位_处理后.xlsx'
+python validation/attach_nano_current.py 'E:\3研二\益海嘉里\3数据分析\纳米中和\纳米中和点位_处理后.xlsx'
 ```
 
 ## 运行筛选

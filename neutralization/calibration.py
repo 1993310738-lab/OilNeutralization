@@ -220,7 +220,7 @@ def _diagnostics(training, holdout, extra, parameters, ffa_model):
 
 
 def calibrate(rows, ffa_model="cstr"):
-    """读取 windows.json 解码后的记录列表，返回可序列化的参数、预测与误差报告。
+    """读取历史窗口记录列表，返回可序列化的参数、预测与误差报告。
 
     遇到物理不可行的反演时报出时刻，不按化验误差删除训练行。
     训练与留出集的前向计算仅使用训练集两项中位数或模型原值。

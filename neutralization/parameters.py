@@ -1,17 +1,9 @@
-"""统一管理输入名称、单位、模型初值和边界。前端、CLI 与标定共用。"""
+"""统一管理输入名称、单位、模型初值和边界。日常计算与历史标定共用。"""
 
-import json
-from pathlib import Path
 from math import isfinite
 from collections import namedtuple
 
 from .chemistry import AV_TO_FFA
-
-# 基准与本次操作输入分开。只在导入时读取一次，单次 simulate 可覆盖各基准字段。
-_REFERENCE = json.loads(Path(__file__).with_name("ffa_reference.json").read_text(encoding="utf-8-sig"))
-_OBS = _REFERENCE["实测"]
-_BAL = _REFERENCE["由参考工况物料衡算得到"]
-_ASSUMED = _REFERENCE["工程假设待标定"]
 
 Field = namedtuple("Field", "default unit label low high")
 
@@ -31,6 +23,9 @@ def percent(value, label):
 def temp(value, label):
     return field(value, "°C", label, low=-273.15)
 
+
+# 反算和当次求解共用的余碱半饱和浓度初值，kmol/m³，工程假设待标定。
+REFERENCE_KB = 0.05
 
 # None 表示外部指定或由模型求解。原料性质没有隐含的工厂默认值。
 FIELDS = {
@@ -63,19 +58,21 @@ FIELDS = {
     "reaction_temp_c": temp(76, "有效反应温度，不使用离心前 TT2512"),
     "reaction_time_min": field(5, "min", "碱反应有效接触时间"),
     "ffa_model": field("cstr", "枚举", "cstr 单罐传质中和，legacy 旧时间模型"),
-    # 下面是固定的标定基准。修改当次进料、投碱量或电流时不应改动这组数据。
-    "ref_feed_t_h": field(_OBS["脱胶油进料量（t/h）"], "t/h", "参考进油量"),
-    "ref_current_a": field(_OBS["纳米中和电流中位数（A）"], "A", "参考纳米中和电流"),
-    "ref_oil_m3_h": field(_BAL["酸调理油体积流量（m³/h）"], "m³/h", "参考酸调理油体积流量"),
-    "ref_lye_m3_h": field(_BAL["工作碱液体积流量（m³/h）"], "m³/h", "参考碱液体积流量"),
-    "ref_ffa_kmol_h": field(_BAL["入口游离脂肪酸（kmol/h）"], "kmol/h", "参考入口游离脂肪酸"),
-    "ref_base_kmol_h": field(_BAL["前两步后可用氢氧化钠（kmol/h）"], "kmol/h", "参考可用氢氧化钠"),
-    "ref_time_min": field(_ASSUMED["参考接触时间（min）"], "min", "反算传质系数的参考接触时间"),
-    "ref_kb_kmol_m3": field(_ASSUMED["参考余碱半饱和浓度（kmol/m³）"], "kmol/m³", "反算用余碱半饱和浓度"),
-    "ffa_conversion": fraction(_ASSUMED["参考中和转化率（分率）"], "参考中和转化率，单罐模型仅用于反算传质系数"),
+    # 固定参考工况为 2026-05-04 08:00。以下两项为现场实测，与当次输入独立。
+    "ref_feed_t_h": field(33.108177534490814, "t/h", "参考进油量"),
+    "ref_current_a": field(118.31384699046615, "A", "参考纳米中和电流"),
+    # 同一时段物料衡算得到的体积流量和摩尔流量。
+    "ref_oil_m3_h": field(37.63798526005981, "m³/h", "参考酸调理油体积流量"),
+    "ref_lye_m3_h": field(0.4461274126044455, "m³/h", "参考碱液体积流量"),
+    "ref_ffa_kmol_h": field(1.0080091436786502, "kmol/h", "参考入口游离脂肪酸"),
+    "ref_base_kmol_h": field(1.09365081101881, "kmol/h", "参考可用氢氧化钠"),
+    # 反算综合传质系数的工程假设，待标定。参考转化率与本次计算结果分开。
+    "ref_time_min": field(5, "min", "反算传质系数的参考接触时间"),
+    "ref_kb_kmol_m3": field(REFERENCE_KB, "kmol/m³", "反算用余碱半饱和浓度"),
+    "ffa_conversion": fraction(0.97, "参考中和转化率，单罐模型仅用于反算传质系数"),
     # 本次工况可以单独改变传质系数、供碱响应或混合条件。
     "ffa_k_mix_ref_min": field(None, "min⁻¹", "参考综合传质系数，省略则由参考转化率反算"),
-    "ffa_kb_kmol_m3": field(_ASSUMED["参考余碱半饱和浓度（kmol/m³）"], "kmol/m³", "余碱半饱和浓度，默认-待标定"),
+    "ffa_kb_kmol_m3": field(REFERENCE_KB, "kmol/m³", "余碱半饱和浓度，默认-待标定"),
     "oil_density_kg_m3": field(880, "kg/m³", "S6 油相参考密度，默认-待标定"),
     "nano_current_a": field(None, "A", "正常投运 MX2506A 的电流，中位数或稳态值"),
     "mixing_factor": field(None, "1", "直接给综合混合倍率，和电流二选一，均缺时取 1"),
@@ -129,6 +126,16 @@ FIELDS = {
     "dryer_heat_kw": field(0, "kW", "罐内外部供热"),
     "dryer_loss_kw": field(0, "kW", "干燥罐散热"),
 }
+
+# 实测值与对应配方不能同时输入，报告也用此表标识未采用的默认值。
+ALTERNATIVES = (
+    ("acid_solution_kg_h", ("acid_excess_pct",)),
+    ("lye_stock_kg_h", ("excess_naoh_pct", "working_pct")),
+    ("wash_water_kg_h", ("wash_water_pct",)),
+    ("citric_solution_kg_h", ("citric_kg_t",)),
+    ("wet_oil_target_pct", ("wash_water_carry",)),
+    ("product_moisture_target_pct", ("evaporation_fraction",)),
+)
 
 REQUIRED = ("feed_t_h", "phosphorus_ppm", "moisture_pct", "impurities_pct")
 POSITIVE = ("ref_feed_t_h", "ref_current_a", "ref_oil_m3_h", "ref_lye_m3_h",
@@ -197,14 +204,7 @@ def resolve(case: dict) -> dict:
         raise ValueError("使用 S10 时请明示 S7、S8 实投量，仅预配时两项填 0")
     if not paired and p["working_pct"] > p["stock_pct"]:
         raise ValueError("配方工作液浓度不可高于原液浓度")
-    for observed, controls in [
-        ("acid_solution_kg_h", ("acid_excess_pct",)),
-        ("lye_stock_kg_h", ("excess_naoh_pct", "working_pct")),
-        ("wash_water_kg_h", ("wash_water_pct",)),
-        ("citric_solution_kg_h", ("citric_kg_t",)),
-        ("wet_oil_target_pct", ("wash_water_carry",)),
-        ("product_moisture_target_pct", ("evaporation_fraction",)),
-    ]:
+    for observed, controls in ALTERNATIVES:
         for control in controls:
             if p[observed] is not None and control in case:
                 raise ValueError("{} 与 {} 不可同时指定".format(observed, control))

@@ -3,19 +3,16 @@
 import json
 import unittest
 from copy import deepcopy
-from pathlib import Path
+from tests.cases import historical_rows, CANDIDATE
 
 from neutralization.calibration import calibrate, compare_ffa, _case
-
-
-DATA = Path(__file__).resolve().parents[1] / "data" / "windows.json"
 
 
 class CalibrationTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.rows = json.loads(DATA.read_text(encoding="utf-8"))
+        cls.rows = historical_rows()
         # 原阶段 5 的数值基线永久保留。新版另测反应机理、配对与留出边界。
         cls.report = calibrate(cls.rows, ffa_model="legacy")
 
@@ -118,10 +115,9 @@ class CalibrationTests(unittest.TestCase):
 
     def test_candidate_matches_cstr_training_only(self):
         report = calibrate(self.rows)
-        candidate = DATA.parents[1] / "examples" / "candidate.json"
-        sample = json.loads(candidate.read_text(encoding="utf-8"))
+        self.assertEqual(set(report["parameters"]), set(CANDIDATE))
         for key, value in report["parameters"].items():
-            self.assertAlmostEqual(sample[key], value, places=9)
+            self.assertAlmostEqual(CANDIDATE[key], value, places=9)
         self.assertEqual(sum(r["mixing_source"] == "reference"
                              for r in report["holdout"]["predictions"]), 13)
 

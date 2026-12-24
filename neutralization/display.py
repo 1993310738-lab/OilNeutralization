@@ -1,9 +1,6 @@
 """中文展示层。保留模拟器原有的字典接口，显示时才转换字段、物流名与枚举值。"""
 
-import json
 import re
-from pathlib import Path
-from unicodedata import east_asian_width
 
 from .parameters import FIELDS
 
@@ -144,16 +141,16 @@ INPUT_NAMES = dict(
     product_moisture_target_pct="中和油目标水分", tag_conversion="参考中性油皂化率",
     nhp_efficiency="未反应非水化磷脂参考重相分率", impurity_efficiency="杂质参考重相分率",
     ffa_entrainment="游离脂肪酸参考重相分率", ffa_model="中和算法", foots_basis="皂脚含油核算基准", ffa_conversion="参考中和转化率",
-                   ffa_k_mix_ref_min="直接给定的参考综合传质系数", ffa_pct="进料游离脂肪酸含量",
-                   soap_efficiency="参考一次离心脱皂率", nano_current_a="纳米中和运行电流",
-                   mixing_factor="手动指定混合倍率", working_pct="配方工作碱液浓度",
-                   phosphorus_ppm="进料总磷", moisture_pct="进料水分", impurities_pct="进料杂质",
-                   acid_temp_c="加酸前预热温度", lye_stock_kg_h="实投原碱液流量",
-                   dilution_water_kg_h="配碱水流量", acid_solution_kg_h="实投磷酸溶液流量",
-                   reaction_time_min="碱反应接触时间", reaction_temp_c="碱反应温度",
-                   separator_temp_c="一次离心入口温度", backpressure_kpa="轻相背压",
-                   wash_water_kg_h="实投洗涤水量", dryer_pressure_kpa="干燥器绝压",
-                   excess_naoh_pct="超量碱占进油质量比", soap_partition="水洗皂分配系数")
+    ffa_k_mix_ref_min="直接给定的参考综合传质系数", ffa_pct="进料游离脂肪酸含量",
+    soap_efficiency="参考一次离心脱皂率", nano_current_a="纳米中和运行电流",
+    mixing_factor="手动指定混合倍率", working_pct="配方工作碱液浓度",
+    phosphorus_ppm="进料总磷", moisture_pct="进料水分", impurities_pct="进料杂质",
+    acid_temp_c="加酸前预热温度", lye_stock_kg_h="实投原碱液流量",
+    dilution_water_kg_h="配碱水流量", acid_solution_kg_h="实投磷酸溶液流量",
+    reaction_time_min="碱反应接触时间", reaction_temp_c="碱反应温度",
+    separator_temp_c="一次离心入口温度", backpressure_kpa="轻相背压",
+    wash_water_kg_h="实投洗涤水量", dryer_pressure_kpa="干燥器绝压",
+    excess_naoh_pct="超量碱占进油质量比", soap_partition="水洗皂分配系数")
 
 
 def message(text):
@@ -179,6 +176,8 @@ def input_name(key):
 def label(key, parent=""):
     if parent in ("inputs", "specified", "recipe", "scans", "fields", "parameters", "inversions") and key in FIELDS:
         return input_name(key)
+    if key == "actual_excess_pct":
+        return "相对理论磷酸超量（%）" if parent == "acid" else "超量碱占进油质量比（%）"
     if parent == "element_residuals_kmol_h":
         return ELEMENTS[key]
     if parent in ("components_kg_h", "heavy_fractions"):
@@ -240,59 +239,3 @@ def chinese(value, parent=""):
             return message(value)
         return MODES.get(value, value)
     return value
-
-
-def save_chinese(directory, name, data):
-    """保存可直接阅读的中文结果，目录由调用脚本决定。"""
-    folder = Path(directory) / "中文"
-    folder.mkdir(parents=True, exist_ok=True)
-    path = folder / (name + ".json")
-    path.write_text(json.dumps(chinese(data), ensure_ascii=False, indent=2, allow_nan=False)
-                    + "\n", encoding="utf-8")
-    return path
-
-
-def show_table(headers, rows):
-    """按中英文字符宽度对齐控制台列。"""
-    lines = [headers] + list(rows)
-    def width(t):
-        return sum(2 if east_asian_width(c) in ("F", "W") else 1 for c in t)
-    sizes = [max(map(width, column)) for column in zip(*lines)]
-    for line in lines:
-        cells = []
-        for i, text in enumerate(line):
-            space = " " * (sizes[i] - width(text))
-            cells.append(text + space if i == 0 else space + text)
-        print("  ".join(cells))
-
-
-def number(value, spec=".4f"):
-    """无流量时浓度没有定义，不能显示为零。"""
-    return "—" if value is None else format(value, spec)
-
-
-def show_streams(streams, names):
-    columns = (("mass_kg_h", ".3f"), ("ffa_pct", ".5f"), ("soap_ppm", ".2f"),
-               ("phosphorus_ppm", ".2f"), ("moisture_pct", ".4f"))
-    rows = [(STREAMS[tag],) + tuple(number(streams[tag][k], fmt) for k, fmt in columns)
-            for tag in names]
-    show_table(("物流名称", "流量 kg/h", "游离脂肪酸 %", "皂 ppm", "磷 ppm", "水分 %"), rows)
-
-
-def show_reaction(result):
-    p = result["inputs"]           # 用户给定及补全后的运行参数
-    rx = result["reaction"]        # 反应步骤实际计算结果
-    detail = rx["cstr"]            # 全混模型的中间量，旧模型为空
-    if detail:
-        if p["ffa_k_mix_ref_min"] is None:
-            print("参考转化率 {}，仅用于反算传质系数。".format(number(p["ffa_conversion"], ".2%")))
-        else:
-            print("已直接指定传质系数，跳过参考转化率反算。")
-        print("参考综合传质系数 {:.3f} min⁻¹，混合倍率 {:.4f}（{}）。".format(
-            detail["k_mix_ref_min"], detail["mixing_factor"], MODES[detail["mixing_source"]]))
-        print("本步反应前可用碱 {:.5f} kmol/h，反应后有效余碱浓度 {:.5f} kmol/m³。".format(
-            detail["available_naoh_kmol_h"], detail["effective_naoh_kmol_m3"]))
-    else:
-        print("本次使用旧版时间模型。")
-    print("本次游离脂肪酸中和转化率 {}，受供碱计量上限限制{}。".format(
-        number(rx["ffa_conversion"], ".4%"), "（是）" if rx["ffa_limited"] else "（否）"))

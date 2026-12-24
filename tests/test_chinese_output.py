@@ -1,19 +1,18 @@
 """核对展示口径、参考工况和运行工况的独立性。"""
 
-import io
 import re
 import unittest
-from contextlib import redirect_stdout
 
 from neutralization import simulate
-from neutralization.display import chinese, STREAMS, COMPONENTS, show_reaction
+from neutralization.display import chinese, STREAMS, COMPONENTS
 from neutralization.parameters import FIELDS
-from read_model import read_json, trace_case, compare
+from CSS.report import render_report
+from tests.cases import example
 
 
 class OutputTests(unittest.TestCase):
     def setUp(self):
-        self.case = read_json("examples/replay.json")
+        self.case = example("replay")
 
     def test_all_streams_preserve_components_and_units(self):
         raw = simulate(self.case)
@@ -45,22 +44,16 @@ class OutputTests(unittest.TestCase):
     def test_explicit_transfer_bypasses_reference(self):
         r = simulate(dict(self.case, ref_base_kmol_h=0.01, ffa_k_mix_ref_min=470))
         self.assertEqual(r["reaction"]["cstr"]["k_mix_ref_min"], 470)
-        out = io.StringIO()
-        with redirect_stdout(out):
-            show_reaction(r)
-        self.assertIn("跳过", out.getvalue())
-        self.assertNotIn("97.00%", out.getvalue())
+        html = render_report(r, True)
+        self.assertIn("跳过参考转化率反算", html)
+        self.assertNotIn("97.00%", html)
 
     def test_output_labels_and_empty_streams(self):
-        out = io.StringIO()
-        with redirect_stdout(out):
-            trace_case(simulate(self.case))
-            compare(self.case)
-            trace_case(simulate(dict(self.case, ffa_pct=0)))
-        value = out.getvalue()
-        for word in ("预热脱胶油", "磷酸溶液", "供碱因子", "中性油皂化", "按电流和处理量估计"):
-            self.assertIn(word, value)
-        self.assertNotRegex(value, r"\bS\d+|[a-z]+_[a-z]+|True|False|None")
+        for case in [self.case, dict(self.case, ffa_pct=0)]:
+            html = render_report(simulate(case), True)
+            for word in ("预热脱胶油", "磷酸溶液", "供碱因子", "中性油皂化", "按电流和处理量估计"):
+                self.assertIn(word, html)
+            self.assertNotRegex(html, r"\bS\d+|[a-z]+_[a-z]+|True|False|None")
         data = chinese({k: dict(v._asdict()) for k, v in FIELDS.items()}, "fields")
         self.assertEqual(len(data), len(FIELDS))
         self.assertTrue(all(re.search(r"[\u4e00-\u9fff]", k) for k in data))

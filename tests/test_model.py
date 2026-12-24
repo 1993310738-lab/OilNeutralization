@@ -3,7 +3,6 @@
 import json
 import random
 import unittest
-from pathlib import Path
 
 from neutralization import simulate
 from neutralization.balance import empirical_loss
@@ -11,11 +10,7 @@ from neutralization.chemistry import M
 from neutralization.sensitivity import sensitivity
 from neutralization.prediction import evaluate_plan
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def example(name):
-    return json.loads((ROOT / "examples" / (name + ".json")).read_text(encoding="utf-8"))
+from tests.cases import example
 
 
 class ModelTest(unittest.TestCase):

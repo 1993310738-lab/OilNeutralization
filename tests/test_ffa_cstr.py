@@ -3,7 +3,7 @@
 import json
 import unittest
 from math import sqrt
-from pathlib import Path
+from tests.cases import example
 
 from neutralization import simulate
 from neutralization.chemistry import M
@@ -11,8 +11,7 @@ from neutralization.chemistry import M
 
 class FfaCstrTest(unittest.TestCase):
     def setUp(self):
-        path = Path(__file__).resolve().parents[1] / "examples" / "replay.json"
-        self.case = json.loads(path.read_text(encoding="utf-8"))
+        self.case = example("replay")
         self.case.pop("nano_current_a", None)
 
     def test_independent_quadratic_and_single_naoh_debit(self):

@@ -3,7 +3,7 @@
 from .model import simulate
 
 DISTURBANCES = {"feed_t_h", "feed_temp_c", "ffa_pct", "phosphorus_ppm", "nano_current_a",
-                "moisture_pct", "impurities_pct"}
+                "moisture_pct", "impurities_pct", "nhp_p_ppm"}
 CONTROLS = {"acid_excess_pct", "excess_naoh_pct", "working_pct", "reaction_temp_c",
             "separator_temp_c", "wash_water_pct", "citric_kg_t", "preheat_temp_c"}
 

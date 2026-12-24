@@ -97,6 +97,27 @@ def _limits(result):
     return {"fixed_dose_ffa_limit_pct": limit, "soap_efficiency_switch": switch}
 
 
+def acid_dose_response(case, factors=(0.8, 1.0, 1.2)):
+    """只在基准点估计进料，再固定该批油做投酸比较。倍率是试算条件。"""
+    base = simulate(case)
+    fixed = dict(case, nhp_p_ppm=base["feed"]["nhp_p_ppm"])
+    fixed.pop("nhp_fraction", None)
+    fixed.pop("acid_excess_pct", None)
+    dose = base["streams"]["S3"]["mass_kg_h"]
+    if not dose:
+        raise ValueError("按倍率比较投酸量需要正的基准投酸量")
+    rows = []
+    for factor in factors:
+        if not isfinite(factor) or factor < 0:
+            raise ValueError("投酸倍率必须为非负有限数")
+        point = simulate(dict(fixed, acid_solution_kg_h=dose * factor))
+        rows.append({"acid_solution_kg_h": dose * factor, "nhp_p_ppm": fixed["nhp_p_ppm"],
+                     "conversion": point["acid"]["conversion"],
+                     "free_acid_kmol_h": point["acid"]["free_acid_kmol_h"],
+                     "s25_phosphorus_ppm": point["streams"]["S25"]["phosphorus_ppm"]})
+    return rows
+
+
 def sensitivity(case, offsets=None):
     """以原工况为中心，按相同超量和浓度重算 S7、S8，另给固定投料的 FFA 扫描。
 

@@ -62,6 +62,10 @@ def _settings(result):
     inputs = result["inputs"]
     unused = {key for actual, controls in ALTERNATIVES if inputs[actual] is not None
               for key in controls}
+    if inputs["acid_k"] is not None:
+        unused.update(("acid_ref_mmol_kg", "acid_conversion"))
+    if result["feed"]["nhp_source"] != "工厂经验式估计":
+        unused.add("acid_per_p")
     if inputs["ffa_k_mix_ref_min"] is not None and inputs["ffa_model"] == "cstr":
         unused.add("ffa_conversion")
     rows = []
@@ -96,6 +100,7 @@ def render_report(result, measured):
     dosing = "实投配碱" if result["inputs"]["lye_stock_kg_h"] is not None else "配方计算碱量"
     units = "".join(_details(LABELS[key], _metrics(data[key])) for key in STAGES)
     materials = "".join(_details(name, _metrics(values)) for name, values in data["streams"].items())
+    feed, pfr = result["feed"], result["acid"]["pfr"]
     reaction = result["reaction"]
     if reaction["cstr"] is None:
         note = "本次采用旧版时间模型。"
@@ -121,6 +126,11 @@ def render_report(result, measured):
 <p>湿皂脚 {_value(total['foots_kg_h'], ',.2f')} kg/h　·　外排废水 {_value(total['wastewater_kg_h'], ',.2f')} kg/h　·　蒸出水 {_value(total['vapor_kg_h'], ',.2f')} kg/h</p>
 {_details("得率、炼耗及每吨进油单耗", _metrics(data["summary"]))}
 <h2 id="units">02　反应与分离</h2>
+<p>平均磷脂 <b>{_value(feed['pl_equiv_pct'], '.6f')}%</b>（总磷按 26.31 折算）　·　
+非水化磷脂磷采用值 <b>{_value(feed['nhp_p_ppm'], '.6f')}</b> mg P/kg（{escape(feed['nhp_source'])}）</p>
+<p>等温平推流　{_value(pfr['acid_temp_c'], '.2f')} °C　·　{_value(pfr['acid_time_min'])} min　·　
+入口酸与非水化磷脂摩尔比 {_value(pfr['acid_ratio'], '.5f')}</p>
+<p>平均磷脂为进料折算当量。物流按代表组分核算，差额见“进料换算”。酸解表观速率常数待标定。</p>
 <p>非水化磷脂酸解转化率 <b>{_value(result['acid']['conversion'], '.3%')}</b>　·　
 游离脂肪酸中和转化率 <b>{_value(reaction['ffa_conversion'], '.4%')}</b>　·　
 一次离心脱皂率 <b>{_value(result['primary']['soap_efficiency'], '.4%')}</b></p>
@@ -137,6 +147,6 @@ def render_report(result, measured):
 <p>实投量与配方互斥时，标为“未采用”的配方值仅供参考。实际碱液浓度见“配碱与计量”。</p>
 {_details("本次填写的有效参数", _metrics(data["specified"]))}
 {_details("完整参数表及所属输入分组", _settings(result))}
-<footer>来源　输入.ini　 /　 离线模拟结果　 /　 修改输入后重新运行 main.py 并刷新本页</footer>
+<footer>来源　input/输入.ini　 /　 离线模拟结果　 /　 修改输入后重新运行 main.py 并刷新本页</footer>
 </main></body></html>
 """

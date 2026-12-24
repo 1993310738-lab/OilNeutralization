@@ -44,7 +44,16 @@ LABELS = dict(
     primary="一次离心脱皂", wash="柠檬酸水洗", drying="真空干燥", streams="各股物流",
     balance="物料衡算", summary="结果汇总", warnings="提示",
     phosphorus_kmol_h="元素磷（kmol/h）", nhp_kmol_h="非水化磷脂（kmol/h）",
-    ffa_kmol_h="游离脂肪酸（kmol/h）", hp_kg_h="水化磷脂（kg/h）", nhp_kg_h="非水化磷脂（kg/h）",
+    ffa_kmol_h="游离脂肪酸（kmol/h）", hp_kg_h="水化磷脂代表组分（kg/h）", nhp_kg_h="非水化磷脂代表组分（kg/h）",
+    pl_equiv_pct="平均磷脂含量（%）", pl_equiv_kg_h="平均磷脂当量（kg/h）",
+    nhp_equiv_kg_h="非水化磷脂当量（kg/h）", hp_equiv_kg_h="水化磷脂当量（kg/h）",
+    pl_species_kg_h="磷脂代表组分合计（kg/h）", pl_gap_kg_h="平均当量减代表组分（kg/h）",
+    nhp_source="非水化磷脂估计依据", inferred_p_ppm="实投反算值（mg P/kg）",
+    nhp_p_ppm="非水化磷脂磷采用值（mg P/kg）", hp_p_ppm="水化磷脂磷（mg P/kg）",
+    nhp_fraction="非水化磷脂占总磷（分率）", pfr="等温平推流计算明细",
+    nhp_in_mmol_kg="入口非水化磷脂（mmol/kg 油）", acid_in_mmol_kg="入口磷酸（mmol/kg 油）",
+    nhp_out_mmol_kg="出口非水化磷脂（mmol/kg 油）", acid_out_mmol_kg="出口游离磷酸（mmol/kg 油）",
+    acid_ratio="入口磷酸与非水化磷脂摩尔比", remaining_nhp_kmol_h="未反应非水化磷脂（kmol/h）",
     theoretical_kg_h="理论用量（kg/h）", pure_acid_kg_h="折百磷酸（kg/h）",
     actual_excess_pct="实际超量（%）", extent_kmol_h="反应进度（kmol/h）",
     conversion="非水化磷脂酸解转化率（分率）", free_acid_kmol_h="剩余游离磷酸（kmol/h）",
@@ -87,7 +96,7 @@ LABELS = dict(
     mass_kg_h="质量流量（kg/h）", temperature_c="温度（℃）", components_kg_h="组分流量（kg/h）",
     ffa_pct="游离脂肪酸含量（%）", ffa_av_mg_koh_g="游离脂肪酸折合酸价（mg KOH/g）",
     soap_ppm="皂含量（ppm）", phosphorus_ppm="总磷（ppm）", moisture_pct="水分（%）",
-    impurities_pct="杂质（%）", tag_pct="中性油含量（%）", phospholipids_ppm="磷脂含量（ppm）",
+    impurities_pct="杂质（%）", tag_pct="中性油含量（%）", phospholipids_ppm="磷脂代表组分含量（ppm）",
     input_kg_h="总进料（kg/h）", output_kg_h="总出料（kg/h）", residual_kg_h="质量差（kg/h）",
     relative_error_pct="质量相对误差（%）", unit_residuals_kg_h="各单元质量差（kg/h）",
     element_residuals_kmol_h="元素与酰基摩尔流量差（kmol/h）", tag_loss_residual_kg_h="中性油损失核对差（kg/h）",
@@ -176,8 +185,10 @@ def input_name(key):
 def label(key, parent=""):
     if parent in ("inputs", "specified", "recipe", "scans", "fields", "parameters", "inversions") and key in FIELDS:
         return input_name(key)
+    if parent == "pfr" and key == "acid_temp_c":
+        return "恒定反应温度（°C）"
     if key == "actual_excess_pct":
-        return "相对理论磷酸超量（%）" if parent == "acid" else "超量碱占进油质量比（%）"
+        return "相对基准磷酸超量（%）" if parent == "acid" else "超量碱占进油质量比（%）"
     if parent == "element_residuals_kmol_h":
         return ELEMENTS[key]
     if parent in ("components_kg_h", "heavy_fractions"):

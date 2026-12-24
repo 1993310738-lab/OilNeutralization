@@ -10,7 +10,7 @@ from neutralization.parameters import FIELDS
 
 # 在这里定义哪些值随“使用实测工况”开关启停。新增模型参数自动放入模型参数节。
 SECTIONS = {
-    "进料": ("feed_t_h", "ffa_pct", "acid_value", "other_acid_value", "phosphorus_ppm",
+    "进料": ("nhp_p_ppm", "nhp_fraction", "feed_t_h", "ffa_pct", "acid_value", "other_acid_value", "phosphorus_ppm",
            "moisture_pct", "impurities_pct", "feed_temp_c"),
     "实测工况": ("acid_solution_kg_h", "acid_temp_c", "lye_stock_kg_h", "dilution_water_kg_h",
              "nano_current_a", "separator_temp_c", "wash_water_kg_h", "citric_solution_kg_h",

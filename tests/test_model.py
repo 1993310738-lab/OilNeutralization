@@ -20,27 +20,27 @@ class ModelTest(unittest.TestCase):
 
     def test_stage5_replay(self):
         result = simulate(self.replay)
-        self.assertAlmostEqual(result["summary"]["yield_pct"], 97.82137055, places=6)
-        self.assertAlmostEqual(result["summary"]["product_kg_h"], 32386.87303, places=4)
-        self.assertAlmostEqual(result["lye"]["theoretical_kg_h"], 44.153336, places=5)
-        self.assertAlmostEqual(result["reaction"]["tag_loss_kg_h"], 4.160058, places=5)
-        self.assertAlmostEqual(result["streams"]["S14"]["soap_ppm"], 281.0605, places=3)
-        self.assertAlmostEqual(result["streams"]["S15"]["mass_kg_h"], 1204.0984, places=3)
-        self.assertAlmostEqual(result["streams"]["S25"]["phosphorus_ppm"], 3.04989, places=4)
-        self.assertAlmostEqual(result["streams"]["S25"]["soap_ppm"], 26.44904, places=4)
-        self.assertAlmostEqual(result["summary"]["empirical_loss_pct"], 2.306698, places=5)
+        self.assertAlmostEqual(result["summary"]["yield_pct"], 97.82081486, places=6)
+        self.assertAlmostEqual(result["summary"]["product_kg_h"], 32386.68905, places=4)
+        self.assertAlmostEqual(result["lye"]["theoretical_kg_h"], 43.639959, places=5)
+        self.assertAlmostEqual(result["reaction"]["tag_loss_kg_h"], 4.666290, places=5)
+        self.assertAlmostEqual(result["streams"]["S14"]["soap_ppm"], 281.55002, places=3)
+        self.assertAlmostEqual(result["streams"]["S15"]["mass_kg_h"], 1204.35318, places=3)
+        self.assertAlmostEqual(result["streams"]["S25"]["phosphorus_ppm"], 2.937892, places=4)
+        self.assertAlmostEqual(result["streams"]["S25"]["soap_ppm"], 26.347853, places=4)
+        self.assertAlmostEqual(result["summary"]["empirical_loss_pct"], 2.306953, places=5)
         self.assertAlmostEqual(result["balance"]["input_kg_h"], 35478.401165, places=5)
         self.assertEqual(len(result["streams"]), 29)
-        self.assertAlmostEqual(result["streams"]["S23"]["mass_kg_h"], 1809.06162, places=4)
+        self.assertAlmostEqual(result["streams"]["S23"]["mass_kg_h"], 1808.99090, places=4)
         json.dumps(result, allow_nan=False)
 
     def test_feed_only_and_independent_state(self):
         result = simulate(self.feed)
         old = simulate(dict(self.feed, ffa_model="legacy"))
-        self.assertAlmostEqual(old["summary"]["yield_pct"], 97.8279135, places=6)
-        self.assertAlmostEqual(old["streams"]["S25"]["soap_ppm"], 23.105825, places=5)
-        self.assertAlmostEqual(result["summary"]["yield_pct"], 97.82993343, places=6)
-        self.assertAlmostEqual(result["streams"]["S25"]["soap_ppm"], 23.195284, places=5)
+        self.assertAlmostEqual(old["summary"]["yield_pct"], 97.83114749, places=6)
+        self.assertAlmostEqual(old["streams"]["S25"]["soap_ppm"], 21.223762, places=5)
+        self.assertAlmostEqual(result["summary"]["yield_pct"], 97.83437674, places=6)
+        self.assertAlmostEqual(result["streams"]["S25"]["soap_ppm"], 21.366827, places=5)
         result["streams"]["S1"]["components_kg_h"]["W"] = 0
         self.assertGreater(result["streams"]["S2"]["components_kg_h"]["W"], 0)
         self.assertEqual(self.feed, example("feed"))
@@ -56,11 +56,11 @@ class ModelTest(unittest.TestCase):
         self.assertAlmostEqual(simulate(dict(self.feed, acid_value=1.71))["inputs"]["ffa_pct"], 0.86)
 
     def test_metal_substitution_and_acid_limit(self):
-        result = simulate(dict(self.feed, calcium_fraction=0.25, acid_solution_kg_h=2))
-        self.assertAlmostEqual(result["acid"]["extent_kmol_h"], 1.1 / M["A"])
+        result = simulate(dict(self.feed, calcium_fraction=0.25, nhp_p_ppm=70, acid_solution_kg_h=2))
+        self.assertLess(result["acid"]["extent_kmol_h"], 1.1 / M["A"])
         acid = result["streams"]["S5"]["components_kg_h"]
         self.assertAlmostEqual(acid["Ca"] / M["Ca"] * 3, acid["Mg"] / M["Mg"])
-        self.assertAlmostEqual(acid["A"], 0)
+        self.assertAlmostEqual(acid["A"] + result["acid"]["extent_kmol_h"] * M["A"], 1.1)
         self.assertAlmostEqual(result["balance"]["element_residuals_kmol_h"]["Mg"], 0)
 
     def test_no_acid_no_base_no_soap(self):
@@ -88,7 +88,7 @@ class ModelTest(unittest.TestCase):
     def test_three_foots_modes(self):
         dry = simulate(self.replay)
         wet = simulate(dict(self.replay, foots_basis="wet", foots_oil_pct=39.64))
-        self.assertAlmostEqual(wet["summary"]["yield_pct"], 96.84738, places=5)
+        self.assertAlmostEqual(wet["summary"]["yield_pct"], 96.84726, places=5)
         self.assertAlmostEqual(wet["primary"]["oil_wet_pct"], 39.64)
         self.assertAlmostEqual(dry["primary"]["oil_dry_pct"], 39.64)
         fixed = simulate(dict(self.replay, foots_basis="entrainment", foots_oil_pct=0.5))
@@ -176,9 +176,9 @@ class SensitivityTest(unittest.TestCase):
         self.assertLess(scan["fixed_dose_ffa"]["local_slope"]["soap_ppm"], 0)
         old = sensitivity(dict(example("replay"), ffa_model="legacy"))
         self.assertAlmostEqual(old["fixed_dose_ffa"]["points"][4]["outputs"]["soap_ppm"],
-                               20.78441, places=4)
+                               20.784257, places=4)
         self.assertAlmostEqual(scan["fixed_dose_ffa"]["points"][4]["outputs"]["soap_ppm"],
-                               21.742265, places=4)
+                               21.506531, places=4)
         self.assertGreater(scan["scans"]["mixing_factor"]["local_slope"]["ffa_conversion"], 0)
         self.assertLess(scan["scans"]["working_pct"]["local_slope"]["ffa_conversion"], 0)
 
@@ -208,7 +208,7 @@ class SensitivityTest(unittest.TestCase):
         self.assertFalse(simulate(dict(case, ffa_pct=x - 0.0001))["reaction"]["ffa_limited"])
         self.assertTrue(simulate(dict(case, ffa_pct=x + 0.0001))["reaction"]["ffa_limited"])
         threshold = limits["soap_efficiency_switch"]
-        self.assertAlmostEqual(threshold, 0.97380963, places=7)
+        self.assertAlmostEqual(threshold, 0.97374679, places=7)
         for sign in (-1, 1):
             r = simulate(dict(case, soap_efficiency=threshold + sign * 0.0001))
             wash = r["wash"]

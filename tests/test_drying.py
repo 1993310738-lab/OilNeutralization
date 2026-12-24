@@ -12,20 +12,20 @@ CASE = dict(feed_t_h=33.108177534490814, ffa_pct=0.86, phosphorus_ppm=145,
 
 class DryingTests(unittest.TestCase):
     def test_stage5_reference(self):
-        """式 5-32 至 5-37。回归阶段 5 计算值，罐温测点仅用于核对。"""
+        """式 5-32 至 5-37。回归平推流升级后的计算值，罐温测点仅用于核对。"""
         result = simulate(dict(
             CASE, acid_solution_kg_h=13.249494361815357,
             lye_stock_kg_h=145.99089624239133, dilution_water_kg_h=346.08763986031215,
             wash_water_kg_h=1815.2333333333333, separator_temp_c=84.95126,
             wash_temp_c=86.91917, preheat_temp_c=94.99199, dryer_observed_temp_c=91.84168))
         d = result["drying"]
-        expected = dict(evaporation_kg_h=78.368107, outlet_temp_c=92.24351,
-                        preheat_kw=146.06493, evaporation_kw=49.7294,
-                        observed_net_kw=-7.23392, steam_kg_h=273.91455)
+        expected = dict(evaporation_kg_h=78.368042, outlet_temp_c=92.243497,
+                        preheat_kw=146.064107, evaporation_kw=49.729360,
+                        observed_net_kw=-7.233641, steam_kg_h=273.91300)
         for key, value in expected.items():
             self.assertAlmostEqual(d[key], value, delta=1e-5, msg=key)
         self.assertAlmostEqual(d["energy_residual_kw"], 0, places=9)
-        self.assertAlmostEqual(result["streams"]["S25"]["mass_kg_h"], 32386.873030, places=5)
+        self.assertAlmostEqual(result["streams"]["S25"]["mass_kg_h"], 32386.689047, places=5)
         json.dumps(d, allow_nan=False)
 
     def test_target_and_dry_matter(self):

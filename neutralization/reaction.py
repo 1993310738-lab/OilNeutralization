@@ -2,8 +2,9 @@
 
 from math import exp, expm1, fsum, log1p
 
-from .chemistry import ATOMIC, M, add, capacity, flow, react
+from .chemistry import M, add, capacity, flow, react
 from .cstr import solve_ffa_cstr
+from .pfr import estimate_feed, solve_acid_pfr
 
 
 def conversion(reference, exposure):
@@ -15,11 +16,11 @@ def conversion(reference, exposure):
     return -expm1(exposure * log1p(-reference))
 
 
-def prepare_feed(s, p):
+def prepare_feed(s, p, warnings):
     """式 3-04 至 3-13，假设全部元素磷来自一磷单元。"""
     total = 1000 * p["feed_t_h"]  # 湿基脱胶油进料量，kg/h
-    phosphorus = total * p["phosphorus_ppm"] * 1e-6 / ATOMIC["P"]  # 进料元素磷流量，kmol/h
-    nhp = phosphorus * p["nhp_fraction"]  # 非水化磷脂流量，kmol/h
+    info = estimate_feed(p, warnings)  # 有机磷分型与平均磷脂当量
+    phosphorus, nhp = info["phosphorus_kmol_h"], info["nhp_kmol_h"]
     feed = s[1]  # 进料组分字典，质量流量均为 kg/h
     feed.update(HA=total * p["ffa_pct"] / 100,
                 W=total * p["moisture_pct"] / 100,
@@ -31,9 +32,12 @@ def prepare_feed(s, p):
     if feed["TAG"] <= 0:
         raise ValueError("S1 非中性油组分占满进料，请核对 ppm、百分数和杂质口径")
     s[2] = feed.copy()
-    return {"phosphorus_kmol_h": phosphorus, "nhp_kmol_h": nhp,
-            "ffa_kmol_h": feed["HA"] / M["HA"], "hp_kg_h": feed["PC"],
-            "nhp_kg_h": feed["CaPA"] + feed["MgPA"]}
+    # 组分账按代表分子的真实摩尔质量守恒，平均折算量不可重复加入油中。
+    info.update(ffa_kmol_h=feed["HA"] / M["HA"], hp_kg_h=feed["PC"],
+                nhp_kg_h=feed["CaPA"] + feed["MgPA"])
+    info["pl_species_kg_h"] = info["hp_kg_h"] + info["nhp_kg_h"]
+    info["pl_gap_kg_h"] = info["pl_equiv_kg_h"] - info["pl_species_kg_h"]
+    return info
 
 
 def acid_treatment(s, p, feed, warnings):
@@ -43,24 +47,37 @@ def acid_treatment(s, p, feed, warnings):
     concentration = p["acid_pct"] / 100  # 磷酸质量分数，0 到 1
     dose = p["acid_solution_kg_h"]  # 实投磷酸溶液量，kg/h，缺失时按配方计算
     if dose is None:
-        dose = theoretical * (1 + p["acid_excess_pct"] / 100) / concentration
+        # 没有独立进料估计时，直接复现现场 1.7 倍总磷的经验处方。
+        recipe = theoretical
+        if p["nhp_p_ppm"] is None and p["nhp_fraction"] is None:
+            recipe = flow(s[1]) * p["phosphorus_ppm"] * 1e-6 * p["acid_per_p"]
+        dose = recipe * (1 + p["acid_excess_pct"] / 100) / concentration
     s[3].update(A=dose * concentration, W=dose * (1 - concentration))
     s[4] = add(s[2], s[3])
     s[5] = s[4].copy()
-    # 按参考时间模型计算的酸解量，kmol/h
-    target = nhp * conversion(p["acid_conversion"], p["acid_time_min"] / 45)
-    actual = min(target, s[3]["A"] / M["A"])  # 受投酸量约束的实际酸解量，kmol/h
-    if actual + 1e-12 < target:
-        warnings.append("S5 磷酸不足，酸解受可用酸限制")
+    acid = s[3]["A"] / M["A"]
+    pfr = solve_acid_pfr(p, nhp, acid)
+    actual = pfr["extent_kmol_h"]
+    if acid + 1e-12 < nhp:
+        warnings.append("磷酸低于等摩尔需求，酸解还受投酸量限制")
     for metal in ("Ca", "Mg"):
         substrate = metal + "PA"  # 待酸解的钙盐或镁盐
         # 该金属盐在非水化磷脂中的摩尔占比
         share = s[4][substrate] / M[substrate] / nhp if nhp else 0
         react(s[5], {substrate: -1, "A": -1, "H2PA": 1, metal: 1}, share * actual)
     s[6] = s[5].copy()
+    # 同一实投量同时用于推定进料和计量时，无法识别真实超量。
+    # 避免把 98 与 97.994 的圆整差误报为操作超量。
+    independent = p["nhp_p_ppm"] is not None or p["nhp_fraction"] is not None
+    excess = None
+    if nhp and (independent or p["acid_solution_kg_h"] == 0):
+        excess = 100 * (s[3]["A"] / theoretical - 1)
+    elif nhp and p["acid_solution_kg_h"] is None:
+        excess = p["acid_excess_pct"]
     return {
+        "pfr": pfr, "remaining_nhp_kmol_h": nhp - actual,
         "theoretical_kg_h": theoretical, "pure_acid_kg_h": s[3]["A"],
-        "actual_excess_pct": 100 * (s[3]["A"] / theoretical - 1) if nhp else None,
+        "actual_excess_pct": excess,
         "extent_kmol_h": actual, "conversion": actual / nhp if nhp else None,
         "free_acid_kmol_h": s[6]["A"] / M["A"],
     }

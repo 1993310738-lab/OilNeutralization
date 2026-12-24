@@ -29,7 +29,7 @@ def simulate(case: dict) -> dict:
     s[27]["W"] = p["primary_contact_kg_h"]
     s[28]["W"] = p["wash_contact_kg_h"]
     # 进料组分计算
-    feed = prepare_feed(s, p)
+    feed = prepare_feed(s, p, warnings)
 
     # 磷酸与非水化磷脂反应
     acid = acid_treatment(s, p, feed, warnings)
@@ -51,7 +51,8 @@ def simulate(case: dict) -> dict:
     # 全段物料及元素守恒检查
     balance = audit(s, reaction)
     temperatures = {
-        1: p["feed_temp_c"], 2: p["acid_temp_c"], 6: p["alkali_inlet_c"],
+        1: p["feed_temp_c"], 2: p["acid_temp_c"], 4: p["acid_temp_c"],
+        5: p["acid_temp_c"], 6: p["alkali_inlet_c"],
         9: p["lye_temp_c"], 10: p["lye_temp_c"], 11: lye["mixed_temp_c"],
         12: p["reaction_temp_c"], 13: p["separator_temp_c"],
         18: p["wash_temp_c"], 19: p["wash_temp_c"], 24: p["preheat_temp_c"],

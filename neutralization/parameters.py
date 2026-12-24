@@ -37,14 +37,19 @@ FIELDS = {
     "moisture_pct": percent(None, "进油水分，使用 M&V 时假设失重全为水"),
     "impurities_pct": percent(None, "与各脂质不重叠的独立杂质"),
     "feed_temp_c": temp(30, "进油温度"),
-    "nhp_fraction": fraction(0.40, "有机磷中的非水化部分"),
+    "nhp_p_ppm": field(None, "mg P/kg", "非水化磷脂磷独立估计值"),
+    "nhp_fraction": fraction(None, "有机磷中的非水化部分"),
+    "acid_per_p": field(1.7, "kg/kg P", "工厂折百磷酸与总磷质量比"),
     "calcium_fraction": fraction(1, "金属磷脂中的 CaPA 摩尔比例，其余为 MgPA"),
     "acid_pct": percent(55, "磷酸液质量浓度"),
-    "acid_excess_pct": field(20, "%理论量", "相对 NHP 等摩尔磷酸的加成"),
+    "acid_excess_pct": field(0, "%理论量", "相对 NHP 等摩尔磷酸的加成"),
     "acid_solution_kg_h": field(None, "kg/h", "实投 S3 磷酸溶液"),
     "acid_temp_c": temp(75, "S2 预热温度"),
-    "acid_time_min": field(45, "min", "酸解有效接触时间"),
+    "acid_time_min": field(60, "min", "酸解有效接触时间"),
+    # 等摩尔参考点只定义表观动力学初值，日常改变进料时不更新。
     "acid_conversion": fraction(0.90, "45 min 参考酸解转化率"),
+    "acid_ref_mmol_kg": field(2.2459528935161854, "mmol/kg", "参考等摩尔负荷，来自主例折百酸量按98换算"),
+    "acid_k": field(None, "kg/(mmol·min)", "酸解表观速率常数"),
     "stock_pct": percent(32, "原碱 NaOH 质量浓度"),
     "working_pct": percent(9.49, "配方工作液 NaOH 质量浓度"),
     "excess_naoh_pct": field(0.005, "%进油", "纯 NaOH 超量占湿基进油百分数，可指定欠量", low=-100),
@@ -138,7 +143,7 @@ ALTERNATIVES = (
 )
 
 REQUIRED = ("feed_t_h", "phosphorus_ppm", "moisture_pct", "impurities_pct")
-POSITIVE = ("ref_feed_t_h", "ref_current_a", "ref_oil_m3_h", "ref_lye_m3_h",
+POSITIVE = ("acid_ref_mmol_kg", "ref_feed_t_h", "ref_current_a", "ref_oil_m3_h", "ref_lye_m3_h",
             "ref_ffa_kmol_h", "ref_base_kmol_h", "ref_time_min", "ref_kb_kmol_m3",
             "feed_t_h", "acid_pct", "stock_pct", "working_pct", "lye_density_kg_m3",
             "oil_density_kg_m3", "ffa_kb_kmol_m3", "mixing_factor", "nano_current_a",
@@ -177,6 +182,13 @@ def resolve(case: dict) -> dict:
         else:
             _check_number(key, x, spec)
         p[key] = x
+
+    if p["nhp_p_ppm"] is not None and p["nhp_fraction"] is not None:
+        raise ValueError("非水化磷脂磷独立估计值与非水化分率只能填一项")
+    if p["acid_k"] is not None and ("acid_conversion" in case or "acid_ref_mmol_kg" in case):
+        raise ValueError("直接给定酸解速率常数时不能同时指定反算基准")
+    if p["acid_k"] is None and p["acid_conversion"] == 1:
+        raise ValueError("有限速率的参考酸解转化率必须小于 1")
 
     if p["ffa_model"] == "cstr":
         if p["ffa_conversion"] == 1:

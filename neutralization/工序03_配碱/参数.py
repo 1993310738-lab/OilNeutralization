@@ -1,8 +1,10 @@
 """配碱的参数、默认值、单位与边界。None 表示可由输入或模型决定。"""
 
-from ..公共.参数类型 import field, percent, temp
+from ..公共.参数类型 import field, fraction, percent, temp
 
 FIELDS = {
+    # 配方估算专用，不能作为工序 04 的实际酯键转化率。
+    "pl_reserve_fraction": fraction(0.01, "配方磷脂酯键耗碱预留比例"),
     "stock_pct": percent(32, "原碱 NaOH 质量浓度"),
     "working_pct": percent(9.49, "配方工作液 NaOH 质量浓度"),
     "excess_naoh_pct": field(0.005, "%进油", "纯 NaOH 超量占湿基进油百分数，可指定欠量", low=-100),

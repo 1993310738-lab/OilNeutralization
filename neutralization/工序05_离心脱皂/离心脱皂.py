@@ -2,7 +2,7 @@
 
 from math import exp, expm1, fsum, isfinite, log1p
 
-from ..公共.组分与物性 import M, PL_PREFIXES, add, flow
+from ..公共.组分与物性 import GLYCERIDES, M, PL_PREFIXES, add, flow, neutral_oil
 
 
 def _separator_conditions(mass_kg_h, p, warnings):
@@ -57,7 +57,7 @@ def _primary_fractions(p, factor):
     }
     fractions = {}  # 各组分分入皂脚的实际质量分率
     for j in M:
-        if j == "TAG":
+        if j in GLYCERIDES:
             continue
         key = "pl_efficiency" if j.startswith(PL_PREFIXES) else group.get(
             j, "aqueous_efficiency")
@@ -86,7 +86,7 @@ def _entrained_oil(dry, water, available, p, warnings):
         warnings.append("皂脚指定基准下非油质量为零，含油率无定义，夹油量按零计。")
     oil = q * other / (1 - q)  # 皂脚夹带中性油量，kg/h
     if oil > available:
-        raise ValueError("皂脚夹油量 {:.6g} kg/h 超过可用 TAG {:.6g} kg/h，"
+        raise ValueError("皂脚夹油量 {:.6g} kg/h 超过可用中性油 {:.6g} kg/h，"
                          "请核对含油口径和数值".format(oil, available))
     return oil
 
@@ -102,7 +102,8 @@ def run_primary(s, p, warnings):
     foots = {j: feed[j] * r for j, r in fractions.items()}  # 湿皂脚各组分，kg/h
     water = foots["W"]  # 分入皂脚的水，kg/h
     dry = fsum(m for j, m in foots.items() if j != "W")  # 夹带油加入前的非油干物质，kg/h
-    oil = _entrained_oil(dry, water, feed["TAG"], p, warnings)
+    available = neutral_oil(feed)
+    oil = _entrained_oil(dry, water, available, p, warnings)
     # 式 4-05。只释放水的分率，可溶物仍随原有分率走，避免 D 参与循环。
     target = p["foots_moisture_target_pct"]
     if target is not None:
@@ -114,7 +115,10 @@ def run_primary(s, p, warnings):
         water = min(water, feed["W"])
         foots["W"] = water
         fractions["W"] = water / feed["W"]
-    foots["TAG"] = oil
+    # 无分组实测值，三类甘油酯以相同分率夹带，不能再计入非油干物质。
+    entrainment = oil / available if available else 0.0
+    for name in GLYCERIDES:
+        foots[name] = feed[name] * entrainment
     s[15] = foots
     s[14] = {j: feed[j] - foots[j] for j in M}
     total = flow(foots)  # 湿皂脚总量，kg/h
@@ -123,6 +127,6 @@ def run_primary(s, p, warnings):
         soap_efficiency=fractions["NaA"], heavy_fractions=fractions,
         oil_dry_pct=100 * oil / (dry + oil) if dry + oil else None,
         oil_wet_pct=100 * oil / total if total else None,
-        tag_loss_through_primary_kg_h=s[1]["TAG"] - s[14]["TAG"],
+        tag_loss_through_primary_kg_h=neutral_oil(s[1]) - neutral_oil(s[14]),
     )
     return result

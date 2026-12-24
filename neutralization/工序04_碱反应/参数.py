@@ -5,6 +5,16 @@ from ..公共.参数类型 import field, fraction, temp
 # 反算和当次求解共用的余碱半饱和浓度初值，kmol/m³，工程假设待标定。
 REFERENCE_KB = 0.05
 
+# 仅用于初始化，不能用本次计算结果重新标定。0.5 版 2026-05-04 08:00 主例：
+# 余碱 0.0913643944 kmol/h，工作液 0.446127413 m³/h，接触 5 min。
+# 等活性键的 CSTR 反算 k = X / [(1-X) τ C]。旧版每个完全皂化的 TAG
+# 耗三份碱，故旧版完全皂化分率仅作为新模型的等耗碱断键分率。
+REF_EXPOSURE = 5.0 * (0.0913643944285875 / 0.4461274126044455)
+PL_BOND_REF = 0.01
+TAG_BOND_REF = 0.00014299619323270433
+PL_RATE = PL_BOND_REF / ((1 - PL_BOND_REF) * REF_EXPOSURE)
+TAG_RATE = TAG_BOND_REF / ((1 - TAG_BOND_REF) * REF_EXPOSURE)
+
 FIELDS = {
     "alkali_inlet_c": temp(76, "加碱前油温 S6"),
     "reaction_temp_c": temp(76, "有效反应温度，不使用离心前 TT2512"),
@@ -29,11 +39,7 @@ FIELDS = {
     "nano_current_a": field(None, "A", "正常投运 MX2506A 的电流，中位数或稳态值"),
     "mixing_factor": field(None, "1", "直接给综合混合倍率，和电流二选一，均缺时取 1"),
     "mixing_exponent": field(0.30, "1", "单位进油负荷的相对电流指数，默认-待标定"),
-    # 下面两个参数分别是可及酯键的目标断裂分率和中性油的参考完全皂化分率。
-    # 两者都会受到实际余碱限制。中性油还会按工况修正。
-    "ester_conversion": fraction(0.01, "可及磷脂酯键目标转化率"),
-    "tag_conversion": fraction(0.0001, "参考状态的 TAG 转化率"),
-    "tag_temp_factor_k": field(2500, "K", "副皂化经验温度系数"),
-    "tag_concentration_power": field(1, "1", "副皂化浓度指数"),
-    "tag_excess_power": field(1, "1", "副皂化超量指数"),
+    # 两个表观系数独立标定，默认吸收参考温度、混合与油水接触影响。
+    "pl_bond_k": field(PL_RATE, "m³/(kmol·min)", "磷脂酯键皂化表观速率常数"),
+    "tag_bond_k": field(TAG_RATE, "m³/(kmol·min)", "中性油酯键皂化表观速率常数"),
 }

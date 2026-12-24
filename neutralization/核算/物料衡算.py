@@ -2,7 +2,7 @@
 
 from math import fsum, isfinite
 
-from ..公共.组分与物性 import ATOMIC, M, add, amount, flow
+from ..公共.组分与物性 import ATOMIC, GLYCERIDES, M, add, amount, flow, neutral_oil
 
 INLETS = (1, 3, 7, 8, 10, 16, 17, 27, 28)
 OUTLETS = (15, 23, 25, 26)
@@ -72,8 +72,17 @@ def audit(s, reaction):
     mass_error = _check("总质量", flow(inc), flow(out))  # 全段质量差，kg/h
     # 元素及酰基的摩尔流量差，kmol/h
     element_errors = {e: _check(e, amount(inc, e), amount(out, e)) for e in elements}
-    tag_error = _check("TAG 损失", s[1]["TAG"] - s[25]["TAG"],
-                       reaction["tag_loss_kg_h"] + s[15]["TAG"] + s[23]["TAG"])
+    # 单独核算甘油酯所含酰基，排除磷脂和游离脂肪酸来源的皂。
+    side = reaction["side_reactions"]
+    acyl_in, acyl_out = (fsum((3-j)*s[i][key]/M[key] for j, key in enumerate(GLYCERIDES))
+                         for i in (11, 12))
+    _check("甘油酯酰基去向", acyl_in, acyl_out + side["oil_used_kmol_h"])
+    _check("副皂化耗碱", side["base_in_kmol_h"], side["base_out_kmol_h"]
+           + side["pl_used_kmol_h"] + side["oil_used_kmol_h"])
+    _check("副皂化余碱浓度", side["base_out_kmol_h"],
+           side["aqueous_m3_h"] * (side["base_out_kmol_m3"] or 0.0))
+    tag_error = _check("中性甘油酯损失", neutral_oil(s[1]) - neutral_oil(s[25]),
+                       reaction["tag_loss_kg_h"] + neutral_oil(s[15]) + neutral_oil(s[23]))
     _check("皂生成", fsum(reaction["soap_sources_kg_h"].values()), s[12]["NaA"])
     return {
         "input_kg_h": flow(inc), "output_kg_h": flow(out),

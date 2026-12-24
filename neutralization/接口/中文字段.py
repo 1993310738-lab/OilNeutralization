@@ -14,7 +14,7 @@ STREAMS = {"S" + str(i): name for i, name in enumerate((
     "干燥蒸出水", "脱皂离心接触水", "水洗离心接触水", "其他汇入废水（预留）"), 1)}
 
 COMPONENTS = {
-    "TAG": "中性油", "HA": "游离脂肪酸", "NaA": "脂肪酸钠皂", "A": "磷酸",
+    "TAG": "甘油三酯", "DAG": "甘油二酯", "MAG": "甘油一酯", "HA": "游离脂肪酸", "NaA": "脂肪酸钠皂", "A": "磷酸",
     "B": "氢氧化钠", "W": "水", "Gly": "甘油", "IM": "独立杂质",
     "CaPA": "磷脂酸钙", "MgPA": "磷脂酸镁", "Ca": "磷酸氢钙", "Mg": "磷酸氢镁",
     "P1": "磷酸二氢钠", "P2": "磷酸氢二钠", "PC": "磷脂酰胆碱",
@@ -64,7 +64,15 @@ LABELS = dict(
     extents_kmol_h="各步反应进度（kmol/h）", remaining_naoh_kmol_h="逐步余碱（kmol/h）",
     ffa_model="中和模型", cstr="单罐中和计算明细", ffa_limited="是否受供碱计量上限限制",
     ffa_conversion="实际中和转化率（分率）", ester_conversion="磷脂酯键皂化率（分率）",
-    tag_conversion="中性油皂化率（分率）", tag_factor="中性油皂化修正系数",
+    tag_conversion="甘油三酯完全皂化率（分率）", tag_disappearance="甘油三酯分子消失率（分率）",
+    oil_bond_conversion="中性油酯键皂化率（分率）", side_reactions="副皂化联立计算",
+    base_in_kmol_h="副反应前可用碱（kmol/h）", aqueous_m3_h="估计水相流量（m³/h）",
+    base_out_kmol_m3="共用出口余碱浓度（kmol/m³）", base_out_kmol_h="副反应后余碱（kmol/h）",
+    pl_bonds_kmol_h="可及磷脂酯键（kmol/h）", oil_bonds_kmol_h="中性油酯键（kmol/h）",
+    pl_first_kmol_h="磷脂首次脱酰（kmol/h）", pl_second_kmol_h="磷脂二次脱酰（kmol/h）",
+    tag_to_dag_kmol_h="甘油三酯转二酯（kmol/h）", dag_to_mag_kmol_h="甘油二酯转一酯（kmol/h）",
+    mag_to_gly_kmol_h="甘油一酯转甘油（kmol/h）", pl_used_kmol_h="磷脂断键耗碱（kmol/h）",
+    oil_used_kmol_h="中性油断键耗碱（kmol/h）", base_residual_kmol_h="余碱方程残差（kmol/h）",
     tag_loss_kg_h="中性油皂化损失（kg/h）", soap_sources_kg_h="各反应产皂量（kg/h）",
     soap_kg_h="生成皂总量（kg/h）", remaining_naoh_kg_h="全部反应后剩余氢氧化钠（kg/h）",
     oil_m3_h="酸调理油流量（m³/h）", lye_m3_h="工作碱液流量（m³/h）", phase_ratio="碱油体积比",
@@ -96,7 +104,7 @@ LABELS = dict(
     mass_kg_h="质量流量（kg/h）", temperature_c="温度（℃）", components_kg_h="组分流量（kg/h）",
     ffa_pct="游离脂肪酸含量（%）", ffa_av_mg_koh_g="游离脂肪酸折合酸价（mg KOH/g）",
     soap_ppm="皂含量（ppm）", phosphorus_ppm="总磷（ppm）", moisture_pct="水分（%）",
-    impurities_pct="杂质（%）", tag_pct="中性油含量（%）", phospholipids_ppm="磷脂代表组分含量（ppm）",
+    impurities_pct="杂质（%）", tag_pct="甘油三酯含量（%）", neutral_oil_pct="中性甘油酯合计（%）", phospholipids_ppm="磷脂代表组分含量（ppm）",
     input_kg_h="总进料（kg/h）", output_kg_h="总出料（kg/h）", residual_kg_h="质量差（kg/h）",
     relative_error_pct="质量相对误差（%）", unit_residuals_kg_h="各单元质量差（kg/h）",
     element_residuals_kmol_h="元素与酰基摩尔流量差（kmol/h）", tag_loss_residual_kg_h="中性油损失核对差（kg/h）",
@@ -105,7 +113,7 @@ LABELS = dict(
     separator="一次离心", citric_wash="柠檬酸洗涤", wash_separator="水洗离心",
     wastewater="废水", preheater="干燥前预热", dryer="真空干燥",
     product_kg_h="中和油产量（kg/h）", yield_pct="湿基得率（%）", loss_pct="炼耗（%）",
-    tag_recovery_pct="中性油回收率（%）", foots_pct="湿皂脚率（%）", wastewater_pct="废水率（%）",
+    wash_oil_kg_h="废水携带中性甘油酯（kg/h）", tag_recovery_pct="中性油回收率（%）", foots_pct="湿皂脚率（%）", wastewater_pct="废水率（%）",
     foots_kg_h="湿皂脚量（kg/h）", wastewater_kg_h="废水排量（kg/h）", vapor_kg_h="蒸出水量（kg/h）",
     tl_pct="理论炼耗（%）", empirical_loss_pct="经验最大炼耗（%）", ffa_reference_loss_pct="进料酸度参考炼耗（%）",
     consumption_kg_t="每吨进油单耗及排量（kg/t）", phosphoric_acid="折百磷酸", naoh="折百氢氧化钠",
@@ -147,7 +155,7 @@ INPUT_NAMES = dict(
     citric_solution_kg_h="实投柠檬酸溶液流量", wash_im_fraction="进入水相的杂质比例",
     wash_oil_loss="水洗油损失率", wash_water_carry="水相夹带率", foots_oil_pct="皂脚含油或夹带比例",
     foots_moisture_target_pct="皂脚目标水分", wet_oil_target_pct="洗后湿油目标水分",
-    product_moisture_target_pct="中和油目标水分", tag_conversion="参考中性油皂化率",
+    product_moisture_target_pct="中和油目标水分",
     nhp_efficiency="未反应非水化磷脂参考重相分率", impurity_efficiency="杂质参考重相分率",
     ffa_entrainment="游离脂肪酸参考重相分率", ffa_model="中和算法", foots_basis="皂脚含油核算基准", ffa_conversion="参考中和转化率",
     ffa_k_mix_ref_min="直接给定的参考综合传质系数", ffa_pct="进料游离脂肪酸含量",
@@ -203,6 +211,12 @@ def label(key, parent=""):
         return ELEMENTS[key]
     if parent in ("components_kg_h", "heavy_fractions"):
         return COMPONENTS[key]
+    if parent == "remaining_naoh_kmol_h" and key == "side_reactions":
+        return "两类副反应共同耗碱后"
+    if parent == "extents_kmol_h" and key == "tag":
+        return "中性油酯键断裂"
+    if parent == "demand_kg_h" and key == "esters":
+        return "磷脂酯键耗碱预留"
     if parent == "remaining_naoh_kmol_h" and key == "initial":
         return "投碱初始值"
     if parent == "diagnostics" and key == "ffa_limited":

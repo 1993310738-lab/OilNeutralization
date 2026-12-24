@@ -3,12 +3,24 @@
 求解只读反应物库存。物种的消耗、生成仍由 碱炼反应.neutralize 中的 consume 完成。
 """
 
-from math import isfinite
+from math import expm1, isfinite, log1p
 
 
 # 基准数据由 公共/参数校验.py 统一校验和传入。这里只保留数值求解容差与迭代上限。
 RESIDUAL_TOLERANCE = 1e-13  # 无量纲方程残差容限
 MAX_ITERATIONS = 80         # 二分求解最多步数，与反应时间无关
+
+
+def legacy_conversion(reference, exposure):
+    """功能　按相对暴露量换算一级表观转化率，仅用于旧版游离脂肪酸中和模型。
+    输入　reference 为参考转化分率，exposure 为相对接触时间或修正后的无量纲暴露量。
+    输出　返回目标转化分率，尚未限制可用碱量。
+    """
+    if exposure == 0:
+        return 0.0
+    if reference == 1:
+        return 1.0
+    return -expm1(exposure * log1p(-reference))
 
 
 def reference_transfer(p):

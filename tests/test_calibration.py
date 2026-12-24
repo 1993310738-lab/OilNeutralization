@@ -17,7 +17,7 @@ class CalibrationTests(unittest.TestCase):
         输出　把窗口和基准回放结果存入类属性，无返回值。
         """
         cls.rows = historical_rows()
-        # 0.4 版回归基准。legacy 只切换脂肪酸反应，磷酸调理仍按平推流计算。
+        # 0.6 版回归基准。legacy 只切换脂肪酸反应，磷酸调理仍按平推流计算。
         cls.report = calibrate(cls.rows, ffa_model="legacy")
 
     def test_window_screening(self):
@@ -43,16 +43,16 @@ class CalibrationTests(unittest.TestCase):
         输出　通过时无返回值，失败时由测试框架报告断言差异。
         """
         params = self.report["parameters"]
-        self.assertAlmostEqual(params["soap_efficiency"], 0.97975273, places=8)
-        self.assertAlmostEqual(params["soap_partition"], 51.29244, places=5)
+        self.assertAlmostEqual(params["soap_efficiency"], 0.97973839, places=8)
+        self.assertAlmostEqual(params["soap_partition"], 51.97684, places=5)
         inv = self.report["inversions"]
         self.assertEqual(len(inv), 54)
         may4 = next(r for r in inv if r["date"] == "2026-05-04 08:00")
         self.assertAlmostEqual(may4["soap_efficiency"], 0.970151, places=6)
-        self.assertAlmostEqual(may4["soap_partition"], 42.649, places=3)
+        self.assertAlmostEqual(may4["soap_partition"], 42.654, places=3)
         train = self.report["training"]
-        for key, initial, corrected in [("s14_soap_ppm", 163.10, 77.28),
-                                        ("s25_soap_ppm", 57.04, 18.09)]:
+        for key, initial, corrected in [("s14_soap_ppm", 162.32, 77.05),
+                                        ("s25_soap_ppm", 57.19, 18.09)]:
             self.assertAlmostEqual(train["original"][key]["mae"], initial, places=2)
             self.assertAlmostEqual(train["calibrated"][key]["mae"], corrected, places=2)
 
@@ -62,17 +62,17 @@ class CalibrationTests(unittest.TestCase):
         输出　通过时无返回值，失败时由测试框架报告断言差异。
         """
         hold = self.report["holdout"]
-        for route, mae in [("original", 120.12), ("calibrated", 45.57),
-                           ("feed_only_original", 141.89), ("feed_only_calibrated", 60.44)]:
+        for route, mae in [("original", 120.46), ("calibrated", 45.46),
+                           ("feed_only_original", 142.13), ("feed_only_calibrated", 60.09)]:
             self.assertAlmostEqual(hold[route]["s25_soap_ppm"]["mae"], mae, places=2)
         corrected = hold["calibrated"]
-        self.assertAlmostEqual(corrected["s25_soap_ppm"]["bias"], 44.47, places=2)
-        self.assertAlmostEqual(corrected["s25_soap_ppm"]["rmse"], 56.53, places=2)
+        self.assertAlmostEqual(corrected["s25_soap_ppm"]["bias"], 44.38, places=2)
+        self.assertAlmostEqual(corrected["s25_soap_ppm"]["rmse"], 56.52, places=2)
         for key, mae, places in [
-            ("s14_soap_ppm", 108.37, 2), ("s14_ffa_pct", 0.05711, 5),
-            ("s25_ffa_pct", 0.04436, 5), ("s25_phosphorus_ppm", 0.63, 2),
+            ("s14_soap_ppm", 108.14, 2), ("s14_ffa_pct", 0.05711, 5),
+            ("s25_ffa_pct", 0.04407, 5), ("s25_phosphorus_ppm", 0.63, 2),
             ("s25_moisture_pct", 0.00497, 5), ("s25_impurities_pct", 0.00272, 5),
-            ("s15_moisture_pct", 3.86779, 5),
+            ("s15_moisture_pct", 3.90093, 5),
         ]:
             with self.subTest(metric=key):
                 self.assertAlmostEqual(corrected[key]["mae"], mae, places=places)
@@ -85,10 +85,10 @@ class CalibrationTests(unittest.TestCase):
         """
         diag = self.report["diagnostics"]
         self.assertEqual(diag["all_complete"]["calibrated"]["n"], 29)
-        self.assertAlmostEqual(diag["all_complete"]["calibrated"]["mae"], 40.65, places=2)
+        self.assertAlmostEqual(diag["all_complete"]["calibrated"]["mae"], 40.53, places=2)
         self.assertEqual(diag["above_training_ffa"]["n"], 7)
-        self.assertAlmostEqual(diag["above_training_ffa"]["mae"], 84.01, places=2)
-        self.assertAlmostEqual(diag["at_or_below_training_ffa"]["mae"], 23.14, places=2)
+        self.assertAlmostEqual(diag["above_training_ffa"]["mae"], 84.06, places=2)
+        self.assertAlmostEqual(diag["at_or_below_training_ffa"]["mae"], 22.94, places=2)
         self.assertEqual(diag["above_80_ppm"], dict(observed=0, original=17, calibrated=8))
         self.assertEqual(diag["overestimated"], dict(original=19, calibrated=17))
         self.assertEqual((diag["negative_excess"], diag["ffa_limited"]), (12, 7))
@@ -129,8 +129,8 @@ class CalibrationTests(unittest.TestCase):
             for mode in ("legacy", "fixed_mixing", "cstr"):
                 self.assertEqual(report["summary"][group][mode]["s14_ffa_pct"]["n"], n)
         overall = report["summary"]["all"]
-        self.assertAlmostEqual(overall["legacy"]["s14_ffa_pct"]["mae"], 0.01891007)
-        self.assertAlmostEqual(overall["cstr"]["s14_ffa_pct"]["mae"], 0.01626305)
+        self.assertAlmostEqual(overall["legacy"]["s14_ffa_pct"]["mae"], 0.01890868)
+        self.assertAlmostEqual(overall["cstr"]["s14_ffa_pct"]["mae"], 0.01626232)
 
     def test_current_is_optional_and_not_a_feed_property(self):
         """功能　验证缺失电流按参考混合处理。

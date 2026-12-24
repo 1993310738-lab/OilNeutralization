@@ -123,10 +123,12 @@ def render_report(result, measured):
     alerts = "".join("<aside>{}</aside>".format(escape(text)) for text in data["warnings"])
     mode = "实测工况已启用" if measured else "已忽略实测工况"
     dosing = "实投配碱" if result["inputs"]["lye_stock_kg_h"] is not None else "配方计算碱量"
+    side_detail = data["reaction"].pop(LABELS["side_reactions"])
     units = "".join(_details(LABELS[key], _metrics(data[key])) for key in STAGES)
     materials = "".join(_details(name, _metrics(values)) for name, values in data["streams"].items())
     feed, pfr = result["feed"], result["acid"]["pfr"]
     reaction = result["reaction"]
+    side = reaction["side_reactions"]
     if reaction["cstr"] is None:
         note = "本次采用旧版时间模型。"
     elif result["inputs"]["ffa_k_mix_ref_min"] is not None:
@@ -160,6 +162,19 @@ def render_report(result, measured):
 游离脂肪酸中和转化率 <b>{_value(reaction['ffa_conversion'], '.4%')}</b>　·　
 一次离心脱皂率 <b>{_value(result['primary']['soap_efficiency'], '.4%')}</b></p>
 <p>{note} 展开下方各工序可查看计算细节，分率以 0 到 1 表示。</p>
+<h3>副皂化　·　两类酯键共用余碱</h3>
+{_table(("反应物", "入口酯键 kmol/h", "断键率", "耗碱 kmol/h", "产皂 kg/h"), [
+    ("可及磷脂", _value(side["pl_bonds_kmol_h"]), _value(side["ester_conversion"], ".5%"),
+     _value(side["pl_used_kmol_h"]), _value(reaction["soap_sources_kg_h"]["esters"], ".5f")),
+    ("中性油", _value(side["oil_bonds_kmol_h"]), _value(side["oil_bond_conversion"], ".6%"),
+     _value(side["oil_used_kmol_h"]), _value(reaction["soap_sources_kg_h"]["tag"], ".5f"))])}
+<p>副皂化前可用碱 {_value(side["base_in_kmol_h"])} kmol/h　·　出口余碱 {_value(side["base_out_kmol_h"])} kmol/h　·　
+出口有效余碱浓度 {_value(side["base_out_kmol_m3"])} kmol/m³</p>
+<p>中性油化学损失 <b>{_value(side["tag_loss_kg_h"], ".4f")} kg/h</b>　·　
+皂脚夹油 {_value(result["primary"]["oil_kg_h"], ".3f")} kg/h　·　
+水洗排油 {_value(total["wash_oil_kg_h"], ".3f")} kg/h</p>
+<p>三酯逐步变为二酯、一酯和甘油。二酯与一酯计入中性油，原料中暂按零计。两项速率常数的默认值由旧主例耗碱量反推，待独立标定。</p>
+{_details("查看各级反应量与余碱求解明细", _metrics(side_detail))}
 {units}
 <h2 id="streams">03　物流及组分</h2>
 <p>“—”表示未提供或无定义。数值按显示精度舍入，鼠标悬停可查看原值。水洗离心废水计入外排废水，勿重复累加。</p>

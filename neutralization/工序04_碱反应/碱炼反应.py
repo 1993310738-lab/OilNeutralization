@@ -1,8 +1,8 @@
 """S11 油碱初混物 → S12 中和反应罐出料 → S13 待脱皂油。"""
 
 from ..公共.组分与物性 import M, flow, react
-from .FFA中和 import solve_ffa_cstr
-from .副皂化 import conversion, saponify_esters, tag_factor
+from .FFA中和 import legacy_conversion, solve_ffa_cstr
+from .副皂化 import saponify
 
 
 def neutralize(s, p, lye, warnings):
@@ -10,7 +10,7 @@ def neutralize(s, p, lye, warnings):
     输入　s 提供 S6 和 S11，p 为反应参数，lye 为配碱结果，warnings 接收反应限制提示。
     输出　写入 S12 和 S13，返回各步转化率、反应量、产皂量、油损及余碱。
 
-    式 3-29 至 3-47。各反应共用一份剩余 NaOH，顺序代表分配假设。
+    前四步按优先级分配 NaOH。两类酯键按副皂化机理说明的式（1）至（6）联立求解。
     """
     mixture = s[11].copy()  # 油碱初混物副本，各组分单位为 kg/h
     extents = {}  # 各步实际反应进度，kmol/h
@@ -33,8 +33,6 @@ def neutralize(s, p, lye, warnings):
     contact = p["reaction_time_min"] > 0  # 是否有正的反应接触时间
     if not contact:
         warnings.append("碱接触时间为零，S12 按未反应混合物传递，后续品质超出适用域")
-    elif p["reaction_time_min"] != 5:
-        warnings.append("接触时间偏离 5 min，磷脂酯键仍采用给定的综合转化率")
     first = consume("phosphate_1", dict(A=-1, B=-1, P1=1, W=1),
                     mixture["A"] / M["A"] if contact else 0.0)
     consume("phosphatidic", dict(H2PA=-1, B=-1, NaPA=1, W=1),
@@ -42,7 +40,7 @@ def neutralize(s, p, lye, warnings):
 
     # FFA 与前两步共用碱池。单罐解同时受余碱浓度、相比和混合条件约束。
     initial_ffa = mixture["HA"] / M["HA"]  # 进入碱炼的游离脂肪酸，kmol/h
-    exposure = p["reaction_time_min"] / 5  # 旧中和模型和中性油皂化使用的相对接触时间
+    exposure = p["reaction_time_min"] / 5  # 仅旧中和模型使用的相对接触时间
     available = remaining["phosphatidic"]  # 扣除磷酸第一步和磷脂酸耗碱后的可用碱，kmol/h
 
     # 碱浓度与混合强度影响转化率
@@ -58,7 +56,7 @@ def neutralize(s, p, lye, warnings):
         elif cstr["mixing_source"] == "current_proxy":
             warnings.append("混合强度由单位进油量的相对电流估计，指数待标定")
     else:
-        target = initial_ffa * conversion(p["ffa_conversion"], exposure)
+        target = initial_ffa * legacy_conversion(p["ffa_conversion"], exposure)
         limited = available + 1e-12 < target
     # 实际中和掉的游离脂肪酸，kmol/h
     ffa = consume("ffa", dict(HA=-1, B=-1, NaA=1, W=1), target)
@@ -69,28 +67,22 @@ def neutralize(s, p, lye, warnings):
     if mixture["A"] > 1e-9:
         warnings.append("S12 仍有游离磷酸，水洗品质预测超出适用域")
 
-    accessible = lye["available_pl_kmol_h"]  # 可皂化磷脂，kmol/h
-    # 磷脂酯键目标水解量，kmol/h
-    ester_target = 2 * p["ester_conversion"] * accessible if contact else 0.0
-    ester = min(ester_target, mixture["B"] / M["B"])  # 实际断裂的磷脂酯键，kmol/h
-    # saponify_esters 内部已逐键扣碱和生成皂，此处只记录结果。
-    ester_probability = saponify_esters(mixture, ester, accessible)
-    extents["esters"] = ester
-    remaining["esters"] = mixture["B"] / M["B"]
-    factor = tag_factor(lye, p)  # 中性油副皂化修正倍率
-    target_tag = conversion(p["tag_conversion"], factor * exposure)  # 中性油目标皂化分率
-    tag_moles = mixture["TAG"] / M["TAG"]  # 中性油摩尔流量，kmol/h
-    # 实际皂化的中性油，kmol/h
-    tag = consume("tag", dict(TAG=-1, B=-3, NaA=3, Gly=1), target_tag * tag_moles)
+    # 同时消耗磷酸第二步之后的余碱。两个反应没有先后余碱之分。
+    side = saponify(mixture, p, lye)
+    ester = extents["esters"] = side["pl_used_kmol_h"]
+    oil = extents["tag"] = side["oil_used_kmol_h"]
+    remaining["side_reactions"] = side["base_out_kmol_h"]
     s[12] = mixture
     s[13] = mixture.copy()
     return {
         "extents_kmol_h": extents, "remaining_naoh_kmol_h": remaining,
         "ffa_model": p["ffa_model"], "cstr": cstr,
         "ffa_limited": limited, "ffa_conversion": ffa / initial_ffa if initial_ffa else None,
-        "ester_conversion": ester_probability, "tag_factor": factor,
-        "tag_conversion": tag / tag_moles, "tag_loss_kg_h": tag * M["TAG"],
+        "side_reactions": side, "ester_conversion": side["ester_conversion"],
+        "oil_bond_conversion": side["oil_bond_conversion"],
+        "tag_disappearance": side["tag_disappearance"],
+        "tag_conversion": side["tag_conversion"], "tag_loss_kg_h": side["tag_loss_kg_h"],
         "soap_sources_kg_h": {"ffa": ffa * M["NaA"], "esters": ester * M["NaA"],
-                              "tag": 3 * tag * M["NaA"]},
+                              "tag": oil * M["NaA"]},
         "soap_kg_h": mixture["NaA"], "remaining_naoh_kg_h": mixture["B"],
     }

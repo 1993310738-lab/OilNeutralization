@@ -57,6 +57,8 @@ def resolve(case: dict) -> dict:
     """
     if not isinstance(case, dict):
         raise ValueError("输入应为字典")
+    if "ester_conversion" in case or "tag_conversion" in case:
+        raise ValueError("新版转化率由余碱联立求解。配方预留请用 pl_reserve_fraction，动力学请用 pl_bond_k 或 tag_bond_k")
     unknown = set(case) - set(FIELDS)
     if unknown:
         raise ValueError("未定义的参数 " + ", ".join(sorted(map(str, unknown))))

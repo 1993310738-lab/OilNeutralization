@@ -4,7 +4,7 @@ from math import isclose, isfinite
 
 from ..公共.组分与物性 import M
 from ..工艺流程 import simulate
-from ..工序04_碱反应.副皂化 import conversion
+from ..工序04_碱反应.FFA中和 import legacy_conversion
 
 # 两端相对中心的偏移量，非工厂允许操作范围。效率使用 0–1 分率。
 OFFSETS = {
@@ -34,6 +34,9 @@ def outputs(result):
         "s14_ffa_pct": result["streams"]["S14"]["ffa_pct"],
         "ffa_conversion": result["reaction"]["ffa_conversion"],
         "pure_naoh_kg_h": result["lye"]["pure_naoh_kg_h"],
+        "ester_conversion": result["reaction"]["ester_conversion"],
+        "oil_bond_conversion": result["reaction"]["oil_bond_conversion"],
+        "tag_disappearance": result["reaction"]["tag_disappearance"],
         "tag_saponified_kg_h": result["reaction"]["tag_loss_kg_h"],
         "entrained_tag_kg_h": result["primary"]["oil_kg_h"],
         "foots_kg_h": result["summary"]["foots_kg_h"],
@@ -91,7 +94,7 @@ def _limits(result):
     rx = result["reaction"]
     # CSTR 的实际解连续变化。这里仅标出计量上限与饱和供碱极限的交点。
     target = (rx["cstr"]["saturated_conversion"] if rx["cstr"] is not None else
-              conversion(p["ffa_conversion"], p["reaction_time_min"] / 5))
+              legacy_conversion(p["ffa_conversion"], p["reaction_time_min"] / 5))
     available = rx["remaining_naoh_kmol_h"]["phosphatidic"]  # 游离脂肪酸反应前可用碱，kmol/h
     mass = result["streams"]["S1"]["mass_kg_h"]
     # 给定投碱量下的进料酸度交点，%

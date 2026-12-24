@@ -3,4 +3,4 @@
 from .工艺流程 import simulate
 
 __all__ = ["simulate"]
-__version__ = "0.5.0"
+__version__ = "0.6.0"

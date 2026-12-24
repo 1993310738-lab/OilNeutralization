@@ -5,7 +5,9 @@ from typing import Dict
 
 Stream = Dict[str, float]
 """
-TAG	中性油	三油酸甘油酯
+TAG	甘油三酯	三油酸甘油酯
+DAG	甘油二酯	二油酸甘油酯
+MAG	甘油一酯	单油酸甘油酯
 HA	游离脂肪酸	油酸
 NaA	钠皂	油酸钠
 B	碱	NaOH
@@ -35,6 +37,8 @@ COUNTS = {
     "HA": dict(C=18, H=34, O=2, acyl=1),
     "NaA": dict(C=18, H=33, O=2, Na=1, acyl=1),
     "TAG": dict(C=57, H=104, O=6, acyl=3),
+    "DAG": dict(C=39, H=72, O=5, acyl=2),
+    "MAG": dict(C=21, H=40, O=4, acyl=1),
     "Gly": dict(C=3, H=8, O=3),
     "PC": dict(C=44, H=84, N=1, O=8, P=1, acyl=2),
     "PC1": dict(C=26, H=52, N=1, O=7, P=1, acyl=1),
@@ -58,6 +62,17 @@ AV_TO_FFA = M["HA"] / (10 * 56.105)  # mg KOH/g -> 油酸当量质量百分数
 
 
 PL_PREFIXES = ("PC", "H2PA", "NaPA")  # 含对应的单、双脱酰产物
+
+
+GLYCERIDES = ("TAG", "DAG", "MAG")
+
+
+def neutral_oil(stream):
+    """功能　按中性甘油酯合计质量统一分离、回收率与化学损失口径。
+    输入　stream 为单股组分流量字典。
+    输出　三酯、二酯和一酯的合计质量流量 kg/h，不含甘油、磷脂或皂。
+    """
+    return fsum(stream[j] for j in GLYCERIDES)
 
 
 def add(*streams: Stream) -> Stream:
@@ -132,6 +147,7 @@ def describe(stream: Stream, temperature_c=None) -> dict:
         "moisture_pct": fraction("W", 100),
         "impurities_pct": fraction("IM", 100),
         "tag_pct": fraction("TAG", 100),
+        "neutral_oil_pct": 100 * neutral_oil(stream) / total if total else None,
         "phospholipids_ppm": (1e6 * fsum(v for j, v in stream.items()
                                           if "PA" in j or j.startswith("PC")) / total
                               if total else None),

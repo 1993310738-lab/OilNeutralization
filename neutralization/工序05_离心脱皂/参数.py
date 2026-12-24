@@ -15,6 +15,6 @@ FIELDS = {
     "aqueous_efficiency": fraction(0.950, "水及水溶物参考重相分率"),
     "ffa_entrainment": fraction(0.005, "FFA 参考重相分率"),
     "foots_basis": field("dry", "枚举", "dry 干基、wet 湿基或 entrainment 独立夹带率"),
-    "foots_oil_pct": percent(39.64, "干基或湿基夹油，独立夹带时是进机 TAG 的百分数"),
+    "foots_oil_pct": percent(39.64, "干基或湿基夹油，独立夹带时是进机中性甘油酯 的百分数"),
     "foots_moisture_target_pct": percent(None, "干基含油已知时由实测皂脚水分反算水的重相分率"),
 }

@@ -16,7 +16,7 @@ class DryingTests(unittest.TestCase):
         输入　干燥测试工况与对应的水分或热量条件。
         输出　通过时无返回值，失败时由测试框架报告断言差异。
 
-        式 5-32 至 5-37。回归平推流升级后的计算值，罐温测点仅用于核对。
+        式 5-32 至 5-37。回归联立副皂化升级后的计算值，罐温测点仅用于核对。
         """
         result = simulate(dict(
             CASE, acid_solution_kg_h=13.249494361815357,
@@ -24,13 +24,13 @@ class DryingTests(unittest.TestCase):
             wash_water_kg_h=1815.2333333333333, separator_temp_c=84.95126,
             wash_temp_c=86.91917, preheat_temp_c=94.99199, dryer_observed_temp_c=91.84168))
         d = result["drying"]
-        expected = dict(evaporation_kg_h=78.368042, outlet_temp_c=92.243497,
-                        preheat_kw=146.064107, evaporation_kw=49.729360,
-                        observed_net_kw=-7.233641, steam_kg_h=273.91300)
+        expected = dict(evaporation_kg_h=78.368042, outlet_temp_c=92.243564,
+                        preheat_kw=146.067636, evaporation_kw=49.729353,
+                        observed_net_kw=-7.235018, steam_kg_h=273.91962)
         for key, value in expected.items():
             self.assertAlmostEqual(d[key], value, delta=1e-5, msg=key)
         self.assertAlmostEqual(d["energy_residual_kw"], 0, places=9)
-        self.assertAlmostEqual(result["streams"]["S25"]["mass_kg_h"], 32386.689047, places=5)
+        self.assertAlmostEqual(result["streams"]["S25"]["mass_kg_h"], 32387.475868, places=5)
         json.dumps(d, allow_nan=False)
 
     def test_target_and_dry_matter(self):

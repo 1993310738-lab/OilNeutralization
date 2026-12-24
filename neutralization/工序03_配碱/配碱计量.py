@@ -16,12 +16,12 @@ def prepare_lye(s, p, warnings):
     # 可皂化的磷脂骨架，kmol/h
     available_pl = fsum(oil[j] / M[j] for j in ("PC", "H2PA", "NaPA"))
     # 各反应理论耗碱量，均按折百氢氧化钠计，kg/h
-    # 配方使用工序 04 的酯键目标值估算需碱量。这里只计量，实际扣碱在碱炼反应中完成。
+    # 配方预留与动力学解独立。实投路径仅作理论碱耗对照，不影响实际投料。
     demands = {
         "ffa": M["B"] * oil["HA"] / M["HA"],
         "phosphoric": M["B"] * 2 * oil["A"] / M["A"],
         "phosphatidic": M["B"] * oil["H2PA"] / M["H2PA"],
-        "esters": M["B"] * 2 * p["ester_conversion"] * available_pl,
+        "esters": M["B"] * 2 * p["pl_reserve_fraction"] * available_pl,
     }
     base = fsum(demands.values())  # 折百理论总耗碱量，kg/h
     stock_fraction = p["stock_pct"] / 100  # 原碱质量分数

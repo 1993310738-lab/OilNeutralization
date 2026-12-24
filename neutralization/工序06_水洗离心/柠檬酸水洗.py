@@ -2,7 +2,7 @@
 
 from math import fsum, isclose
 
-from ..公共.组分与物性 import M, PL_PREFIXES, add, flow, react
+from ..公共.组分与物性 import GLYCERIDES, M, PL_PREFIXES, add, flow, neutral_oil, react
 
 
 def _wash_feeds(s, p):
@@ -62,10 +62,10 @@ def _water_fractions(oil, water, p):
     输入　oil 和 water 为中性油及水流量 kg/h，p 为分配参数。
     输出　返回考虑机械夹带前各组分的水相分率字典。
 
-    式 3-71 至 3-72。分配以 TAG 和水为载体，返回夹带前的各组分水侧分率。
+    式 3-71 至 3-72。分配以中性甘油酯和水为载体，返回夹带前的各组分水侧分率。
     """
     fractions = {
-        "TAG": 0.0, "HA": 0.0, "CaPA": 0.0, "MgPA": 0.0,
+        **dict.fromkeys(GLYCERIDES, 0.0), "HA": 0.0, "CaPA": 0.0, "MgPA": 0.0,
         "Ca": p["wash_salt_fraction"], "Mg": p["wash_salt_fraction"],
         "IM": p["wash_im_fraction"],
     }
@@ -114,7 +114,7 @@ def _wash_split(s, p, warnings):
     式 3-71 至 3-75。S28 在水洗离心前加入，S20 与 S29 汇入净排 S23。
     """
     feed = add(s[18], s[28])  # 水洗离心进料
-    oil, water = feed["TAG"], feed["W"]
+    oil, water = neutral_oil(feed), feed["W"]
     if oil <= 0:
         raise ValueError("水洗离心入口无中性油载体，请核对皂脚夹油量")
     if water == 0:

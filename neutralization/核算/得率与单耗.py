@@ -2,7 +2,7 @@
 
 from math import fsum
 
-from ..公共.组分与物性 import capacity, flow
+from ..公共.组分与物性 import capacity, flow, neutral_oil
 
 
 def empirical_loss(tl):
@@ -41,7 +41,8 @@ def summarize(s, streams, p, lye, drying):
     }
     return {
         "product_kg_h": flow(s[25]), "yield_pct": y, "loss_pct": 100 - y,
-        "tag_recovery_pct": 100 * s[25]["TAG"] / s[1]["TAG"],
+        "wash_oil_kg_h": neutral_oil(s[23]),
+        "tag_recovery_pct": 100 * neutral_oil(s[25]) / neutral_oil(s[1]),
         "foots_pct": 100 * flow(s[15]) / mass, "wastewater_pct": 100 * flow(s[23]) / mass,
         "foots_kg_h": flow(s[15]), "wastewater_kg_h": flow(s[23]),
         "vapor_kg_h": flow(s[26]), "tl_pct": tl, "empirical_loss_pct": empirical_loss(tl),

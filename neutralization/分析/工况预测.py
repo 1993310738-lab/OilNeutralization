@@ -35,7 +35,10 @@ def evaluate_plan(base: dict, scenarios: list) -> list:
         r = simulate(case)
         product = r["streams"]["S25"]
         y = {k: product[k] for k in ("ffa_pct", "soap_ppm", "phosphorus_ppm", "moisture_pct")}
-        y.update(ffa_conversion=r["reaction"]["ffa_conversion"],
+        y.update(ester_conversion=r["reaction"]["ester_conversion"],
+                 oil_bond_conversion=r["reaction"]["oil_bond_conversion"],
+                 tag_loss_kg_h=r["reaction"]["tag_loss_kg_h"],
+                 ffa_conversion=r["reaction"]["ffa_conversion"],
                  mixing_factor=(r["reaction"]["cstr"] or {}).get("mixing_factor"),
                  yield_pct=r["summary"]["yield_pct"], pure_naoh_kg_h=r["lye"]["pure_naoh_kg_h"],
                  steam_2516_kg_h=r["drying"]["steam_kg_h"])
